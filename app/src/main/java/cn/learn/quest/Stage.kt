@@ -20,7 +20,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                      private val onHit: (Int,Boolean) -> Unit) : View(app) {
     val halfWidths = FloatArray(centers.size)
     var direction = 0
-    private var x = initialX
+    private val start = if(encounter.run.optInt("index")==0) .04f else encounter.run.optInt("index")*Terraces.LENGTH+.12f
+    private var x = initialX.coerceAtLeast(start)
     val camera get() = (x-.36f).coerceAtLeast(0f)
     var scrollObjects: (Float) -> Unit = {}
     private val toys = Playthings(encounter.run.optInt("index"))
@@ -34,8 +35,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         persist(x)
     }
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
-    private var lift = maxOf(Terraces.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
-    private val grounded get() = lift <= Terraces.height(x)+.001f || (encounter.upper(x) && abs(lift-.39f)<.001f)
+    private var lift = maxOf(encounter.terrain.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
+    private val deck get() = encounter.terrain.deckAt(x)
+    private val body get() = .185f*(.5f+.25f*encounter.sizeTier)
+    private val radius get() = if(width>0) body*height/width*.26f else .012f
+    private val grounded get() = lift <= encounter.terrain.height(x)+.001f || (deck.overlaps(x,radius) && abs(lift-deck.top)<.001f)
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -75,11 +79,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val desired = intent*.15f
         horizontalSpeed += (desired-horizontalSpeed).coerceIn(-.85f*dt,.85f*dt)
         val oldX = x
-        x = (x+horizontalSpeed*dt).coerceIn(.04f,end)
+        x = (x+horizontalSpeed*dt).coerceIn(start,end)
         if (auto != null && (auto-x)*(auto-oldX)<=0f) {
             x = auto; target = null; horizontalSpeed = 0f; save()
         }
-        if (Terraces.height(x)>lift+.002f) {
+        if (encounter.terrain.height(x)>lift+.002f || deck.blocksSide(x,radius,lift,body)) {
             x = oldX
             horizontalSpeed = 0f
         }
@@ -89,20 +93,20 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         scrollObjects(camera)
         val before = lift
         if (velocity != 0f || !grounded) {
-            lift = (lift + velocity*dt).coerceAtLeast(Terraces.height(x))
-            if (velocity<0 && before>=.39f && lift<=.39f && encounter.upper(x)) lift=.39f
+            lift = (lift + velocity*dt).coerceAtLeast(encounter.terrain.height(x))
+            if (deck.overlaps(x,radius)) {
+                if (deck.hitsCeiling(before,lift,body)) {
+                    lift=deck.bottom-body
+                    velocity=0f
+                } else if (velocity<0 && before>=deck.top-.0001f && lift<=deck.top) lift=deck.top
+            }
             velocity = if (grounded) 0f else velocity-3.7f*dt
         }
         val h = height.toFloat()
         val w = width.toFloat()
         val ground = h*scenery.ground
         paint.color = android.graphics.Color.WHITE
-        Terraces.draw(c,stone,camera,w,h,ground,paint)
-        for (n in kotlin.math.floor(camera/Terraces.LENGTH).toInt()..kotlin.math.floor((camera+1)/Terraces.LENGTH).toInt()) {
-            val left=(n*Terraces.LENGTH+.78f-camera)*w
-            val y=ground-.39f*h
-            c.drawBitmap(stone,null,RectF(left,y,left+.37f*w,y+.04f*h),paint)
-        }
+        encounter.terrain.draw(c,stone,camera,w,h,ground,paint)
         val heroHeight = h*.185f*(.5f+.25f*encounter.sizeTier)
         if (encounter.takeGun(x,lift)) { save(); onGun() }
         if (encounter.answered) {
@@ -116,7 +120,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val xx = (x-camera)*w
         val halfWidth = heroHeight*hero.width/hero.height*.5f
         paint.color = 0x502e301b
-        c.drawOval(xx-halfWidth*.65f,ground-Terraces.height(x)*h-h*.009f,xx+halfWidth*.65f,ground-Terraces.height(x)*h+h*.01f,paint)
+        c.drawOval(xx-halfWidth*.65f,ground-encounter.terrain.height(x)*h-h*.009f,xx+halfWidth*.65f,ground-encounter.terrain.height(x)*h+h*.01f,paint)
         paint.color = android.graphics.Color.WHITE
         bounds.set(xx-halfWidth,top,xx+halfWidth,top+heroHeight)
         c.save()
@@ -155,8 +159,10 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                feedback: Boolean, select: (String) -> Unit, advance: () -> Unit) {
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed)
-    val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f) else options.indices.map { station*1.15f+.32f+(it+.5f)/options.size }
-    val encounter = ForestEncounter(this,centers,run)
+    val terrain = Terraces(seed)
+    val platform = terrain.deck(station)
+    val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f) else options.indices.map { if (it==options.lastIndex && it>0) (platform.left+platform.right)*.5f else station*1.15f+.32f+(it+.5f)/options.size }
+    val encounter = ForestEncounter(this,centers,run,terrain)
     val stats = TextView(this)
     fun updateStats() { stats.text = "♥ ${run.optInt("hearts",3)}　积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
     val runner = Runner(this,centers,scenery,initialX,persist,encounter,{

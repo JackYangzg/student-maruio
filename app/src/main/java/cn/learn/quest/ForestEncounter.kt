@@ -6,7 +6,7 @@ import android.graphics.drawable.BitmapDrawable
 import org.json.JSONObject
 import kotlin.math.*
 
-internal class ForestEncounter(context: Context, val centers: List<Float>, val run: JSONObject) {
+internal class ForestEncounter(context: Context, val centers: List<Float>, val run: JSONObject, val terrain: Terraces) {
     private val atlas = (context.getDrawable(R.drawable.forest_items) as BitmapDrawable).bitmap
     private val gold = (context.getDrawable(R.drawable.ingot) as BitmapDrawable).bitmap
     private val src = Rect()
@@ -21,11 +21,10 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     val fill get() = run.optBoolean("fillStation")
     val sizeTier get() = run.optInt("sizeTier",if(run.optBoolean("grown")) 2 else 0)
     fun animal(i: Int) = !fill && (run.optInt("index")+i)%2==0
-    fun upper(x: Float): Boolean {
-        val local=x-floor(x/Terraces.LENGTH)*Terraces.LENGTH
-        return local in .78f..1.14999f
+    fun surface(x:Float):Float {
+        val deck=terrain.deckAt(x)
+        return if(deck.overlaps(x,0f)) deck.top else terrain.height(x)
     }
-    fun surface(x: Float) = if(upper(x)) .39f else Terraces.height(x)
     val gunX get() = run.optInt("index")*Terraces.LENGTH+.27f
     fun takeGun(x: Float,y: Float): Boolean {
         if(run.optBoolean("gun") || abs(x-gunX)>.045f || y>.13f) return false
@@ -50,7 +49,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             val old = shot.x
             shot.x += shot.dir*dt*.9f
             shot.life -= dt
-            if (shot.life<=0 || shot.y<Terraces.height(shot.x)) { iter.remove();continue }
+            if (shot.life<=0 || shot.y<terrain.height(shot.x)) { iter.remove();continue }
             for (i in centers.indices) {
                 if (!animal(i)) continue
                 val ax = animalX(i)
