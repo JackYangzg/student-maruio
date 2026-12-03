@@ -1,0 +1,317 @@
+[
+  {
+    "id": "cn-v1",
+    "subject": "语文",
+    "point": "辨析近义词",
+    "edition": "原创体验",
+    "version": 1,
+    "questions": [
+      {
+        "id": "cn-v1-1",
+        "prompt": "哪个词和“宁静”意思相近？",
+        "options": [
+          "喧闹",
+          "安静"
+        ],
+        "answer": "安静",
+        "explanation": "“宁静”的意思可以用“安静”表达。",
+        "tag": "辨析近义词",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "cn-v1-2",
+        "prompt": "哪个词和“迅速”意思相近？",
+        "options": [
+          "快速",
+          "迟缓"
+        ],
+        "answer": "快速",
+        "explanation": "“迅速”的意思可以用“快速”表达。",
+        "tag": "辨析近义词",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "cn-v1-3",
+        "prompt": "哪个词和“细心”意思相近？",
+        "options": [
+          "粗心",
+          "仔细"
+        ],
+        "answer": "仔细",
+        "explanation": "“细心”的意思可以用“仔细”表达。",
+        "tag": "辨析近义词",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "cn-v1-4",
+        "prompt": "哪个词和“称赞”意思相近？",
+        "options": [
+          "赞扬",
+          "批评"
+        ],
+        "answer": "赞扬",
+        "explanation": "“称赞”的意思可以用“赞扬”表达。",
+        "tag": "辨析近义词",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "cn-v1-5",
+        "prompt": "哪个词和“珍惜”意思相近？",
+        "options": [
+          "浪费",
+          "爱惜"
+        ],
+        "answer": "爱惜",
+        "explanation": "“珍惜”的意思可以用“爱惜”表达。",
+        "tag": "辨析近义词",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "cn-v1-6",
+        "prompt": "哪个词和“辽阔”意思相近？",
+        "options": [
+          "广阔",
+          "狭小"
+        ],
+        "answer": "广阔",
+        "explanation": "“辽阔”的意思可以用“广阔”表达。",
+        "tag": "辨析近义词",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      }
+    ]
+  },
+  {
+    "id": "en-v1",
+    "subject": "英语",
+    "point": "理解日常词汇",
+    "edition": "原创体验",
+    "version": 1,
+    "questions": [
+      {
+        "id": "en-v1-1",
+        "prompt": "river 的中文意思是什么？",
+        "options": [
+          "山脉",
+          "河流"
+        ],
+        "answer": "河流",
+        "explanation": "“river”的意思可以用“河流”表达。",
+        "tag": "理解日常词汇",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "en-v1-2",
+        "prompt": "library 的中文意思是什么？",
+        "options": [
+          "图书馆",
+          "操场"
+        ],
+        "answer": "图书馆",
+        "explanation": "“library”的意思可以用“图书馆”表达。",
+        "tag": "理解日常词汇",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "en-v1-3",
+        "prompt": "cloudy 的中文意思是什么？",
+        "options": [
+          "晴朗的",
+          "多云的"
+        ],
+        "answer": "多云的",
+        "explanation": "“cloudy”的意思可以用“多云的”表达。",
+        "tag": "理解日常词汇",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "en-v1-4",
+        "prompt": "autumn 的中文意思是什么？",
+        "options": [
+          "秋天",
+          "春天"
+        ],
+        "answer": "秋天",
+        "explanation": "“autumn”的意思可以用“秋天”表达。",
+        "tag": "理解日常词汇",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "en-v1-5",
+        "prompt": "between 的中文意思是什么？",
+        "options": [
+          "在上方",
+          "在两者之间"
+        ],
+        "answer": "在两者之间",
+        "explanation": "“between”的意思可以用“在两者之间”表达。",
+        "tag": "理解日常词汇",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "en-v1-6",
+        "prompt": "yesterday 的中文意思是什么？",
+        "options": [
+          "昨天",
+          "明天"
+        ],
+        "answer": "昨天",
+        "explanation": "“yesterday”的意思可以用“昨天”表达。",
+        "tag": "理解日常词汇",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      }
+    ]
+  },
+  {
+    "id": "math-v1",
+    "subject": "数学",
+    "point": "计算长方形周长",
+    "edition": "原创体验",
+    "version": 1,
+    "questions": [
+      {
+        "id": "math-v1-1",
+        "prompt": "长方形长 7 厘米，宽 3 厘米。周长是多少厘米？",
+        "options": [
+          "10",
+          "20"
+        ],
+        "answer": "20",
+        "explanation": "两条长和两条宽相加，周长是 2 ×（7 + 3）= 20 厘米。",
+        "tag": "计算长方形周长",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "math-v1-2",
+        "prompt": "长方形长 8 厘米，宽 4 厘米。周长是多少厘米？",
+        "options": [
+          "24",
+          "12"
+        ],
+        "answer": "24",
+        "explanation": "两条长和两条宽相加，周长是 2 ×（8 + 4）= 24 厘米。",
+        "tag": "计算长方形周长",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "math-v1-3",
+        "prompt": "长方形长 9 厘米，宽 2 厘米。周长是多少厘米？",
+        "options": [
+          "11",
+          "22"
+        ],
+        "answer": "22",
+        "explanation": "两条长和两条宽相加，周长是 2 ×（9 + 2）= 22 厘米。",
+        "tag": "计算长方形周长",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "math-v1-4",
+        "prompt": "长方形长 10 厘米，宽 5 厘米。周长是多少厘米？",
+        "options": [
+          "30",
+          "15"
+        ],
+        "answer": "30",
+        "explanation": "两条长和两条宽相加，周长是 2 ×（10 + 5）= 30 厘米。",
+        "tag": "计算长方形周长",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "math-v1-5",
+        "prompt": "长方形长 12 厘米，宽 7 厘米。周长是多少厘米？",
+        "options": [
+          "19",
+          "38"
+        ],
+        "answer": "38",
+        "explanation": "两条长和两条宽相加，周长是 2 ×（12 + 7）= 38 厘米。",
+        "tag": "计算长方形周长",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      },
+      {
+        "id": "math-v1-6",
+        "prompt": "长方形长 15 厘米，宽 6 厘米。周长是多少厘米？",
+        "options": [
+          "42",
+          "21"
+        ],
+        "answer": "42",
+        "explanation": "两条长和两条宽相加，周长是 2 ×（15 + 6）= 42 厘米。",
+        "tag": "计算长方形周长",
+        "source": "项目原创",
+        "review": "待双审",
+        "reviewers": [],
+        "copyright": "项目原创",
+        "type": "选择"
+      }
+    ]
+  }
+]
