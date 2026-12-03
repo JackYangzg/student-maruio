@@ -156,7 +156,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             commit()
             play()
         } else {
-            run.put("chosen",i).put("released",block)
+            run.put("chosen",i).put("released",block && !encounter.fill)
             select(options[i])
         }
     }

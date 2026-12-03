@@ -45,7 +45,13 @@
         "一个包里面",
         "between 表示在两者之间。"
       ]
-    ]
+    ],
+    "fill": {
+      "id": "blank-1",
+      "prompt": "The toy is ___ the box. 玩具在盒子里面。",
+      "answer": "in",
+      "explanation": "in 表示在内部。"
+    }
   },
   {
     "id": "kb-en-weather",
@@ -93,7 +99,13 @@
         "Yes, I like apples.",
         "umbrella 与下雨时的准备有关。"
       ]
-    ]
+    ],
+    "fill": {
+      "id": "blank-1",
+      "prompt": "It is ___ today. 今天有风。（用 wind 的形容词形式）",
+      "answer": "windy",
+      "explanation": "wind 加 y 变成 windy，表示有风的。"
+    }
   },
   {
     "id": "kb-en-routine",
@@ -141,7 +153,13 @@
         "一小时",
         "for ten minutes 表示持续十分钟。"
       ]
-    ]
+    ],
+    "fill": {
+      "id": "blank-1",
+      "prompt": "I read ___ dinner. 我在晚饭之后阅读。",
+      "answer": "after",
+      "explanation": "after 表示在……之后。"
+    }
   },
   {
     "id": "kb-en-actions",
@@ -189,7 +207,13 @@
         "我明天去洗车",
         "am washing 描述当前动作，my hands 指我的双手。"
       ]
-    ]
+    ],
+    "fill": {
+      "id": "blank-1",
+      "prompt": "The children ___ singing now. 填入 be 动词。",
+      "answer": "are",
+      "explanation": "children 是复数，搭配 are。"
+    }
   },
   {
     "id": "kb-en-directions",
@@ -237,7 +261,13 @@
         "在楼上",
         "opposite 表示在对面。"
       ]
-    ]
+    ],
+    "fill": {
+      "id": "blank-1",
+      "prompt": "Turn ___ at the bank. 在银行处向左转。",
+      "answer": "left",
+      "explanation": "turn left 是向左转。"
+    }
   },
   {
     "id": "kb-en-past",
@@ -285,6 +315,12 @@
         "洗杯子",
         "first 标明先发生的动作，picked pears 表示摘梨。"
       ]
-    ]
+    ],
+    "fill": {
+      "id": "blank-1",
+      "prompt": "Yesterday we ___ to the lake. 填 go 的过去式。",
+      "answer": "went",
+      "explanation": "go 的过去式是 went。"
+    }
   }
 ]

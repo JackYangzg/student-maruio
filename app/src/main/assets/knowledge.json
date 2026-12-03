@@ -36,6 +36,18 @@
             "tag": "借上下文理解词义"
           },
           {
+            "id": "kb-cn-clues-blank-1",
+            "prompt": "“山路弯弯曲曲，像一条丝带。”从句中摘出表示道路曲折的四个字：____。",
+            "answer": "弯弯曲曲",
+            "explanation": "“弯弯曲曲”直接描写了道路的形状。",
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "借上下文理解词义"
+          },
+          {
             "id": "kb-cn-clues-2",
             "prompt": "雨停后，叶尖上有一颗晶莹的水珠，映着明亮的天空。“晶莹”接近哪个意思？",
             "options": [
@@ -133,6 +145,18 @@
             "answer": "移进湿布",
             "explanation": "移进湿布发生在浸水之后、冒芽之前。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "理清事情的先后"
+          },
+          {
+            "id": "kb-cn-sequence-blank-1",
+            "prompt": "“先和面，再揉面，最后烤制。”在揉面之后的动作是____（摘两个字）。",
+            "answer": "烤制",
+            "explanation": "“最后”引出的动作是烤制。",
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -244,6 +268,18 @@
             "tag": "概括段落要点"
           },
           {
+            "id": "kb-cn-mainidea-blank-1",
+            "prompt": "“图书角可以借书、还书、读书。”这句话围绕的地点是____。",
+            "answer": "图书角",
+            "explanation": "三种活动都发生在图书角。",
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "概括段落要点"
+          },
+          {
             "id": "kb-cn-mainidea-2",
             "prompt": "小河给农田送水，给水鸟提供食物，也载着小船往来。主要写什么？",
             "options": [
@@ -341,6 +377,18 @@
             "answer": "做事细致",
             "explanation": "“逐一检查”表现了对细节的关注。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用细节推断人物特点"
+          },
+          {
+            "id": "kb-cn-character-blank-1",
+            "prompt": "小芸归还多找的零钱。用“诚实”或“急躁”填空：她很____。",
+            "answer": "诚实",
+            "explanation": "主动退回多找的钱说明她很诚实。",
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -452,6 +500,18 @@
             "tag": "为观点选择证据"
           },
           {
+            "id": "kb-cn-evidence-blank-1",
+            "prompt": "要比较两条路线的长度，应测量____（距离／颜色）。",
+            "answer": "距离",
+            "explanation": "测出相同起终点的实际距离，才能比较路线长短。",
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "为观点选择证据"
+          },
+          {
             "id": "kb-cn-evidence-2",
             "prompt": "要说明雨棚能挡雨，哪项观察最有用？",
             "options": [
@@ -549,6 +609,18 @@
             "answer": "她轻轻推门，踮着脚走到座位旁",
             "explanation": "轻推门和踮脚能表现她控制声音的动作。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据表达目的修改句子"
+          },
+          {
+            "id": "kb-cn-revision-blank-1",
+            "prompt": "删去重复词：“大约差不多十人到场。”保留“大约”，删去____。",
+            "answer": "差不多",
+            "explanation": "两个词都表示估计，保留其一即可。",
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -660,6 +732,18 @@
             "tag": "询问物品位置"
           },
           {
+            "id": "kb-en-where-blank-1",
+            "prompt": "The toy is ___ the box. 玩具在盒子里面。",
+            "answer": "in",
+            "explanation": "in 表示在内部。",
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "询问物品位置"
+          },
+          {
             "id": "kb-en-where-2",
             "prompt": "The map is on the wall. 哪件物品在墙上？",
             "options": [
@@ -757,6 +841,18 @@
             "answer": "穿上外套",
             "explanation": "cold 表示冷，put on your coat 是穿上外套。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂天气信息"
+          },
+          {
+            "id": "kb-en-weather-blank-1",
+            "prompt": "It is ___ today. 今天有风。（用 wind 的形容词形式）",
+            "answer": "windy",
+            "explanation": "wind 加 y 变成 windy，表示有风的。",
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -868,6 +964,18 @@
             "tag": "读懂作息安排"
           },
           {
+            "id": "kb-en-routine-blank-1",
+            "prompt": "I read ___ dinner. 我在晚饭之后阅读。",
+            "answer": "after",
+            "explanation": "after 表示在……之后。",
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂作息安排"
+          },
+          {
             "id": "kb-en-routine-2",
             "prompt": "I brush my teeth before bed. 哪件事在先？",
             "options": [
@@ -965,6 +1073,18 @@
             "answer": "is",
             "explanation": "主语 the cat 是单数，与 is 搭配。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "描述正在进行的动作"
+          },
+          {
+            "id": "kb-en-actions-blank-1",
+            "prompt": "The children ___ singing now. 填入 be 动词。",
+            "answer": "are",
+            "explanation": "children 是复数，搭配 are。",
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -1076,6 +1196,18 @@
             "tag": "根据指令辨认路线"
           },
           {
+            "id": "kb-en-directions-blank-1",
+            "prompt": "Turn ___ at the bank. 在银行处向左转。",
+            "answer": "left",
+            "explanation": "turn left 是向左转。",
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据指令辨认路线"
+          },
+          {
             "id": "kb-en-directions-2",
             "prompt": "Stop at the red gate. 在哪里停？",
             "options": [
@@ -1173,6 +1305,18 @@
             "answer": "昨天",
             "explanation": "yesterday 和 visited 都提示过去。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂过去的活动"
+          },
+          {
+            "id": "kb-en-past-blank-1",
+            "prompt": "Yesterday we ___ to the lake. 填 go 的过去式。",
+            "answer": "went",
+            "explanation": "go 的过去式是 went。",
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -1284,6 +1428,21 @@
             "tag": "辨认数位"
           },
           {
+            "id": "kb-math-place-blank-1",
+            "prompt": "在 73125 中，万位上的数字是____。",
+            "answer": "7",
+            "explanation": "从右向左第五位是万位，数字是 7。",
+            "aliases": [
+              "七"
+            ],
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "辨认数位"
+          },
+          {
             "id": "kb-math-place-2",
             "prompt": "37305 中万位的数字表示多少？",
             "options": [
@@ -1371,6 +1530,21 @@
             "answer": "155",
             "explanation": "从 180 中减去 25，得到 155。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "求相邻角"
+          },
+          {
+            "id": "kb-math-angle-blank-1",
+            "prompt": "两个相邻角拼成平角，一个是 70°，另一个是____度。",
+            "answer": "110",
+            "explanation": "180 − 70 = 110。",
+            "aliases": [
+              "一百一十"
+            ],
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -1482,6 +1656,21 @@
             "tag": "比较小数"
           },
           {
+            "id": "kb-math-decimal-blank-1",
+            "prompt": "比较 2.36 和 2.4，较大的数是____。",
+            "answer": "2.4",
+            "explanation": "十分位上的 4 大于 3。",
+            "aliases": [
+              "二点四"
+            ],
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "比较小数"
+          },
+          {
             "id": "kb-math-decimal-2",
             "prompt": "哪一个数更大：3.39 还是 3.4？",
             "options": [
@@ -1569,6 +1758,21 @@
             "answer": "116",
             "explanation": "180 − 50 − 14 = 116。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "三角形内角和"
+          },
+          {
+            "id": "kb-math-triangle-blank-1",
+            "prompt": "三角形两个角都是 55°，第三个角是____度。",
+            "answer": "70",
+            "explanation": "180 − 55 − 55 = 70。",
+            "aliases": [
+              "七十"
+            ],
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -1680,6 +1884,21 @@
             "tag": "用逆运算解方程"
           },
           {
+            "id": "kb-math-equation-blank-1",
+            "prompt": "x + 9 = 26，x = ____。",
+            "answer": "17",
+            "explanation": "26 − 9 = 17。",
+            "aliases": [
+              "十七"
+            ],
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用逆运算解方程"
+          },
+          {
             "id": "kb-math-equation-2",
             "prompt": "x + 7 = 20，x 是多少？",
             "options": [
@@ -1767,6 +1986,21 @@
             "answer": "12",
             "explanation": "底乘高：6 × 2 = 12。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "平行四边形面积"
+          },
+          {
+            "id": "kb-math-area-blank-1",
+            "prompt": "平行四边形底 9 厘米，对应的高 4 厘米，面积是____平方厘米。",
+            "answer": "36",
+            "explanation": "9 × 4 = 36。",
+            "aliases": [
+              "三十六"
+            ],
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -1878,6 +2112,21 @@
             "tag": "同分母分数相加"
           },
           {
+            "id": "kb-math-fraction-blank-1",
+            "prompt": "3/11 + 2/11 = ____（用分数表示）。",
+            "answer": "5/11",
+            "explanation": "分母不变，分子 3 + 2 = 5。",
+            "aliases": [
+              "十一分之五"
+            ],
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "同分母分数相加"
+          },
+          {
             "id": "kb-math-fraction-2",
             "prompt": "3/17 + 2/17 等于多少？",
             "options": [
@@ -1965,6 +2214,21 @@
             "answer": "24",
             "explanation": "一层有 12 个单位立方体，共有 2 层。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "长方体体积"
+          },
+          {
+            "id": "kb-math-volume-blank-1",
+            "prompt": "长方体长 4、宽 3、高 2 厘米，体积是____立方厘米。",
+            "answer": "24",
+            "explanation": "4 × 3 × 2 = 24。",
+            "aliases": [
+              "二十四"
+            ],
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -2076,6 +2340,21 @@
             "tag": "按比分配"
           },
           {
+            "id": "kb-math-ratio-blank-1",
+            "prompt": "35 支笔按 2∶3 分，拿两份的一组得____支。",
+            "answer": "14",
+            "explanation": "35 ÷ 5 × 2 = 14。",
+            "aliases": [
+              "十四"
+            ],
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "按比分配"
+          },
+          {
             "id": "kb-math-ratio-2",
             "prompt": "将 15 张卡按 2∶3 分给甲乙，甲得多少张？",
             "options": [
@@ -2163,6 +2442,21 @@
             "answer": "55%",
             "explanation": "把分母 20 扩大到 100，分子也乘 5，得到 55%。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "百分数的意义"
+          },
+          {
+            "id": "kb-math-percent-blank-1",
+            "prompt": "投篮 20 次命中 15 次，命中率是____%（填数字）。",
+            "answer": "75",
+            "explanation": "15 ÷ 20 = 75%。",
+            "aliases": [
+              "七十五"
+            ],
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],
@@ -2274,6 +2568,21 @@
             "tag": "从比例尺还原距离"
           },
           {
+            "id": "kb-math-scale-blank-1",
+            "prompt": "比例尺 1∶10000，图上 8 厘米表示实际____米。",
+            "answer": "800",
+            "explanation": "80000 厘米等于 800 米。",
+            "aliases": [
+              "八百"
+            ],
+            "type": "填空",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "从比例尺还原距离"
+          },
+          {
             "id": "kb-math-scale-2",
             "prompt": "比例尺为 1∶10000，图上 3 厘米对应实际多少米？",
             "options": [
@@ -2361,6 +2670,21 @@
             "answer": "18",
             "explanation": "9 × 2 = 18 立方厘米。",
             "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "圆柱的体积"
+          },
+          {
+            "id": "kb-math-cylinder-blank-1",
+            "prompt": "圆柱底面积 9 平方厘米，高 6 厘米，体积是____立方厘米。",
+            "answer": "54",
+            "explanation": "9 × 6 = 54。",
+            "aliases": [
+              "五十四"
+            ],
+            "type": "填空",
             "source": "项目原创",
             "review": "待双审",
             "reviewers": [],

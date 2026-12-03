@@ -60,6 +60,7 @@ fun Main.play() {
                     accepted.any { normalizeAnswer(it) == normalizeAnswer(option) }
                 } else option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
+                if (fill) run.put("released",true)
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
                 run.put("points",run.optInt("points")+if(ok) 10 else -5)
                 val known = data.getStringSet("known:$key",emptySet()).orEmpty()
