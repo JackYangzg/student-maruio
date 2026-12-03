@@ -68,7 +68,14 @@ fun Main.play() {
     val prompt = if (feedback) {
         (if (run.getBoolean("correct")) "答对了！ " else "再学一招：") + q.getString("explanation")
     } else q.getString("prompt")
-    stage(heading,prompt,options,key.hashCode(),feedback,select) {
+    val initialX = run.optDouble("worldX",index*1.15+.16).toFloat()
+    val persist: (Float) -> Unit = { x ->
+        if (page == "game" && run.optDouble("worldX") != x.toDouble()) {
+            run.put("worldX",x.toDouble())
+            data.edit().putString("run",run.toString()).commit()
+        }
+    }
+    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,feedback,select) {
             if (index+1 < items.length()) {
                 run.remove("correct")
                 run.put("index",index+1)
@@ -82,6 +89,7 @@ fun Main.play() {
 }
 
 fun Main.pauseGame() {
+    saveWorld?.invoke()
     val voice = pauseVoice
     screen("pause","游戏暂停")
     button("继续游戏") { play() }

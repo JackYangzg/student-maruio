@@ -22,6 +22,7 @@ class Main : Activity() {
     lateinit var panel: LinearLayout
     private var rightPanel: LinearLayout? = null
     fun useRightPanel() { rightPanel?.let { panel = it } }
+    var saveWorld: (() -> Unit)? = null
     var pauseVoice: (() -> Unit)? = null
     var page = ""
     override fun onCreate(state: Bundle?) {
@@ -31,6 +32,7 @@ class Main : Activity() {
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     fun screen(key: String, title: String) {
         speech.stop()
+        saveWorld = null
         pauseVoice = null
         budget.leave()
         page = key
@@ -186,11 +188,12 @@ class Main : Activity() {
     val speech by lazy { Speech(this) }
     val budget by lazy { StudyClock(this) }
     fun rest() {
+        saveWorld?.invoke()
         screen("rest","休息一下吧")
         label("今天已达到家长设定的闯关时长。进度已保存，明天可以继续。")
         button("返回探险岛") { home() }
     }
-    override fun onPause() { speech.stop(); budget.leave(); super.onPause() }
+    override fun onPause() { saveWorld?.invoke(); speech.stop(); budget.leave(); super.onPause() }
     override fun onResume() { super.onResume(); if (page == "game") budget.enter() }
     @Deprecated("Platform back navigation")
     override fun onBackPressed() {

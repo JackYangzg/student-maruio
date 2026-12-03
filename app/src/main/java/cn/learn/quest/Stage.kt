@@ -14,10 +14,18 @@ import kotlin.math.abs
 import kotlin.math.min
 
 /** Coordinates use fractions of the arena to keep movement consistent across screen sizes. */
-private class Runner(private val app: Main, private val choices: Int, private val groundLine: Float, private val onHit: (Int) -> Unit) : View(app) {
-    val halfWidths = FloatArray(choices)
+private class Runner(private val app: Main, private val centers: List<Float>,
+                     private val scenery: Trail, initialX: Float, private val persist: (Float) -> Unit,
+                     private val onHit: (Int) -> Unit) : View(app) {
+    val halfWidths = FloatArray(centers.size)
     var direction = 0
-    private var x = .10f
+    private var x = initialX
+    val camera get() = (x-.36f).coerceAtLeast(0f)
+    var scrollObjects: (Float) -> Unit = {}
+    private val end = centers.last()+.35f
+    private var target: Float? = null
+    private var savedAt = 0L
+    fun save() { persist(x) }
     private var lift = 0f
     private var velocity = 0f
     private var last = 0L
@@ -28,24 +36,35 @@ private class Runner(private val app: Main, private val choices: Int, private va
     private var resolved = false
     fun step(sign: Int) {
         facing = sign
-        val centers = (0 until choices).map { (it+.5f)/choices }
         val next = if (sign > 0) centers.firstOrNull { it > x+.01f } else centers.lastOrNull { it < x-.01f }
-        x = next ?: x
+        target = next
         invalidate()
     }
     fun jump() {
         if (lift == 0f && !resolved) { velocity = 1.48f; postInvalidateOnAnimation() }
     }
-    fun move(sign: Int) { if (sign != 0) facing = sign; direction = sign; postInvalidateOnAnimation() }
+    fun move(sign: Int) {
+        if (sign != 0) { facing = sign; target = null } else save()
+        direction = sign
+        postInvalidateOnAnimation()
+    }
     override fun onWindowFocusChanged(focused: Boolean) {
         super.onWindowFocusChanged(focused)
-        if (!focused) { direction = 0; last = 0 }
+        if (!focused) { direction = 0; target = null; last = 0 }
     }
     override fun onDraw(c: Canvas) {
         val now = SystemClock.uptimeMillis()
         val dt = min((now-last)/1000f,.035f)
         last = now
-        x = (x + direction*.49f*dt).coerceIn(.025f,.975f)
+        val auto = target
+        val speed = .78f*dt
+        if (auto != null) {
+            x += (auto-x).coerceIn(-speed,speed)
+            if (abs(x-auto)<.001f) { x = auto; target = null; save() }
+        } else x = (x + direction*speed).coerceIn(.04f,end)
+        if ((direction != 0 || target != null) && now-savedAt>850) { save(); savedAt = now }
+        scenery.drawPanorama(c,width,height,camera)
+        scrollObjects(camera)
         val before = lift
         if (velocity != 0f || lift > 0f) {
             lift = (lift + velocity*dt).coerceAtLeast(0f)
@@ -53,10 +72,10 @@ private class Runner(private val app: Main, private val choices: Int, private va
         }
         val h = height.toFloat()
         val w = width.toFloat()
-        val ground = h*groundLine
+        val ground = h*scenery.ground
         val heroHeight = h*.205f
         val top = ground-lift*h-heroHeight
-        val xx = x*w
+        val xx = (x-camera)*w
         val halfWidth = heroHeight*hero.width/hero.height*.5f
         paint.color = 0x502e301b
         c.drawOval(xx-halfWidth*.65f,ground-h*.009f,xx+halfWidth*.65f,ground+h*.01f,paint)
@@ -64,18 +83,19 @@ private class Runner(private val app: Main, private val choices: Int, private va
         bounds.set(xx-halfWidth,top,xx+halfWidth,top+heroHeight)
         c.save()
         c.scale(facing.toFloat(),1f,xx,ground-lift*h)
-        if (direction != 0 && lift == 0f) c.rotate((kotlin.math.sin(now/53.0)*3).toFloat(),xx,ground)
+        if ((direction != 0 || target != null) && lift == 0f) c.rotate((kotlin.math.sin(now/53.0)*3).toFloat(),xx,ground)
         c.drawBitmap(hero,null,bounds,paint)
         c.restore()
         val underside = h*.49f
         if (!resolved && before<lift && top<=underside && ground-before*h-heroHeight>=underside) {
-            val index = (x*choices).toInt().coerceIn(0,choices-1)
-            if (abs(x-(index+.5f)/choices) <= halfWidths[index]) {
+            val index = centers.indices.firstOrNull { abs(x-centers[it]) <= halfWidths[it] }
+            if (index != null) {
+                save()
                 resolved = true
                 post { if (isAttachedToWindow) onHit(index) }
             }
         }
-        if (hasWindowFocus() && (direction != 0 || velocity != 0f || lift > 0f)) postInvalidateOnAnimation()
+        if (hasWindowFocus() && (direction != 0 || target != null || velocity != 0f || lift > 0f)) postInvalidateOnAnimation()
     }
 }
 
@@ -83,13 +103,21 @@ private fun face(color: Int, border: Int, app: Main) = GradientDrawable().apply 
     setColor(color); setStroke(app.dp(2),border); cornerRadius = app.dp(4).toFloat()
 }
 
-fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int,
+fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, station: Int,
+               initialX: Float, persist: (Float) -> Unit,
                feedback: Boolean, select: (String) -> Unit, advance: () -> Unit) {
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed)
-    world.addView(scenery,-1,-1)
-    val runner = Runner(this,options.size.coerceAtLeast(1),scenery.ground) { i -> if (!feedback) select(options[i]) }
+    val centers = options.indices.map { station*1.15f+.32f+(it+.5f)/options.size }
+    val runner = Runner(this,centers,scenery,initialX,persist) { i -> if (!feedback) select(options[i]) }
     world.addView(runner,-1,-1)
+    saveWorld = runner::save
+    val signs = mutableListOf<TextView>()
+    runner.scrollObjects = { camera ->
+        signs.forEachIndexed { index,sign ->
+            sign.translationX = (centers[index]-camera)*world.width-sign.layoutParams.width/2f
+        }
+    }
     if (!feedback) {
         options.forEachIndexed { i,answer ->
             val sign = TextView(this).apply {
@@ -99,6 +127,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int,
                 setPadding(dp(12),dp(3),dp(12),0)
                 background = getDrawable(R.drawable.ingot)
             }
+            signs.add(sign)
             world.addView(sign)
             world.addOnLayoutChangeListener { _,l,t,r,b,_,_,_,_ ->
                 val cell = (r-l)/options.size
@@ -108,7 +137,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int,
                 val bh = min(((b-t)*.27f).toInt(),dp(78))
                 if (sign.layoutParams.width != bw || sign.layoutParams.height != bh)
                     sign.layoutParams = FrameLayout.LayoutParams(bw,bh)
-                sign.translationX = cell*(i+.5f)-bw/2f
+                sign.translationX = (centers[i]-runner.camera)*(r-l)-bw/2f
                 sign.translationY = (b-t)*.49f-bh
             }
         }

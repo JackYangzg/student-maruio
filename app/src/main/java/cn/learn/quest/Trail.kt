@@ -18,12 +18,22 @@ class Trail(context: Context, private val stops: Int, seed: Int = Random.nextInt
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     fun markerHeight(i: Int) = heights[i]
 
-    override fun onDraw(canvas: Canvas) {
-        canvas.save()
-        if (reflected) canvas.scale(-1f,1f,width*.5f,height*.5f)
+    fun drawPanorama(canvas: Canvas, width: Int, height: Int, camera: Float) {
+        // Adjacent panels share the exact same edge texels at the mirrored join.
+        val tile = kotlin.math.floor(camera).toInt()
+        val offset = ((camera-tile)*width).toInt()
         scene.setBounds(0,0,width,height)
-        scene.draw(canvas)
-        canvas.restore()
+        for (i in 0..1) {
+            canvas.save()
+            canvas.translate((i*width-offset).toFloat(),0f)
+            if (reflected xor ((tile+i)%2 == 1)) canvas.scale(-1f,1f,width*.5f,height*.5f)
+            scene.draw(canvas)
+            canvas.restore()
+        }
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        drawPanorama(canvas,width,height,0f)
         if (stops < 2) return
         val path = Path()
         val spacing = width.toFloat()/stops
