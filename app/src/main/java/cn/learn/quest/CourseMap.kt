@@ -70,6 +70,13 @@ fun Main.map() {
         screen("chapter","$subject · $name")
         label("$grade · $edition · " + (term ?: "体验关"))
         val routeLevels = routeCount(all.length())
+        // 每一节(知识点)的掌握进度:答对即计入 known 题集,实时可见。
+        val knownIds = data.getStringSet("known:$key",emptySet()).orEmpty()
+        items.forEach { level ->
+            val qids = level.getJSONArray("questions").objects().map { it.getString("id") }
+            val mastered = qids.count { it in knownIds }
+            label("· ${level.optString("point")}　掌握 $mastered/${qids.size} 题",15)
+        }
         panel.addView(Trail(this,routeLevels.coerceAtMost(4),key.hashCode(),theme),-1,dp(155))
         useRightPanel()
         if (all.length() == 0) { label("本章暂无题目。"); button("返回课程地图") { map() }; return }
@@ -87,9 +94,16 @@ fun Main.map() {
     panel = sceneryColumn
     chapters.keys.toList().chunked(4).forEachIndexed { page,names -> chapterScene(names,page*4,::openChapter) }
     useRightPanel()
-    chapters.entries.forEachIndexed { index, (name, items) ->
-        val done = items.count { data.contains("stars:" + it.getString("id")) }
-        button("$name　$done/${items.size} 关") { openChapter(name) }
+    chapters.entries.forEach { (name, items) ->
+        // 章节进度标识:掌握题数随答对实时增长,通关后另加星级与次数。
+        val pool = items.flatMap { it.getJSONArray("questions").objects() }
+        val knownIds = data.getStringSet("known:ch:$name",emptySet()).orEmpty()
+        val mastered = pool.count { it.getString("id") in knownIds }
+        val stars = data.getInt("stars:ch:$name",0)
+        val finishes = data.getInt("finishes:ch:$name",0)
+        val badge = "　掌握 $mastered/${pool.size} 题" + if (finishes>0)
+            "　" + "★".repeat(stars) + "☆".repeat(3-stars) + " · 已闯 $finishes 次" else ""
+        button("$name$badge") { openChapter(name) }
     }
     button("返回探险岛") { home() }
 }
@@ -101,7 +115,7 @@ private fun Main.chapterScene(names: List<String>, first: Int, open: (String) ->
     val height = dp(205)
     names.forEachIndexed { i,name ->
         val marker = Button(this).apply {
-            text = (first+i+1).toString()
+            text = (first+i+1).toString() + if (data.getInt("finishes:ch:$name",0)>0) "✓" else ""
             contentDescription = "进入第 ${first+i+1} 章 · $name"
             minimumWidth = 0
             minWidth = 0

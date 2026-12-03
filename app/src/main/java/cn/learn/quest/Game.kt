@@ -241,22 +241,41 @@ private fun Main.writeAnswer(q: JSONObject, subject: String, submit: (String) ->
     val field = input("填写答案")
     field.imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or android.view.inputmethod.EditorInfo.IME_ACTION_DONE
     field.isSaveEnabled = false
+    var judging = false
     val finish = {
         val value = field.text.toString().trim()
         if (value.isEmpty()) message("请先输入或说出答案") else {
             (getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
                 .hideSoftInputFromWindow(field.windowToken,0)
-            submit(value)
+            val accepted = q.optJSONArray("aliases")?.strings().orEmpty() + q.getString("answer")
+            val localOk = accepted.any {
+                normalizeAnswer(QuestionMarkdown.render(it).toString())==normalizeAnswer(value) || normalizeAnswer(it)==normalizeAnswer(value) }
+            when {
+                localOk -> submit(value)
+                !DeepSeek.ready() -> submit(value)
+                judging -> message("老师正在判题，稍候")
+                else -> {
+                    // 本地匹配不上的写法再请大模型判等价；离线或判失败按本地结果计。
+                    judging = true
+                    message("AI 老师正在判题…")
+                    Thread {
+                        val verdict = DeepSeek.judge(q.getString("prompt"), q.getString("answer"), value)
+                        runOnUiThread {
+                            judging = false
+                            if (page != "writing") return@runOnUiThread
+                            submit(if (verdict == true) q.getString("answer") else value)
+                        }
+                    }.start()
+                }
+            }
         }
     }
     field.setOnEditorActionListener { _,action,_ ->
         if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { finish(); true } else false
     }
     button("提交答案") { finish() }
-    if (data.getBoolean("voice",false)) {
-        val english = subject == "英语"
-        speech.dictation(if (english) "en-US" else "zh-CN") { field.setText(it); field.setSelection(it.length) }
-    }
+    // 语音回答常驻可用（识别失败仍可键入）
+    speech.dictation(if (subject=="英语") "en-US" else "zh-CN") { field.setText(it); field.setSelection(it.length) }
     button("返回关卡") { play() }
 }
 

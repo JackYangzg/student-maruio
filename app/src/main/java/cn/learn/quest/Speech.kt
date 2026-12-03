@@ -39,43 +39,51 @@ class Speech(private val app: Main) {
             }
         }
     }
+    /** 识别前置检查：缺权限则现场申请，缺端侧识别服务则提示。 */
+    private fun canRecognize(): Boolean {
+        if (app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            app.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO),21)
+            return false
+        }
+        if (Build.VERSION.SDK_INT < 31 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(app)) {
+            app.message("本机缺少离线识别服务")
+            return false
+        }
+        return true
+    }
+    /** 启动一次端侧识别，结果或失败提示经 receive/消息返回。 */
+    private fun listen(language: String, retry: String, receive: (String) -> Unit) {
+        val token = generation
+        runCatching {
+            val service = SpeechRecognizer.createOnDeviceSpeechRecognizer(app)
+            recognizer = service
+            service.setRecognitionListener(object : RecognitionListener {
+                override fun onResults(result: Bundle) {
+                    if (token != generation) return
+                    val text = result.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()
+                    stop()
+                    if (text.isNullOrBlank()) app.message(retry) else receive(text)
+                }
+                override fun onError(error: Int) { if (token == generation) { stop(); app.message(retry) } }
+                override fun onReadyForSpeech(params: Bundle?) {}
+                override fun onBeginningOfSpeech() {}
+                override fun onRmsChanged(rmsdB: Float) {}
+                override fun onBufferReceived(buffer: ByteArray?) {}
+                override fun onEndOfSpeech() {}
+                override fun onPartialResults(partialResults: Bundle?) {}
+                override fun onEvent(eventType: Int, params: Bundle?) {}
+            })
+            service.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,language))
+        }.onFailure { stop(); app.message(retry) }
+    }
     fun dictation(language: String, receive: (String) -> Unit) {
         val hold = Button(app).apply { text = "按住说答案，松开结束" }
         app.panel.addView(hold)
         hold.setOnTouchListener { _, event ->
             when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    stop()
-                    if (app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
-                        app.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO),21)
-                    else if (Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(app)) {
-                        val token = generation
-                        runCatching {
-                            val service = SpeechRecognizer.createOnDeviceSpeechRecognizer(app)
-                            recognizer = service
-                            service.setRecognitionListener(object : RecognitionListener {
-                                override fun onResults(result: Bundle) {
-                                    if (token != generation) return
-                                    val text = result.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()
-                                    stop()
-                                    if (text.isNullOrBlank()) app.message("请重试或键入答案")
-                                    else receive(text)
-                                }
-                                override fun onError(error: Int) { if (token == generation) { stop(); app.message("识别未完成，可键入答案") } }
-                                override fun onReadyForSpeech(params: Bundle?) {}
-                                override fun onBeginningOfSpeech() {}
-                                override fun onRmsChanged(rmsdB: Float) {}
-                                override fun onBufferReceived(buffer: ByteArray?) {}
-                                override fun onEndOfSpeech() {}
-                                override fun onPartialResults(results: Bundle?) {}
-                                override fun onEvent(eventType: Int, params: Bundle?) {}
-                            })
-                            service.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,language))
-                        }.onFailure { stop(); app.message("本机识别不可用，请键入答案") }
-                    } else app.message("本机缺少离线识别服务，请键入答案")
-                }
+                MotionEvent.ACTION_DOWN -> { stop(); if (canRecognize()) listen(language,"请重试或键入答案",receive) }
                 MotionEvent.ACTION_UP -> recognizer?.stopListening()
                 MotionEvent.ACTION_CANCEL -> stop()
             }

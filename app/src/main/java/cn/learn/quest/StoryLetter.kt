@@ -6,10 +6,7 @@ import android.view.View
 import android.widget.*
 import android.text.Layout
 import android.text.StaticLayout
-import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URL
-import javax.net.ssl.HttpsURLConnection
 import kotlin.random.Random
 
 private data class StoryIdea(val hero:String,val place:String,val objectName:String,val local:String)
@@ -25,25 +22,9 @@ private fun idea(seed:Int):StoryIdea {
     return StoryIdea(hero,place,story.first,story.second)
 }
 
-private fun generateStory(key:String,model:String,idea:StoryIdea,limit:Int):String {
-    // 密钥经构建时从 .env.local 注入 BuildConfig，应用内无配置入口。
-    val connection=URL("https://api.deepseek.com/chat/completions").openConnection() as HttpsURLConnection
-    try {
-        connection.requestMethod="POST"
-        connection.instanceFollowRedirects=false
-        connection.connectTimeout=5000
-        connection.readTimeout=12000
-        connection.doOutput=true
-        connection.setRequestProperty("Authorization","Bearer $key")
-        connection.setRequestProperty("Content-Type","application/json")
-        val prompt="给小学生写一则温暖、有小转折的完整中文童话。${idea.hero}在${idea.place}遇到${idea.objectName}。只写一段正文，不加标题、链接或标记。含标点最多${limit}个字。"
-        val payload=JSONObject().put("model",model).put("max_tokens",384)
-            .put("messages",JSONArray().put(JSONObject().put("role","user").put("content",prompt)))
-        connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-        val json=connection.inputStream.bufferedReader().use { JSONObject(it.readText()) }
-        return json.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content").trim()
-    } finally { connection.disconnect() }
-}
+private fun storyPrompt(idea:StoryIdea,limit:Int):String =
+    "给小学生写一则温暖、有小转折的完整中文童话。${idea.hero}在${idea.place}遇到${idea.objectName}。" +
+        "只写一段正文，不加标题、链接或标记。含标点最多${limit}个字。"
 
 internal fun Main.closeStory() {
     val run=JSONObject(data.getString("run",null) ?: return home())
@@ -116,11 +97,9 @@ internal fun Main.storyLetter(run:JSONObject) {
             run.put("storyText",story)
             data.edit().putString("run",run.toString()).commit()
         }
-        val key=BuildConfig.DEEPSEEK_KEY
-        val model=BuildConfig.DEEPSEEK_MODEL
-        if(run.has("storyText") || key.isBlank()) show(run.optString("storyText",scene.local))
+        if(run.has("storyText") || !DeepSeek.ready()) show(run.optString("storyText",scene.local))
         else Thread {
-            val story=runCatching { generateStory(key,model,scene,limit) }.getOrDefault(scene.local)
+            val story=DeepSeek.story(storyPrompt(scene,limit)) ?: scene.local
             runOnUiThread { if(root.isAttachedToWindow && page=="story") show(story) }
         }.start()
     }
