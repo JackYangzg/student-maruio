@@ -32,6 +32,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val hero = (app.getDrawable(R.drawable.explorer) as android.graphics.drawable.BitmapDrawable).bitmap
     private val bounds = RectF()
+    private val walk = (app.getDrawable(R.drawable.walk) as android.graphics.drawable.BitmapDrawable).bitmap
+    private var stride = 0f
+    private var horizontalSpeed = 0f
     private var facing = 1
     private var resolved = false
     fun step(sign: Int) {
@@ -50,18 +53,22 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
     override fun onWindowFocusChanged(focused: Boolean) {
         super.onWindowFocusChanged(focused)
-        if (!focused) { direction = 0; target = null; last = 0 }
+        if (!focused) { horizontalSpeed = 0f; direction = 0; target = null; last = 0 }
     }
     override fun onDraw(c: Canvas) {
         val now = SystemClock.uptimeMillis()
         val dt = min((now-last)/1000f,.035f)
         last = now
         val auto = target
-        val speed = .78f*dt
-        if (auto != null) {
-            x += (auto-x).coerceIn(-speed,speed)
-            if (abs(x-auto)<.001f) { x = auto; target = null; save() }
-        } else x = (x + direction*speed).coerceIn(.04f,end)
+        val intent = if (auto == null) direction.toFloat() else kotlin.math.sign(auto-x)
+        val desired = intent*.34f
+        horizontalSpeed += (desired-horizontalSpeed).coerceIn(-1.9f*dt,1.9f*dt)
+        val oldX = x
+        x = (x+horizontalSpeed*dt).coerceIn(.04f,end)
+        if (auto != null && (auto-x)*(auto-oldX)<=0f) {
+            x = auto; target = null; horizontalSpeed = 0f; save()
+        }
+        stride += abs(x-oldX)*23f
         if ((direction != 0 || target != null) && now-savedAt>850) { save(); savedAt = now }
         scenery.drawPanorama(c,width,height,camera)
         scrollObjects(camera)
@@ -83,8 +90,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         bounds.set(xx-halfWidth,top,xx+halfWidth,top+heroHeight)
         c.save()
         c.scale(facing.toFloat(),1f,xx,ground-lift*h)
-        if ((direction != 0 || target != null) && lift == 0f) c.rotate((kotlin.math.sin(now/53.0)*3).toFloat(),xx,ground)
-        c.drawBitmap(hero,null,bounds,paint)
+        if (abs(horizontalSpeed)>.015f && lift==0f) {
+            val frame = stride.toInt()%4
+            val cell = walk.width/4
+            c.drawBitmap(walk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
+        } else c.drawBitmap(hero,null,bounds,paint)
         c.restore()
         val underside = h*.49f
         if (!resolved && before<lift && top<=underside && ground-before*h-heroHeight>=underside) {
@@ -95,7 +105,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 post { if (isAttachedToWindow) onHit(index) }
             }
         }
-        if (hasWindowFocus() && (direction != 0 || target != null || velocity != 0f || lift > 0f)) postInvalidateOnAnimation()
+        if (hasWindowFocus() && (horizontalSpeed != 0f || direction != 0 || target != null || velocity != 0f || lift > 0f)) postInvalidateOnAnimation()
     }
 }
 
