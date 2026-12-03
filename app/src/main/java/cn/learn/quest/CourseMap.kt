@@ -55,7 +55,7 @@ fun Main.map() {
         val items = chapters.getValue(name)
         screen("chapter","$subject · $name")
         label("$grade · $edition · " + (term ?: "体验关"))
-        panel.addView(Trail(this,-1,items.size.coerceAtMost(4)),-1,dp(155))
+        panel.addView(Trail(this,items.size.coerceAtMost(4)),-1,dp(155))
         useRightPanel()
         for (level in items) {
             val key = level.getString("id")
@@ -86,7 +86,7 @@ fun Main.map() {
 
 private fun Main.chapterScene(names: List<String>, first: Int, open: (String) -> Unit) {
     val frame = android.widget.FrameLayout(this)
-    val trail = Trail(this,-1,names.size)
+    val trail = Trail(this,names.size)
     frame.addView(trail,-1,-1)
     val height = dp(205)
     names.forEachIndexed { i,name ->
