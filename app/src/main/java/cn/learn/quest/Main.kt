@@ -37,7 +37,7 @@ class Main : Activity() {
         budget.leave()
         page = key
         if (key == "game") budget.enter()
-        val wide = key in setOf("map","chapter","game","pause","result","rest")
+        val wide = key in setOf("map","chapter","game","writing","pause","result","rest")
         requestedOrientation = if (wide) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val immersive = if (wide) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY else 0
@@ -201,7 +201,7 @@ class Main : Activity() {
             "consent","chooser" -> finish()
             "home" -> chooser()
             "game" -> pauseGame()
-            "pause" -> play()
+            "pause","writing" -> play()
             "chapter" -> map()
             "chapterGrowth" -> growth()
             else -> if (id.isEmpty()) chooser() else home()

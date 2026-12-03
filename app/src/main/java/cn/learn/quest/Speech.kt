@@ -24,7 +24,7 @@ class Speech(private val app: Main) {
         reader?.shutdown()
         reader = null
     }
-    fun controls(prompt: String, options: List<String>, select: (String) -> Unit) {
+    fun readControl(prompt: String) {
         app.button("朗读题目") {
             stop()
             val token = generation
@@ -38,6 +38,8 @@ class Speech(private val app: Main) {
                 }
             }
         }
+    }
+    fun dictation(language: String, receive: (String) -> Unit) {
         val hold = Button(app).apply { text = "按住说答案，松开结束" }
         app.panel.addView(hold)
         hold.setOnTouchListener { _, event ->
@@ -56,12 +58,10 @@ class Speech(private val app: Main) {
                                     if (token != generation) return
                                     val text = result.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()
                                     stop()
-                                    val choice = options.firstOrNull { it.equals(text,true) }
-                                    if (choice == null) app.message("未匹配选项，请重试或点选")
-                                    else android.app.AlertDialog.Builder(app).setMessage("提交「$choice」？")
-                                        .setNegativeButton("取消",null).setPositiveButton("提交") { _,_ -> select(choice) }.show()
+                                    if (text.isNullOrBlank()) app.message("请重试或键入答案")
+                                    else receive(text)
                                 }
-                                override fun onError(error: Int) { if (token == generation) { stop(); app.message("识别未完成，可点选答案") } }
+                                override fun onError(error: Int) { if (token == generation) { stop(); app.message("识别未完成，可键入答案") } }
                                 override fun onReadyForSpeech(params: Bundle?) {}
                                 override fun onBeginningOfSpeech() {}
                                 override fun onRmsChanged(rmsdB: Float) {}
@@ -72,9 +72,9 @@ class Speech(private val app: Main) {
                             })
                             service.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"zh-CN"))
-                        }.onFailure { stop(); app.message("本机识别不可用，请点选答案") }
-                    } else app.message("本机缺少离线识别服务，请点选答案")
+                                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,language))
+                        }.onFailure { stop(); app.message("本机识别不可用，请键入答案") }
+                    } else app.message("本机缺少离线识别服务，请键入答案")
                 }
                 MotionEvent.ACTION_UP -> recognizer?.stopListening()
                 MotionEvent.ACTION_CANCEL -> stop()

@@ -134,7 +134,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                feedback: Boolean, select: (String) -> Unit, advance: () -> Unit) {
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed)
-    val centers = options.indices.map { station*1.15f+.32f+(it+.5f)/options.size }
+    val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f) else options.indices.map { station*1.15f+.32f+(it+.5f)/options.size }
     val encounter = ForestEncounter(this,centers,run)
     val stats = TextView(this)
     fun updateStats() { stats.text = "积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
@@ -242,7 +242,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     control("↑","跳跃",Gravity.BOTTOM or Gravity.RIGHT,16,64) { runner.jump() }
     if (feedback) control("➜","前往下一站",Gravity.BOTTOM or Gravity.RIGHT,90,54) { advance() }
-    else control("✦","发射能量弹",Gravity.BOTTOM or Gravity.RIGHT,90,54) { runner.fire() }
+    else if (!encounter.fill) control("✦","发射能量弹",Gravity.BOTTOM or Gravity.RIGHT,90,54) { runner.fire() }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
     setContentView(world)
 

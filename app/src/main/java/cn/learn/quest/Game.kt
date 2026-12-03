@@ -50,10 +50,15 @@ fun Main.play() {
         return map()
     }
     screen("game",level.getString("point"))
-    val options = q.getJSONArray("options").strings()
+    val fill = q.optString("type") == "填空"
+    run.put("fillStation",fill)
+    val options = if (fill) listOf("答题卷轴") else q.getJSONArray("options").strings()
         val select: (String) -> Unit = select@{ option ->
-                if ((page != "game" && page != "pause") || run.has("correct") || budget.exhausted()) return@select
-                val ok = option == q.getString("answer")
+                if ((page != "game" && page != "writing") || run.has("correct") || budget.exhausted()) return@select
+                val ok = if (fill) {
+                    val accepted = q.optJSONArray("aliases")?.strings().orEmpty()+q.getString("answer")
+                    accepted.any { normalizeAnswer(it) == normalizeAnswer(option) }
+                } else option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
                 run.put("points",run.optInt("points")+if(ok) 10 else -5)
@@ -72,12 +77,15 @@ fun Main.play() {
     } else q.getString("prompt")
     val initialX = run.optDouble("worldX",index*1.15+.16).toFloat()
     val persist: (Float) -> Unit = { x ->
-        if (page == "game" && run.optDouble("worldX") != x.toDouble()) {
+        if (page == "game") {
             run.put("worldX",x.toDouble())
             data.edit().putString("run",run.toString()).commit()
         }
     }
-    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,select) {
+    val respond: (String) -> Unit = { answer ->
+        if (fill) writeAnswer(q,select) else select(answer)
+    }
+    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,respond) {
             if (index+1 < items.length()) {
                 for (field in listOf("correct","chosen","released","collected","dropAge")) run.remove(field)
                 run.put("index",index+1)
@@ -86,7 +94,7 @@ fun Main.play() {
             } else settle(run)
     }
     pauseVoice = if (!feedback && data.getBoolean("voice",false)) {
-        { speech.controls(q.getString("prompt"),options,select) }
+        { speech.readControl(q.getString("prompt")) }
     } else null
 }
 
@@ -122,3 +130,32 @@ fun Main.settle(run: JSONObject) {
 }
 
 fun Main.resumeLevel(run: JSONObject) = activate(run,false)
+
+private fun normalizeAnswer(text: String) = java.text.Normalizer.normalize(text,java.text.Normalizer.Form.NFKC)
+    .trim().trimEnd('。','.', '！','!','？','?').trim().lowercase(java.util.Locale.ROOT)
+
+private fun Main.writeAnswer(q: JSONObject, submit: (String) -> Unit) {
+    saveWorld?.invoke()
+    screen("writing","填空 · 游戏已暂停")
+    label(q.getString("prompt"))
+    val field = input("填写答案")
+    field.imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+    field.isSaveEnabled = false
+    val finish = {
+        val value = field.text.toString().trim()
+        if (value.isEmpty()) message("请先输入或说出答案") else {
+            (getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                .hideSoftInputFromWindow(field.windowToken,0)
+            submit(value)
+        }
+    }
+    field.setOnEditorActionListener { _,action,_ ->
+        if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { finish(); true } else false
+    }
+    button("提交答案") { finish() }
+    if (data.getBoolean("voice",false)) {
+        val english = q.getString("id").contains("-en-")
+        speech.dictation(if (english) "en-US" else "zh-CN") { field.setText(it); field.setSelection(it.length) }
+    }
+    button("返回关卡") { play() }
+}

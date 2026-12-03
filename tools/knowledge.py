@@ -31,7 +31,15 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
                                   review="待双审", reviewers=[], copyright="项目原创", tag=unit["point"]))
         if not questions or not all(unit[k] for k in ("objective","example","source","unit","point")):
             raise ValueError(f"Incomplete unit: {key}")
-        level = {k:v for k,v in unit.items() if k != "practice"}
+        if "fill" in unit:
+            blank = unit["fill"]
+            qid = key + "-" + blank["id"]
+            if qid in ids or not all(blank[k] for k in ("prompt","answer","explanation")):
+                raise ValueError(f"Invalid blank: {qid}")
+            ids.add(qid)
+            questions.insert(1,dict(blank,id=qid,type="填空",source="项目原创",review="待双审",
+                                    reviewers=[],copyright="项目原创",tag=unit["point"]))
+        level = {k:v for k,v in unit.items() if k not in ("practice","fill")}
         level.update(status="原创自学 · 待双审", questions=questions)
         book = next((book for book in books if all(book[k] == unit[k] for k in ("grade","subject","term"))), None)
         if book is None:

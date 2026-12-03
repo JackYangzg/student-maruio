@@ -24,7 +24,9 @@ for file in sorted((root/'curriculum').glob('*.json')):
             for q in level['questions']:
                 assert all(q[k] for k in ('id','prompt','explanation','source','type','tag'))
                 assert q['review'] == '已双审' and len(set(filter(None,q['reviewers']))) >= 2
-                assert q['copyright'] == '已授权' and q['answer'] in q['options'] and len(set(q['options'])) >= 2
+                assert q['copyright'] == '已授权' and q['answer']
+                if q['type'] != '填空':
+                    assert q['answer'] in q['options'] and len(set(q['options'])) >= 2
                 assert q['id'] not in question_ids
                 question_ids.add(q['id'])
     books.append(book)
