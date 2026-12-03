@@ -34,8 +34,11 @@ fun Main.begin(level: JSONObject, review: Boolean) {
     val items = if (review) pool.filter { it in missed }
         else pool.shuffled().take(SESSION_QUESTIONS)
     val start = {
+        // 把抽中的完整题目内嵌进存档:章节路线的合成 id 不在题库中,且题库更新后旧存档仍可续玩。
+        val byId = level.getJSONArray("questions").objects().associateBy { it.getString("id") }
+        val chosen = JSONArray(items.mapNotNull { byId[it] })
         val run = JSONObject().put("key",key).put("items",JSONArray(items)).put("index",0)
-            .put("score",0).put("review",review)
+            .put("score",0).put("review",review).put("questions",chosen)
         activate(run,true)
     }
     if (checkpoint(key) != null) confirm("重新开始本关？本关上一次未完成的练习将被替换。",start) else start()
@@ -44,21 +47,25 @@ fun Main.play() {
     if (budget.exhausted()) return rest()
     val run = JSONObject(data.getString("run",null) ?: return home())
     val key = run.getString("key")
-    val level = levels.firstOrNull { it.getString("id") == key } ?: run {
+    val embedded = run.optJSONArray("questions")?.objects()
+    val level = levels.firstOrNull { it.getString("id") == key }
+    if (level == null && embedded.isNullOrEmpty()) {
         data.edit().remove("run").commit()
         message("题库已更新，上次闯关进度已重置")
         return map()
     }
+    val point = level?.optString("chapter",level.optString("point")) ?: key.removePrefix("ch:")
     val items = run.getJSONArray("items")
     val index = run.getInt("index")
     val qid = items.getString(index)
-    val q = level.getJSONArray("questions").objects().firstOrNull { it.getString("id") == qid }
+    val q = (embedded ?: level!!.getJSONArray("questions").objects())
+        .firstOrNull { it.getString("id") == qid }
     if (q == null) {
         data.edit().remove("run").commit()
         message("题包已更新，请重新选择关卡")
         return map()
     }
-    screen("game",level.optString("chapter",level.getString("point")))
+    screen("game",point)
     val fill = q.optString("type") == "填空"
     val multi = q.optString("type") == "多选"
     run.put("fillStation",fill).put("multiStation",multi)
@@ -95,7 +102,7 @@ fun Main.play() {
     }
     val respond: (String) -> Unit = { answer ->
         when {
-            fill -> writeAnswer(q,level.getString("subject"),select)
+            fill -> writeAnswer(q,level?.optString("subject") ?: "",select)
             multi -> writeMultiAnswer(q,select)
             else -> select(answer)
         }

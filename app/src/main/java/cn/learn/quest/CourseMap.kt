@@ -83,7 +83,7 @@ fun Main.map() {
     useRightPanel()
     chapters.entries.forEachIndexed { index, (name, items) ->
         val done = items.count { data.contains("stars:" + it.getString("id")) }
-        button("第 ${index+1} 章 · $name　$done/${items.size} 关") { openChapter(name) }
+        button("$name　$done/${items.size} 关") { openChapter(name) }
     }
     button("返回探险岛") { home() }
 }
