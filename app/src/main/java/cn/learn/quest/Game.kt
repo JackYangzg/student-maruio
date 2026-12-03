@@ -81,10 +81,9 @@ fun Main.play() {
         return map()
     }
     screen("game",level.getString("point"))
-    panel.addView(android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply {
-        max = items.length(); progress = index + if (run.has("correct")) 1 else 0
-        contentDescription = "闯关进度"
-    })
+    panel.addView(Trail(this,index,items.length()).apply {
+        contentDescription = "岛屿路线：第 ${index+1} 站，共 ${items.length()} 站"
+    }, -1, dp(96))
     label("第 ${index+1} / ${items.length()} 站")
     label(q.getString("prompt"),24)
     if (!run.has("correct")) {
