@@ -1,11 +1,147 @@
 package cn.learn.quest
+
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.SharedPreferences
 import android.os.Bundle
-import android.widget.TextView
+import android.text.InputType
+import android.view.View
+import android.widget.*
+import java.security.MessageDigest
+import java.util.UUID
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+import org.json.JSONArray
 
 class Main : Activity() {
+    val global by lazy { getSharedPreferences("guardian", MODE_PRIVATE) }
+    val profiles get() = global.getStringSet("ids", emptySet()).orEmpty().sorted()
+    var id = ""
+    val data: SharedPreferences get() {
+        require(id in profiles)
+        return getSharedPreferences("learner-" + id, MODE_PRIVATE)
+    }
+    lateinit var panel: LinearLayout
+    var page = ""
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        setContentView(TextView(this).apply { text = "知识探险岛" })
+        if (global.contains("pin")) chooser() else consent()
+    }
+    fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    fun screen(key: String, title: String) {
+        page = key
+        val scroll = ScrollView(this)
+        panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22),dp(32),dp(22),dp(28))
+        }
+        scroll.addView(panel)
+        setContentView(scroll)
+        scroll.setOnApplyWindowInsetsListener { v, i ->
+            v.setPadding(0,i.systemWindowInsetTop,0,i.systemWindowInsetBottom)
+            i
+        }
+        scroll.requestApplyInsets()
+        label(title,28)
+    }
+    fun label(value: String, size: Int = 18) {
+        panel.addView(TextView(this).apply {
+            text = value
+            textSize = size.toFloat()
+            setTextColor(0xff163b38.toInt())
+            setPadding(0,dp(8),0,dp(8))
+        })
+    }
+    fun button(value: String, action: () -> Unit) {
+        panel.addView(Button(this).apply { text = value; isAllCaps = false; setOnClickListener { action() } })
+    }
+    fun input(hintText: String, secret: Boolean = false) = EditText(this).also {
+        it.hint = hintText
+        if (secret) it.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        it.isSingleLine = true
+        panel.addView(it)
+    }
+    fun message(s: String) = Toast.makeText(this,s,Toast.LENGTH_SHORT).show()
+    fun hash(pin: String, salt: String): String {
+        val spec = PBEKeySpec(pin.toCharArray(),salt.toByteArray(),100000,256)
+        return android.util.Base64.encodeToString(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded,2)
+    }
+    fun consent() {
+        screen("consent","监护人告知与同意")
+        label("学习昵称、设置、成绩与错题保存在本机。无需实名。可在家长中心删除档案或撤回同意。体验版无广告，无联网权限。可选语音仅使用设备离线服务。")
+        val field = input("设置至少六位数字家长密码",true)
+        button("同意并启用本机学习") {
+            val pin = field.text.toString()
+            if (!pin.matches(Regex("[0-9]{6,16}"))) message("请输入 6 至 16 位数字")
+            else {
+                val salt = UUID.randomUUID().toString()
+                global.edit().putString("salt",salt).putString("pin",hash(pin,salt)).commit()
+                chooser()
+            }
+        }
+        button("退出") { finish() }
+    }
+    fun chooser() {
+        id = ""
+        screen("chooser","选择学习档案")
+        profiles.forEach { key ->
+            val p = getSharedPreferences("learner-" + key,MODE_PRIVATE)
+            button(p.getString("name","学习者")!!) { id = key; home() }
+        }
+        val field = input("新档案昵称")
+        button("创建档案") {
+            val name = field.text.toString().trim()
+            if (name.length !in 1..20) message("昵称需要 1 至 20 个字符")
+            else {
+                id = UUID.randomUUID().toString()
+                getSharedPreferences("learner-" + id,MODE_PRIVATE).edit().putString("name",name).commit()
+                global.edit().putStringSet("ids",(profiles + id).toSet()).commit()
+                home()
+            }
+        }
+        button("家长中心") { gate() }
+    }
+    fun gate() {
+        screen("gate","家长验证")
+        val field = input("家长密码",true)
+        button("验证") {
+            if (hash(field.text.toString(),global.getString("salt","")!!) == global.getString("pin","")) parent()
+            else message("密码不正确")
+        }
+    }
+    fun parent() {
+        screen("parent","家长中心")
+        if (id.isNotEmpty()) {
+            label(data.getString("name","")!!)
+            button("删除此档案及学习记录") { confirm("删除此档案？") {
+                global.edit().putStringSet("ids",(profiles - id).toSet()).commit()
+                deleteSharedPreferences("learner-" + id)
+                chooser()
+            } }
+        }
+        button("撤回同意并删除全部本地档案") { confirm("清除本机全部学习数据？") {
+            profiles.forEach { deleteSharedPreferences("learner-" + it) }
+            global.edit().clear().commit()
+            id = ""
+            consent()
+        } }
+        button("返回") { chooser() }
+    }
+    fun confirm(prompt: String, yes: () -> Unit) {
+        AlertDialog.Builder(this).setMessage(prompt).setNegativeButton("取消",null)
+            .setPositiveButton("确认") { _,_ -> yes() }.show()
+    }
+    fun home() {
+        screen("home",data.getString("name","")!! + "的探险岛")
+        button("家长中心") { gate() }
+        button("切换档案") { chooser() }
+    }
+    @Deprecated("Platform back navigation")
+    override fun onBackPressed() {
+        when (page) {
+            "consent","chooser" -> finish()
+            "home" -> chooser()
+            else -> if (id.isEmpty()) chooser() else home()
+        }
     }
 }
