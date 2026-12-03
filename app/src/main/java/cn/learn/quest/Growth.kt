@@ -62,7 +62,8 @@ private fun Main.chapterGrowth(title: String, entries: List<org.json.JSONObject>
             label(level.getString("subject") + " · " + level.getString("point"),22)
             label("★".repeat(stars) + "☆".repeat(3-stars) + "   最佳 " + data.getInt("best:$key",0) +
                 "/$count · 最近 " + data.getInt("latest:$key",0) + "/$count\n当前掌握 $known/$count 道 · 已复练 $reviews 次")
-            if (data.contains("arcade:$key")) label("最近闯关积分 " + data.getInt("arcade:$key",0))
+            if (data.contains("interactions:$key")) label("最近答题分 " + data.getInt("arcade:$key",0) + " · 互动分 " + data.getInt("interactions:$key",0))
+            else if (data.contains("arcade:$key")) label("最近闯关积分 " + data.getInt("arcade:$key",0))
             if (stars > 0) label("徽章 · 探险先锋")
             if (data.getBoolean("improved:$key",false)) label("徽章 · 刷新个人纪录")
             if (reviews > 0) label("徽章 · 温故知新")

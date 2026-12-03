@@ -8,10 +8,12 @@ import android.view.View
 import kotlin.random.Random
 
 /** Scene art is bundled offline. Only map scenery varies between visits. */
-class Trail(context: Context, private val stops: Int, seed: Int = Random.nextInt()) : View(context) {
+class Trail(context: Context, private val stops: Int, seed: Int = Random.nextInt(), theme: Int? = null) : View(context) {
+    private val themed = theme != null
+    companion object { private val themes = intArrayOf(R.drawable.panorama_0, R.drawable.panorama_1, R.drawable.panorama_2, R.drawable.panorama_3, R.drawable.panorama_4, R.drawable.panorama_5, R.drawable.panorama_6, R.drawable.panorama_7, R.drawable.panorama_8, R.drawable.panorama_9, R.drawable.panorama_10, R.drawable.panorama_11) }
     private val random = Random(seed)
     private val meadow = random.nextBoolean()
-    private val scene = context.getDrawable(if (meadow) R.drawable.meadow else R.drawable.watermill)!!
+    private val scene = context.getDrawable(if (theme != null) themes[Math.floorMod(theme,themes.size)] else if (meadow) R.drawable.meadow else R.drawable.watermill)!!
     val ground = if (stops==0) .8f else if (meadow) .81f else .765f
     private val reflected = random.nextBoolean()
     private val heights = List(stops) { random.nextDouble(.50,.77).toFloat() }
@@ -22,7 +24,29 @@ class Trail(context: Context, private val stops: Int, seed: Int = Random.nextInt
     fun markerHeight(i: Int) = heights[i]
 
     fun drawPanorama(canvas: Canvas, width: Int, height: Int, camera: Float) {
-        if (stops==0) {
+        if (themed) {
+            val artWidth = maxOf(width,(height.toFloat()*scene.intrinsicWidth/scene.intrinsicHeight).toInt())
+            if (width<=0 || height<=0) return
+            if (stops>0) {
+                val left=(width-artWidth)/2
+                scene.setBounds(left,0,left+artWidth,height)
+                scene.draw(canvas)
+                return
+            }
+            val distance=camera*width*.44f
+            val tile=kotlin.math.floor(distance/artWidth).toInt()
+            val offset=(distance-tile*artWidth).toInt()
+            scene.setBounds(0,0,artWidth,height)
+            for (i in 0..1) {
+                canvas.save()
+                canvas.translate((i*artWidth-offset).toFloat(),0f)
+                if ((tile+i)%2==1) canvas.scale(-1f,1f,artWidth*.5f,0f)
+                scene.draw(canvas)
+                canvas.restore()
+            }
+            return
+        }
+        if (stops==0 && !themed) {
             val position=camera*.85f+start
             val tile=kotlin.math.floor(position).toInt()
             val offset=((position-tile)*width).toInt()

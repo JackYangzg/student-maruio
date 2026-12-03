@@ -56,7 +56,7 @@ class Main : Activity() {
         page = key
         updateAudio(key=="game")
         if (key == "game") budget.enter()
-        val wide = key in setOf("map","chapter","game","writing","pause","result","rest")
+        val wide = key in setOf("map","chapter","game","writing","pause","result","rest","story")
         requestedOrientation = if (wide) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val immersive = if (wide) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY else 0
@@ -83,7 +83,7 @@ class Main : Activity() {
         row.requestApplyInsets()
         label(title,28)
     }
-    fun label(value: String, size: Int = 18) {
+    fun label(value: CharSequence, size: Int = 18) {
         panel.addView(TextView(this).apply {
             text = value
             textSize = size.toFloat()
@@ -91,7 +91,7 @@ class Main : Activity() {
             setPadding(0,dp(8),0,dp(8))
         })
     }
-    fun button(value: String, action: () -> Unit) {
+    fun button(value: CharSequence, action: () -> Unit) {
         val control = Button(this).apply {
             text = value
             isAllCaps = false
@@ -121,7 +121,7 @@ class Main : Activity() {
     }
     fun consent() {
         screen("consent","监护人告知与同意")
-        label("学习昵称、设置、成绩与错题保存在本机。无需实名。可在家长中心删除档案或撤回同意。体验版无广告，无联网权限。可选语音仅使用设备离线服务。")
+        label("学习昵称、设置、成绩与错题保存在本机。无需实名。可在家长中心删除档案或撤回同意。家长配置故事接口后，故事信件会联网生成，仅发送虚构故事主题。可选语音仅使用设备离线服务。")
         val field = input("设置至少六位数字家长密码",true)
         button("同意并启用本机学习") {
             val pin = field.text.toString()
@@ -154,13 +154,22 @@ class Main : Activity() {
         }
         button("家长中心") { gate() }
     }
-    fun gate() {
+    fun gate(onVerified: () -> Unit = { parent() }) {
         screen("gate","家长验证")
         val field = input("家长密码",true)
         button("验证") {
-            if (hash(field.text.toString(),global.getString("salt","")!!) == global.getString("pin","")) parent()
+            if (hash(field.text.toString(),global.getString("salt","")!!) == global.getString("pin","")) onVerified()
             else message("密码不正确")
         }
+    }
+    fun learningLock() {
+        screen("learningLock","闯关已暂停")
+        label("连续三道题答错，或本关结束时全部答错，闯关会暂停。请家长一起看看题目，输入家长密码后继续。")
+        button("家长解锁") { gate {
+            data.edit().remove("learningLocked").remove("wrongStreak").commit()
+            if (data.contains("run")) play() else home()
+        } }
+        button("返回探险岛") { home() }
     }
     fun parent() {
         screen("parent","家长中心")
@@ -175,6 +184,7 @@ class Main : Activity() {
                     parent()
                 }
             }
+            button("故事大模型设置") { storySettings() }
             val voice = data.getBoolean("voice",false)
             button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")
@@ -227,6 +237,7 @@ class Main : Activity() {
         when (page) {
             "consent","chooser" -> finish()
             "home" -> chooser()
+            "story" -> closeStory()
             "game" -> pauseGame()
             "pause","writing" -> play()
             "chapter" -> map()
