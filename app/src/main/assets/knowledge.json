@@ -1,1 +1,1250 @@
-[]
+[
+  {
+    "grade": "四年级",
+    "subject": "数学",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-place",
+        "grade": "四年级",
+        "subject": "数学",
+        "term": "上册",
+        "unit": "数与运算",
+        "point": "辨认数位",
+        "objective": "从个位向左数，第五位是万位。",
+        "example": "35216 中的 3 表示 3 个万。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-place-1",
+            "prompt": "27305 中万位的数字表示多少？",
+            "options": [
+              "2000",
+              "20000"
+            ],
+            "answer": "20000",
+            "explanation": "2 在万位，表示 2 个一万。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "辨认数位"
+          },
+          {
+            "id": "kb-math-place-2",
+            "prompt": "37305 中万位的数字表示多少？",
+            "options": [
+              "30000",
+              "3000"
+            ],
+            "answer": "30000",
+            "explanation": "3 在万位，表示 3 个一万。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "辨认数位"
+          },
+          {
+            "id": "kb-math-place-3",
+            "prompt": "47305 中万位的数字表示多少？",
+            "options": [
+              "4000",
+              "40000"
+            ],
+            "answer": "40000",
+            "explanation": "4 在万位，表示 4 个一万。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "辨认数位"
+          },
+          {
+            "id": "kb-math-place-4",
+            "prompt": "57305 中万位的数字表示多少？",
+            "options": [
+              "50000",
+              "5000"
+            ],
+            "answer": "50000",
+            "explanation": "5 在万位，表示 5 个一万。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "辨认数位"
+          },
+          {
+            "id": "kb-math-place-5",
+            "prompt": "67305 中万位的数字表示多少？",
+            "options": [
+              "6000",
+              "60000"
+            ],
+            "answer": "60000",
+            "explanation": "6 在万位，表示 6 个一万。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "辨认数位"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
+    "subject": "数学",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-angle",
+        "grade": "四年级",
+        "subject": "数学",
+        "term": "上册",
+        "unit": "图形与几何",
+        "point": "求相邻角",
+        "objective": "直线上的两个相邻角拼成平角，度数和是 180°。",
+        "example": "一个角是 72°，旁边的角就是 180° − 72° = 108°。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-angle-1",
+            "prompt": "两个相邻角拼成平角，其中一个为 25°。另一个是多少度？",
+            "options": [
+              "65",
+              "155"
+            ],
+            "answer": "155",
+            "explanation": "从 180 中减去 25，得到 155。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "求相邻角"
+          },
+          {
+            "id": "kb-math-angle-2",
+            "prompt": "两个相邻角拼成平角，其中一个为 35°。另一个是多少度？",
+            "options": [
+              "145",
+              "55"
+            ],
+            "answer": "145",
+            "explanation": "从 180 中减去 35，得到 145。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "求相邻角"
+          },
+          {
+            "id": "kb-math-angle-3",
+            "prompt": "两个相邻角拼成平角，其中一个为 45°。另一个是多少度？",
+            "options": [
+              "45",
+              "135"
+            ],
+            "answer": "135",
+            "explanation": "从 180 中减去 45，得到 135。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "求相邻角"
+          },
+          {
+            "id": "kb-math-angle-4",
+            "prompt": "两个相邻角拼成平角，其中一个为 55°。另一个是多少度？",
+            "options": [
+              "125",
+              "35"
+            ],
+            "answer": "125",
+            "explanation": "从 180 中减去 55，得到 125。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "求相邻角"
+          },
+          {
+            "id": "kb-math-angle-5",
+            "prompt": "两个相邻角拼成平角，其中一个为 65°。另一个是多少度？",
+            "options": [
+              "25",
+              "115"
+            ],
+            "answer": "115",
+            "explanation": "从 180 中减去 65，得到 115。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "求相邻角"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
+    "subject": "数学",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-decimal",
+        "grade": "四年级",
+        "subject": "数学",
+        "term": "下册",
+        "unit": "数与运算",
+        "point": "比较小数",
+        "objective": "整数部分相同时，从十分位开始逐位比较。",
+        "example": "3.46 和 3.5 的十分位分别是 4 和 5，所以 3.5 大。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-decimal-1",
+            "prompt": "哪一个数更大：2.39 还是 2.4？",
+            "options": [
+              "2.39",
+              "2.4"
+            ],
+            "answer": "2.4",
+            "explanation": "整数部分相同，十分位 4 比 3 大。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "比较小数"
+          },
+          {
+            "id": "kb-math-decimal-2",
+            "prompt": "哪一个数更大：3.39 还是 3.4？",
+            "options": [
+              "3.4",
+              "3.39"
+            ],
+            "answer": "3.4",
+            "explanation": "整数部分相同，十分位 4 比 3 大。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "比较小数"
+          },
+          {
+            "id": "kb-math-decimal-3",
+            "prompt": "哪一个数更大：4.39 还是 4.4？",
+            "options": [
+              "4.39",
+              "4.4"
+            ],
+            "answer": "4.4",
+            "explanation": "整数部分相同，十分位 4 比 3 大。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "比较小数"
+          },
+          {
+            "id": "kb-math-decimal-4",
+            "prompt": "哪一个数更大：5.39 还是 5.4？",
+            "options": [
+              "5.4",
+              "5.39"
+            ],
+            "answer": "5.4",
+            "explanation": "整数部分相同，十分位 4 比 3 大。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "比较小数"
+          },
+          {
+            "id": "kb-math-decimal-5",
+            "prompt": "哪一个数更大：6.39 还是 6.4？",
+            "options": [
+              "6.39",
+              "6.4"
+            ],
+            "answer": "6.4",
+            "explanation": "整数部分相同，十分位 4 比 3 大。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "比较小数"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
+    "subject": "数学",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-triangle",
+        "grade": "四年级",
+        "subject": "数学",
+        "term": "下册",
+        "unit": "图形与几何",
+        "point": "三角形内角和",
+        "objective": "三角形三个内角的度数和为 180°。",
+        "example": "若两个内角分别为 40° 与 60°，第三个角为 80°。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-triangle-1",
+            "prompt": "一个三角形有两个角为 50° 和 14°，第三个角是多少度？",
+            "options": [
+              "144",
+              "116"
+            ],
+            "answer": "116",
+            "explanation": "180 − 50 − 14 = 116。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "三角形内角和"
+          },
+          {
+            "id": "kb-math-triangle-2",
+            "prompt": "一个三角形有两个角为 50° 和 21°，第三个角是多少度？",
+            "options": [
+              "109",
+              "151"
+            ],
+            "answer": "109",
+            "explanation": "180 − 50 − 21 = 109。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "三角形内角和"
+          },
+          {
+            "id": "kb-math-triangle-3",
+            "prompt": "一个三角形有两个角为 50° 和 28°，第三个角是多少度？",
+            "options": [
+              "158",
+              "102"
+            ],
+            "answer": "102",
+            "explanation": "180 − 50 − 28 = 102。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "三角形内角和"
+          },
+          {
+            "id": "kb-math-triangle-4",
+            "prompt": "一个三角形有两个角为 50° 和 35°，第三个角是多少度？",
+            "options": [
+              "95",
+              "165"
+            ],
+            "answer": "95",
+            "explanation": "180 − 50 − 35 = 95。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "三角形内角和"
+          },
+          {
+            "id": "kb-math-triangle-5",
+            "prompt": "一个三角形有两个角为 50° 和 42°，第三个角是多少度？",
+            "options": [
+              "172",
+              "88"
+            ],
+            "answer": "88",
+            "explanation": "180 − 50 − 42 = 88。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "三角形内角和"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "数学",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-equation",
+        "grade": "五年级",
+        "subject": "数学",
+        "term": "上册",
+        "unit": "数量关系",
+        "point": "用逆运算解方程",
+        "objective": "等式两边同时做相同的加减运算，仍然相等。",
+        "example": "x + 9 = 25，两边同时减 9，得 x = 16。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-equation-1",
+            "prompt": "x + 6 = 16，x 是多少？",
+            "options": [
+              "22",
+              "10"
+            ],
+            "answer": "10",
+            "explanation": "两边同时减 6，x = 10。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用逆运算解方程"
+          },
+          {
+            "id": "kb-math-equation-2",
+            "prompt": "x + 7 = 20，x 是多少？",
+            "options": [
+              "13",
+              "27"
+            ],
+            "answer": "13",
+            "explanation": "两边同时减 7，x = 13。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用逆运算解方程"
+          },
+          {
+            "id": "kb-math-equation-3",
+            "prompt": "x + 8 = 24，x 是多少？",
+            "options": [
+              "32",
+              "16"
+            ],
+            "answer": "16",
+            "explanation": "两边同时减 8，x = 16。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用逆运算解方程"
+          },
+          {
+            "id": "kb-math-equation-4",
+            "prompt": "x + 9 = 28，x 是多少？",
+            "options": [
+              "19",
+              "37"
+            ],
+            "answer": "19",
+            "explanation": "两边同时减 9，x = 19。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用逆运算解方程"
+          },
+          {
+            "id": "kb-math-equation-5",
+            "prompt": "x + 10 = 32，x 是多少？",
+            "options": [
+              "42",
+              "22"
+            ],
+            "answer": "22",
+            "explanation": "两边同时减 10，x = 22。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用逆运算解方程"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "数学",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-area",
+        "grade": "五年级",
+        "subject": "数学",
+        "term": "上册",
+        "unit": "图形与几何",
+        "point": "平行四边形面积",
+        "objective": "面积等于底乘对应的高。",
+        "example": "底 8 米、对应的高 3 米，面积是 24 平方米。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-area-1",
+            "prompt": "平行四边形底 6 厘米，对应的高 2 厘米。面积是多少平方厘米？",
+            "options": [
+              "6",
+              "12"
+            ],
+            "answer": "12",
+            "explanation": "底乘高：6 × 2 = 12。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "平行四边形面积"
+          },
+          {
+            "id": "kb-math-area-2",
+            "prompt": "平行四边形底 7 厘米，对应的高 3 厘米。面积是多少平方厘米？",
+            "options": [
+              "21",
+              "10"
+            ],
+            "answer": "21",
+            "explanation": "底乘高：7 × 3 = 21。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "平行四边形面积"
+          },
+          {
+            "id": "kb-math-area-3",
+            "prompt": "平行四边形底 8 厘米，对应的高 4 厘米。面积是多少平方厘米？",
+            "options": [
+              "16",
+              "32"
+            ],
+            "answer": "32",
+            "explanation": "底乘高：8 × 4 = 32。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "平行四边形面积"
+          },
+          {
+            "id": "kb-math-area-4",
+            "prompt": "平行四边形底 9 厘米，对应的高 5 厘米。面积是多少平方厘米？",
+            "options": [
+              "45",
+              "22"
+            ],
+            "answer": "45",
+            "explanation": "底乘高：9 × 5 = 45。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "平行四边形面积"
+          },
+          {
+            "id": "kb-math-area-5",
+            "prompt": "平行四边形底 10 厘米，对应的高 6 厘米。面积是多少平方厘米？",
+            "options": [
+              "30",
+              "60"
+            ],
+            "answer": "60",
+            "explanation": "底乘高：10 × 6 = 60。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "平行四边形面积"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "数学",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-fraction",
+        "grade": "五年级",
+        "subject": "数学",
+        "term": "下册",
+        "unit": "数与运算",
+        "point": "同分母分数相加",
+        "objective": "同分母表示每份大小相同，相加时只合并份数。",
+        "example": "两段彩带分别长 2/7 米、1/7 米，合起来是 3/7 米。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-fraction-1",
+            "prompt": "2/17 + 2/17 等于多少？",
+            "options": [
+              "4/34",
+              "4/17"
+            ],
+            "answer": "4/17",
+            "explanation": "合并后共有 4 个十七分之一。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "同分母分数相加"
+          },
+          {
+            "id": "kb-math-fraction-2",
+            "prompt": "3/17 + 2/17 等于多少？",
+            "options": [
+              "5/17",
+              "5/34"
+            ],
+            "answer": "5/17",
+            "explanation": "合并后共有 5 个十七分之一。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "同分母分数相加"
+          },
+          {
+            "id": "kb-math-fraction-3",
+            "prompt": "4/17 + 2/17 等于多少？",
+            "options": [
+              "6/34",
+              "6/17"
+            ],
+            "answer": "6/17",
+            "explanation": "合并后共有 6 个十七分之一。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "同分母分数相加"
+          },
+          {
+            "id": "kb-math-fraction-4",
+            "prompt": "5/17 + 2/17 等于多少？",
+            "options": [
+              "7/17",
+              "7/34"
+            ],
+            "answer": "7/17",
+            "explanation": "合并后共有 7 个十七分之一。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "同分母分数相加"
+          },
+          {
+            "id": "kb-math-fraction-5",
+            "prompt": "6/17 + 2/17 等于多少？",
+            "options": [
+              "8/34",
+              "8/17"
+            ],
+            "answer": "8/17",
+            "explanation": "合并后共有 8 个十七分之一。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "同分母分数相加"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "数学",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-volume",
+        "grade": "五年级",
+        "subject": "数学",
+        "term": "下册",
+        "unit": "图形与几何",
+        "point": "长方体体积",
+        "objective": "体积等于长、宽、高的乘积，单位用立方单位。",
+        "example": "长宽高分别为 5、2、3 厘米，体积为 30 立方厘米。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-volume-1",
+            "prompt": "长 4、宽 3、高 2 厘米的盒子体积是多少立方厘米？",
+            "options": [
+              "12",
+              "24"
+            ],
+            "answer": "24",
+            "explanation": "一层有 12 个单位立方体，共有 2 层。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "长方体体积"
+          },
+          {
+            "id": "kb-math-volume-2",
+            "prompt": "长 5、宽 3、高 3 厘米的盒子体积是多少立方厘米？",
+            "options": [
+              "45",
+              "15"
+            ],
+            "answer": "45",
+            "explanation": "一层有 15 个单位立方体，共有 3 层。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "长方体体积"
+          },
+          {
+            "id": "kb-math-volume-3",
+            "prompt": "长 6、宽 3、高 4 厘米的盒子体积是多少立方厘米？",
+            "options": [
+              "18",
+              "72"
+            ],
+            "answer": "72",
+            "explanation": "一层有 18 个单位立方体，共有 4 层。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "长方体体积"
+          },
+          {
+            "id": "kb-math-volume-4",
+            "prompt": "长 7、宽 3、高 5 厘米的盒子体积是多少立方厘米？",
+            "options": [
+              "105",
+              "21"
+            ],
+            "answer": "105",
+            "explanation": "一层有 21 个单位立方体，共有 5 层。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "长方体体积"
+          },
+          {
+            "id": "kb-math-volume-5",
+            "prompt": "长 8、宽 3、高 6 厘米的盒子体积是多少立方厘米？",
+            "options": [
+              "24",
+              "144"
+            ],
+            "answer": "144",
+            "explanation": "一层有 24 个单位立方体，共有 6 层。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "长方体体积"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "数学",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-ratio",
+        "grade": "六年级",
+        "subject": "数学",
+        "term": "上册",
+        "unit": "数量关系",
+        "point": "按比分配",
+        "objective": "把两部分的比看作份数，先求每份，再乘分配份数。",
+        "example": "20 支笔按 2∶3 分，平均每份 4 支，第一组得 8 支。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-ratio-1",
+            "prompt": "将 10 张卡按 2∶3 分给甲乙，甲得多少张？",
+            "options": [
+              "6",
+              "4"
+            ],
+            "answer": "4",
+            "explanation": "共 5 份，每份 2 张，甲取 2 份。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "按比分配"
+          },
+          {
+            "id": "kb-math-ratio-2",
+            "prompt": "将 15 张卡按 2∶3 分给甲乙，甲得多少张？",
+            "options": [
+              "6",
+              "9"
+            ],
+            "answer": "6",
+            "explanation": "共 5 份，每份 3 张，甲取 2 份。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "按比分配"
+          },
+          {
+            "id": "kb-math-ratio-3",
+            "prompt": "将 20 张卡按 2∶3 分给甲乙，甲得多少张？",
+            "options": [
+              "12",
+              "8"
+            ],
+            "answer": "8",
+            "explanation": "共 5 份，每份 4 张，甲取 2 份。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "按比分配"
+          },
+          {
+            "id": "kb-math-ratio-4",
+            "prompt": "将 25 张卡按 2∶3 分给甲乙，甲得多少张？",
+            "options": [
+              "10",
+              "15"
+            ],
+            "answer": "10",
+            "explanation": "共 5 份，每份 5 张，甲取 2 份。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "按比分配"
+          },
+          {
+            "id": "kb-math-ratio-5",
+            "prompt": "将 30 张卡按 2∶3 分给甲乙，甲得多少张？",
+            "options": [
+              "18",
+              "12"
+            ],
+            "answer": "12",
+            "explanation": "共 5 份，每份 6 张，甲取 2 份。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "按比分配"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "数学",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-percent",
+        "grade": "六年级",
+        "subject": "数学",
+        "term": "上册",
+        "unit": "数与运算",
+        "point": "百分数的意义",
+        "objective": "百分数表示一个量相对于另一个量的百分比。",
+        "example": "50 粒种子发芽 45 粒，发芽率为 45 ÷ 50 × 100% = 90%。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-percent-1",
+            "prompt": "20 次投篮命中 11 次，命中率是多少？",
+            "options": [
+              "11%",
+              "55%"
+            ],
+            "answer": "55%",
+            "explanation": "把分母 20 扩大到 100，分子也乘 5，得到 55%。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "百分数的意义"
+          },
+          {
+            "id": "kb-math-percent-2",
+            "prompt": "20 次投篮命中 12 次，命中率是多少？",
+            "options": [
+              "60%",
+              "12%"
+            ],
+            "answer": "60%",
+            "explanation": "把分母 20 扩大到 100，分子也乘 5，得到 60%。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "百分数的意义"
+          },
+          {
+            "id": "kb-math-percent-3",
+            "prompt": "20 次投篮命中 13 次，命中率是多少？",
+            "options": [
+              "13%",
+              "65%"
+            ],
+            "answer": "65%",
+            "explanation": "把分母 20 扩大到 100，分子也乘 5，得到 65%。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "百分数的意义"
+          },
+          {
+            "id": "kb-math-percent-4",
+            "prompt": "20 次投篮命中 14 次，命中率是多少？",
+            "options": [
+              "70%",
+              "14%"
+            ],
+            "answer": "70%",
+            "explanation": "把分母 20 扩大到 100，分子也乘 5，得到 70%。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "百分数的意义"
+          },
+          {
+            "id": "kb-math-percent-5",
+            "prompt": "20 次投篮命中 15 次，命中率是多少？",
+            "options": [
+              "15%",
+              "75%"
+            ],
+            "answer": "75%",
+            "explanation": "把分母 20 扩大到 100，分子也乘 5，得到 75%。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "百分数的意义"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "数学",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-scale",
+        "grade": "六年级",
+        "subject": "数学",
+        "term": "下册",
+        "unit": "数量关系",
+        "point": "从比例尺还原距离",
+        "objective": "比例尺表示图上距离与实际距离的比，换算时先统一单位。",
+        "example": "比例尺 1∶10000 的图上 1 厘米对应实际 100 米。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-scale-1",
+            "prompt": "比例尺为 1∶10000，图上 2 厘米对应实际多少米？",
+            "options": [
+              "20000",
+              "200"
+            ],
+            "answer": "200",
+            "explanation": "2 × 10000 厘米 = 200 米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "从比例尺还原距离"
+          },
+          {
+            "id": "kb-math-scale-2",
+            "prompt": "比例尺为 1∶10000，图上 3 厘米对应实际多少米？",
+            "options": [
+              "300",
+              "30000"
+            ],
+            "answer": "300",
+            "explanation": "3 × 10000 厘米 = 300 米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "从比例尺还原距离"
+          },
+          {
+            "id": "kb-math-scale-3",
+            "prompt": "比例尺为 1∶10000，图上 4 厘米对应实际多少米？",
+            "options": [
+              "40000",
+              "400"
+            ],
+            "answer": "400",
+            "explanation": "4 × 10000 厘米 = 400 米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "从比例尺还原距离"
+          },
+          {
+            "id": "kb-math-scale-4",
+            "prompt": "比例尺为 1∶10000，图上 5 厘米对应实际多少米？",
+            "options": [
+              "500",
+              "50000"
+            ],
+            "answer": "500",
+            "explanation": "5 × 10000 厘米 = 500 米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "从比例尺还原距离"
+          },
+          {
+            "id": "kb-math-scale-5",
+            "prompt": "比例尺为 1∶10000，图上 6 厘米对应实际多少米？",
+            "options": [
+              "60000",
+              "600"
+            ],
+            "answer": "600",
+            "explanation": "6 × 10000 厘米 = 600 米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "从比例尺还原距离"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "数学",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-math-cylinder",
+        "grade": "六年级",
+        "subject": "数学",
+        "term": "下册",
+        "unit": "图形与几何",
+        "point": "圆柱的体积",
+        "objective": "圆柱体积等于底面积乘高。",
+        "example": "底面积 12 平方厘米、高 5 厘米的圆柱体积为 60 立方厘米。",
+        "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-math-cylinder-1",
+            "prompt": "圆柱底面积 9 平方厘米，高 2 厘米。体积是多少立方厘米？",
+            "options": [
+              "11",
+              "18"
+            ],
+            "answer": "18",
+            "explanation": "9 × 2 = 18 立方厘米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "圆柱的体积"
+          },
+          {
+            "id": "kb-math-cylinder-2",
+            "prompt": "圆柱底面积 10 平方厘米，高 3 厘米。体积是多少立方厘米？",
+            "options": [
+              "30",
+              "13"
+            ],
+            "answer": "30",
+            "explanation": "10 × 3 = 30 立方厘米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "圆柱的体积"
+          },
+          {
+            "id": "kb-math-cylinder-3",
+            "prompt": "圆柱底面积 11 平方厘米，高 4 厘米。体积是多少立方厘米？",
+            "options": [
+              "15",
+              "44"
+            ],
+            "answer": "44",
+            "explanation": "11 × 4 = 44 立方厘米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "圆柱的体积"
+          },
+          {
+            "id": "kb-math-cylinder-4",
+            "prompt": "圆柱底面积 12 平方厘米，高 5 厘米。体积是多少立方厘米？",
+            "options": [
+              "60",
+              "17"
+            ],
+            "answer": "60",
+            "explanation": "12 × 5 = 60 立方厘米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "圆柱的体积"
+          },
+          {
+            "id": "kb-math-cylinder-5",
+            "prompt": "圆柱底面积 13 平方厘米，高 6 厘米。体积是多少立方厘米？",
+            "options": [
+              "19",
+              "78"
+            ],
+            "answer": "78",
+            "explanation": "13 × 6 = 78 立方厘米。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "圆柱的体积"
+          }
+        ]
+      }
+    ]
+  }
+]
