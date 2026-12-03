@@ -8,6 +8,7 @@ ASSETS = ROOT / "app/src/main/assets"
 EDITION = "知识点自学"
 books = []
 ids = set()
+total_questions = 0
 for path in sorted((ROOT / "knowledge").glob("*.json")):
     for unit in json.loads(path.read_text()):
         if unit["grade"] not in ("四年级", "五年级", "六年级") or unit["term"] not in ("上册", "下册"):
@@ -18,30 +19,43 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
         ids.add(key)
         questions = []
         for row in unit["practice"]:
-            item, prompt, answer, distractor, explanation = row
+            # 变长行：[编号, 题干, 答案, *干扰项, 解析]；5 元素=2 选项，7 元素=4 选项。
+            if len(row) < 5 or not all(row):
+                raise ValueError(f"Invalid practice row in {key}: {row}")
+            item, prompt, answer = row[0], row[1], row[2]
+            distractors = list(row[3:-1])
+            explanation = row[-1]
             qid = f"{key}-{item}"
-            if qid in ids or answer == distractor or not all(row):
+            options = [answer] + distractors
+            if qid in ids or answer in distractors or len(set(options)) != len(options):
                 raise ValueError(f"Invalid item: {qid}")
             ids.add(qid)
-            options = [answer, distractor]
-            if len(questions) % 2 == 0:
-                options.reverse()
+            total_questions += 1
+            # 按题目全局序号轮转正确项位置，取代旧的单元内反转；旧的两选项题依旧合法。
+            offset = total_questions % len(options)
+            options = options[offset:] + options[:offset]
             questions.append(dict(id=qid, prompt=prompt, options=options, answer=answer,
                                   explanation=explanation, type="选择", source="项目原创",
                                   review="待双审", reviewers=[], copyright="项目原创", tag=unit["point"]))
-        if not questions or not all(unit[k] for k in ("objective","example","source","unit","point")):
+        blanks = unit.get("fill") or []
+        if isinstance(blanks, dict):
+            blanks = [blanks]
+        if not questions and not blanks:
             raise ValueError(f"Incomplete unit: {key}")
-        if "fill" in unit:
-            blank = unit["fill"]
+        if not all(unit[k] for k in ("objective", "example", "source", "unit", "point")):
+            raise ValueError(f"Incomplete unit: {key}")
+        for index, blank in enumerate(blanks):
             qid = key + "-" + blank["id"]
-            if qid in ids or not all(blank[k] for k in ("prompt","answer","explanation")):
+            if qid in ids or not all(blank[k] for k in ("prompt", "answer", "explanation")):
                 raise ValueError(f"Invalid blank: {qid}")
             ids.add(qid)
-            questions.insert(1,dict(blank,id=qid,type="填空",source="项目原创",review="待双审",
-                                    reviewers=[],copyright="项目原创",tag=unit["point"]))
-        level = {k:v for k,v in unit.items() if k not in ("practice","fill")}
+            total_questions += 1
+            questions.insert(1 + index, dict(blank, id=qid, type="填空", source="项目原创",
+                                             review="待双审", reviewers=[], copyright="项目原创",
+                                             tag=unit["point"]))
+        level = {k: v for k, v in unit.items() if k not in ("practice", "fill")}
         level.update(status="原创自学 · 待双审", questions=questions)
-        book = next((book for book in books if all(book[k] == unit[k] for k in ("grade","subject","term"))), None)
+        book = next((book for book in books if all(book[k] == unit[k] for k in ("grade", "subject", "term"))), None)
         if book is None:
             book = dict(grade=unit["grade"], subject=unit["subject"], term=unit["term"],
                         edition=EDITION, source=unit["source"], version=1, levels=[])

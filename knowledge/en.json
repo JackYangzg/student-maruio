@@ -322,5 +322,1113 @@
       "answer": "went",
       "explanation": "go 的过去式是 went。"
     }
+  },
+  {
+    "id": "kb-en-4f-u01",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元一",
+    "point": "课堂问候与回应、问候语",
+    "objective": "第二学段·人与社会：能用简单问候语与人打招呼并作出回应。；第二学段·人与社会：能在不同时段使用恰当的问候语。",
+    "example": "早上见面互相问候用 Good morning!；Good night! 用于睡前道别，See you! 用于分别。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "别人对你说 “Good morning!”，你应该怎样回答？",
+        "Good morning!",
+        "Good night!",
+        "See you!",
+        "Sorry.",
+        "早上见面互相问候用 Good morning!；Good night! 用于睡前道别，See you! 用于分别。"
+      ],
+      [
+        "2",
+        "见到新同学，你想说“你好！”，应该说哪一句？",
+        "Hello!",
+        "Good night!",
+        "Bye-bye!",
+        "Sorry.",
+        "Hello! 用于见面打招呼；Good night! 用于睡前道别，Bye-bye! 用于告别，Sorry. 用于道歉，都不符合见面问候的情境。【课标依据】第二学段·人与社会：能用简单问候语与人打招呼并作出回应。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "上午见到老师，可以说：Good ____!（填一个单词）",
+        "answer": "morning",
+        "explanation": "Good morning! 用于上午问候；下午用 Good afternoon!，睡前道别用 Good night!。【课标依据】第二学段·人与社会：能在不同时段使用恰当的问候语。",
+        "aliases": [
+          "good morning",
+          "G O O D M O R N I N G"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-4f-u02",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元二",
+    "point": "颜色词、What's in...? 句型、学习用品词汇、数字 1-20",
+    "objective": "第二学段·人与自然：能认读并说出常见颜色词。；第二学段·人与自我：能就学习用品进行简单问答。",
+    "example": "green 是绿色；grey 灰色、yellow 黄色、blue 蓝色，都不表示绿色。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "草地是绿色的，“绿色”用英语怎么说？",
+        "green",
+        "grey",
+        "yellow",
+        "blue",
+        "green 是绿色；grey 灰色、yellow 黄色、blue 蓝色，都不表示绿色。【课标依据】第二学段·人与自然：能认读并说出常见颜色词。"
+      ],
+      [
+        "2",
+        "—What's in your schoolbag?  —____",
+        "A book and a pencil.",
+        "It's red.",
+        "I'm fine.",
+        "Good morning!",
+        "What's in...? 用来问里面有什么，应答具体物品；B回答颜色、C回答身体状况、D是问候语，均不合题意。【课标依据】第二学段·人与自我：能就学习用品进行简单问答。"
+      ],
+      [
+        "3",
+        "英文数字 “twelve” 表示多少？",
+        "12",
+        "10",
+        "11",
+        "20",
+        "twelve 表示 12；10 是 ten，11 是 eleven，20 是 twenty。【课标依据】第二学段·人与自我：能听懂并认读 1 到 20 的数字。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-4f-u03",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元三",
+    "point": "He/She is... 描述、外貌与性格词",
+    "objective": "第二学段·人与社会：能用 He/She is... 描述人物外貌。",
+    "example": "She 指女性，tall and thin 描述高和瘦；如果描述男孩则要用 He，所以说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "描述一个女孩的外貌时，可以说 “She is tall and thin.”",
+        "正确",
+        "错误",
+        "She 指女性，tall and thin 描述高和瘦；如果描述男孩则要用 He，所以说法正确。【课标依据】第二学段·人与社会：能用 He/She is... 描述人物外貌。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-4f-u04",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元四",
+    "point": "Where is...? 问答",
+    "objective": "第二学段·人与自我：能用 Where is...? 询问物品位置。",
+    "example": "Where is...? 用来询问某物在哪里，所以说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“Where is my book?” 用来询问书在哪里。",
+        "正确",
+        "错误",
+        "Where is...? 用来询问某物在哪里，所以说法正确。【课标依据】第二学段·人与自我：能用 Where is...? 询问物品位置。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-4f-u05",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元五",
+    "point": "食物词汇（apple/bread/milk 等）、I'd like...",
+    "objective": "第二学段·人与自我：能用 I'd like... 表达饮食需求。",
+    "example": "配图规范：白底卡通红苹果一个，无其他水果。对应单词 apple；不需要冠词即可判对。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "Look at the picture. What is it?",
+        "apple",
+        "banana",
+        "orange",
+        "pear",
+        "配图规范：白底卡通红苹果一个，无其他水果。对应单词 apple；不需要冠词即可判对。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "补全点餐表达：I'd ____ some milk.（我想喝些牛奶）",
+        "answer": "like",
+        "explanation": "I'd like 是 I would like 的缩写，表示“我想要”，比 want 更礼貌，后面可接名词或 to 加动词原形。【课标依据】第二学段·人与自我：能用 I'd like... 表达饮食需求。",
+        "aliases": [
+          "I'd like",
+          "I would like",
+          "L I K E"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-4f-u06",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元六",
+    "point": "指令与回应、How many people...?、家庭成员词汇",
+    "objective": "第二学段·人与自我：能听懂并执行简单的课堂指令。；第二学段·人与社会：能介绍家庭成员数量并简单描述家庭。",
+    "example": "Stand up! 意思是“起立”，Sit down! 才是“坐下”，所以说法错误。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "老师说 “Stand up!” 时，你应该坐下。",
+        "错误",
+        "正确",
+        "Stand up! 意思是“起立”，Sit down! 才是“坐下”，所以说法错误。【课标依据】第二学段·人与自我：能听懂并执行简单的课堂指令。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "家里有三口人，回答问题：—How many people are there in your family?  —There are ____.（填英文数字）",
+        "answer": "three",
+        "explanation": "How many 用来询问数量，三口人用 three 回答，完整表达是 There are three people in my family. 注意要用英文单词。【课标依据】第二学段·人与社会：能介绍家庭成员数量并简单描述家庭。",
+        "aliases": [
+          "3",
+          "there are three",
+          "three people"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-4s-u01",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元一",
+    "point": "校园场所词汇、场所词",
+    "objective": "第二学段·人与社会：能认读校园场所名称并简单描述。；第二学段·人与社会：能说出校园常见场所的英文名称。",
+    "example": "playground 是操场，是上体育课、做运动的地方；library 图书馆、canteen 食堂、art room 美术教室都不符合。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "上体育课的地方通常叫 ____。",
+        "playground",
+        "library",
+        "canteen",
+        "art room",
+        "playground 是操场，是上体育课、做运动的地方；library 图书馆、canteen 食堂、art room 美术教室都不符合。【课标依据】第二学段·人与社会：能认读校园场所名称并简单描述。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "借阅图书的地方叫 ____。（填英文单词）",
+        "answer": "library",
+        "explanation": "library 是图书馆，是可以借书、看书的地方。【课标依据】第二学段·人与社会：能说出校园常见场所的英文名称。",
+        "aliases": [
+          "a library",
+          "the library",
+          "L I B R A R Y"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-4s-u02",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元二",
+    "point": "时间表达、It's time to...",
+    "objective": "第二学段·人与自我：能听懂并表达整点时间。；第二学段·人与自我：能表达作息时间并说明该做的事。",
+    "example": "o'clock 表示“……点整”，It's seven o'clock. 就是七点整，说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“It's seven o'clock.” 表示现在是七点整。",
+        "正确",
+        "错误",
+        "o'clock 表示“……点整”，It's seven o'clock. 就是七点整，说法正确。【课标依据】第二学段·人与自我：能听懂并表达整点时间。"
+      ],
+      [
+        "2",
+        "It's time ____ go to school.（填一个词）",
+        "to",
+        "for",
+        "in",
+        "at",
+        "It's time to 加动词原形表示“该做某事了”；go 是动词，所以用 to。若后面是名词则用 for，如 It's time for lunch.。【课标依据】第二学段·人与自我：能表达作息时间并说明该做的事。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-4s-u03",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元三",
+    "point": "天气词、What's the weather like?",
+    "objective": "第二学段·人与自然：能认读并描述常见天气。；第二学段·人与自然：能用 What's the weather like? 询问天气。",
+    "example": "rainy 表示下雨的；sunny 晴朗的、windy 有风的、cloudy 多云的。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "下雨的天气用英语怎么说？",
+        "rainy",
+        "sunny",
+        "windy",
+        "cloudy",
+        "rainy 表示下雨的；sunny 晴朗的、windy 有风的、cloudy 多云的。【课标依据】第二学段·人与自然：能认读并描述常见天气。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "询问天气：____ the weather like today?（填一个词）",
+        "answer": "What's",
+        "explanation": "询问天气的常用句型是 What's the weather like?，也可以用 How's the weather?。【课标依据】第二学段·人与自然：能用 What's the weather like? 询问天气。",
+        "aliases": [
+          "what is",
+          "W H A T ' S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-4s-u04",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元四",
+    "point": "农场动物词汇（cat/duck/horse 等）、Are they...",
+    "objective": "第二学段·人与自然：能用 Are they...? 询问并确认动物。",
+    "example": "cat 是“猫”；“狗”是 dog，“鸭子”是 duck。题干说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "单词 “cat” 的意思是“猫”。",
+        "正确",
+        "错误",
+        "cat 是“猫”；“狗”是 dog，“鸭子”是 duck。题干说法正确。"
+      ],
+      [
+        "2",
+        "—Are they ducks?  —____ They are hens.",
+        "No, they aren't.",
+        "Yes, they are.",
+        "No, it isn't.",
+        "Yes, it is.",
+        "问句主语是复数 they，答语也要用 they；后一句说它们是母鸡，所以是否定回答 No, they aren't.。【课标依据】第二学段·人与自然：能用 Are they...? 询问并确认动物。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-4s-u05",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元五",
+    "point": "衣物词汇、衣物词",
+    "objective": "第二学段·人与自我：能认读常见衣物词汇。；第二学段·人与自我：能用 Whose...? 询问归属并正确回答。",
+    "example": "skirt 是裙子；shirt 是衬衫，两个词形近但意思不同，所以说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "单词 “skirt” 指的是“裙子”。",
+        "正确",
+        "错误",
+        "skirt 是裙子；shirt 是衬衫，两个词形近但意思不同，所以说法正确。【课标依据】第二学段·人与自我：能认读常见衣物词汇。"
+      ],
+      [
+        "2",
+        "—Whose cap is this?  —It's my. 这个回答是正确的。",
+        "错误",
+        "正确",
+        "whose 问归属，回答要用名词性物主代词 mine，或用 my 加名词（It's my cap.）；It's my 后面缺少名词，说法错误。【课标依据】第二学段·人与自我：能用 Whose...? 询问归属并正确回答。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-4s-u06",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元六",
+    "point": "How much...?、购物用语",
+    "objective": "第二学段·人与社会：能在购物情境中询问和表达价格。",
+    "example": "How much 用来询问价格，5 元用 five yuan 回答，注意题目要求填英文单词。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "一支铅笔 5 元，回答：—How much is the pencil?  —It's ____ yuan.（填英文数字）",
+        "answer": "five",
+        "explanation": "How much 用来询问价格，5 元用 five yuan 回答，注意题目要求填英文单词。【课标依据】第二学段·人与社会：能在购物情境中询问和表达价格。",
+        "aliases": [
+          "5",
+          "five yuan",
+          "It's five"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5f-u01",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元一",
+    "point": "人物介绍、一般现在时第三人称",
+    "objective": "第三学段·人与社会：能用简单句介绍自己和他人。；第三学段·人与社会：能用简单句介绍他人的基本情况。",
+    "example": "自我介绍用 I'm...；介绍他人时用 She is... 或 He is...，所以选 A。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "向别人介绍自己叫莉莉，可以说：____",
+        "I'm Lily.",
+        "She is Lily.",
+        "He is Lily.",
+        "It is Lily.",
+        "自我介绍用 I'm...；介绍他人时用 She is... 或 He is...，所以选 A。【课标依据】第三学段·人与社会：能用简单句介绍自己和他人。"
+      ],
+      [
+        "2",
+        "“He like apples.” 这句话语法正确。",
+        "错误",
+        "正确",
+        "主语 He 是第三人称单数，一般现在时动词要加 -s，应写作 He likes apples.，所以说法错误。【课标依据】第三学段·人与自我：能在一般现在时中正确使用第三人称单数动词形式。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "介绍朋友汤姆 12 岁：My friend Tom is ____ years old.（填英文数字）",
+        "answer": "twelve",
+        "explanation": "12 岁表达为 twelve years old，题目要求填英文数字 twelve。【课标依据】第三学段·人与社会：能用简单句介绍他人的基本情况。",
+        "aliases": [
+          "12",
+          "twelve years old"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5f-u02",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元二",
+    "point": "课程与星期、What do you have on...?、星期与课程词",
+    "objective": "第三学段·人与自我：能认读并说出星期名称。；第三学段·人与自我：能询问并说明某天的课程安排。",
+    "example": "Wednesday 是星期三；Tuesday 星期二、Thursday 星期四、Sunday 星期日。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“星期三”用英语怎么说？",
+        "Wednesday",
+        "Tuesday",
+        "Thursday",
+        "Sunday",
+        "Wednesday 是星期三；Tuesday 星期二、Thursday 星期四、Sunday 星期日。【课标依据】第三学段·人与自我：能认读并说出星期名称。"
+      ],
+      [
+        "2",
+        "—What do you have on Mondays?  —I have ____.",
+        "maths and English",
+        "Monday",
+        "a apple",
+        "at school",
+        "问句问星期一有什么课，应答学科名称；Monday 是星期、a apple 表达错误、at school 是地点，均不合题意。【课标依据】第三学段·人与自我：能询问并说明某天的课程安排。"
+      ],
+      [
+        "3",
+        "Read and choose. Tom goes to school at seven. His favourite day is Monday, because he has PE class on that day. Why does Tom like Monday?",
+        "Because he has PE class.",
+        "Because he has music class.",
+        "Because he stays at home.",
+        "Because he likes Tuesday.",
+        "短文中 because he has PE class on that day 直接给出原因，故选 A。此题训练从短文中定位关键信息。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-5f-u03",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元三",
+    "point": "可数名词与 a/an、a/an",
+    "objective": "第三学段·人与自我：能在名词前正确使用 a 或 an。",
+    "example": "apple 以元音音素开头，前面用 an：I have an apple. 以辅音音素开头的词用 a，如 a book。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "I have ____ orange.（一个橙子）",
+        "an",
+        "a",
+        "two",
+        "many",
+        "orange 以元音音素开头，前面用 an；a 用于辅音音素开头的词，如 a book。【课标依据】第三学段·人与自我：能在名词前正确使用 a 或 an。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "I have ____ apple. （填 a 或 an）",
+        "answer": "an",
+        "explanation": "apple 以元音音素开头，前面用 an：I have an apple. 以辅音音素开头的词用 a，如 a book。",
+        "aliases": [
+          "an apple",
+          "A N",
+          "哎恩"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5f-u04",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元四",
+    "point": "can 的用法、能力动词短语",
+    "objective": "第三学段·人与自我：能用 can 谈论能力并作简要回答。",
+    "example": "can 引导的一般疑问句，肯定回答是 Yes, I can.，否定回答是 No, I can't.。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "—Can you swim?  —Yes, I ____.",
+        "answer": "can",
+        "explanation": "can 引导的一般疑问句，肯定回答是 Yes, I can.，否定回答是 No, I can't.。【课标依据】第三学段·人与自我：能用 can 谈论能力并作简要回答。",
+        "aliases": [
+          "I can",
+          "yes I can"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5f-u05",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元五",
+    "point": "天气词汇与句型",
+    "objective": "第三学段·人与自然：能描述常见的天气状况。",
+    "example": "配图规范：白底卡通图，灰云下方有多条雨滴，无太阳、无雪花。对应天气词 rainy。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "Look at the picture. How's the weather?",
+        "rainy",
+        "sunny",
+        "snowy",
+        "windy",
+        "配图规范：白底卡通图，灰云下方有多条雨滴，无太阳、无雪花。对应天气词 rainy。"
+      ],
+      [
+        "2",
+        "“It's sunny today.” 意思是今天是晴天。",
+        "正确",
+        "错误",
+        "sunny 表示晴朗的，It's sunny today. 就是今天晴天，说法正确。【课标依据】第三学段·人与自然：能描述常见的天气状况。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-5f-u06",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元六",
+    "point": "跨学科语篇、There be 初步、房间与方位词",
+    "objective": "第三学段·人与自然：能从简单科普语篇中提取关键信息。；第三学段·人与社会：能用 There be 句型描述房间陈设。",
+    "example": "短文明确说明彩虹有七种颜色，题干与短文信息一致，属于跨学科小语篇的信息提取，说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "小短文说 “A rainbow has seven colours.” 据此可知彩虹有七种颜色。",
+        "正确",
+        "错误",
+        "短文明确说明彩虹有七种颜色，题干与短文信息一致，属于跨学科小语篇的信息提取，说法正确。【课标依据】第三学段·人与自然：能从简单科普语篇中提取关键信息。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "房间里有一张床和两把椅子。There ____ a bed and two chairs in the room.（填 is 或 are）",
+        "answer": "is",
+        "explanation": "There be 句型遵循就近原则，靠近 be 动词的是单数 a bed，所以用 is。【课标依据】第三学段·人与社会：能用 There be 句型描述房间陈设。",
+        "aliases": [
+          "there is",
+          "I S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5s-u01",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元一",
+    "point": "频度副词",
+    "objective": "第三学段·人与自我：能用频度副词描述日常活动的频率。；第三学段·人与自我：能用频度副词表达生活习惯。",
+    "example": "always 表示“总是”；never 从不、sometimes 有时、seldom 很少，都不表示“总是”。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "我总是乘公交车上学。I ____ go to school by bus.",
+        "always",
+        "never",
+        "sometimes",
+        "seldom",
+        "always 表示“总是”；never 从不、sometimes 有时、seldom 很少，都不表示“总是”。【课标依据】第三学段·人与自我：能用频度副词描述日常活动的频率。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "我从不吃垃圾食品。I ____ eat junk food.",
+        "answer": "never",
+        "explanation": "never 表示“从不”，是否定意义的频度副词；always 是总是，often 是经常。【课标依据】第三学段·人与自我：能用频度副词表达生活习惯。",
+        "aliases": [
+          "I never",
+          "N E V E R"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5s-u02",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元二",
+    "point": "场所与方位、Which season...?、季节词汇",
+    "objective": "第三学段·人与社会：能用方位介词描述场所位置。；第三学段·人与自然：能询问并表达对季节的喜好。",
+    "example": "next to 表示“在……旁边”；in 在……里、on 在……上、under 在……下，都不表示“旁边”。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "银行在超市旁边。The bank is ____ the supermarket.",
+        "next to",
+        "in",
+        "on",
+        "under",
+        "next to 表示“在……旁边”；in 在……里、on 在……上、under 在……下，都不表示“旁边”。【课标依据】第三学段·人与社会：能用方位介词描述场所位置。"
+      ],
+      [
+        "2",
+        "—Which season do you like best?  —____",
+        "Spring.",
+        "Monday.",
+        "Apple.",
+        "Red.",
+        "which season 问最喜欢的季节，答语应是季节名；Monday 是星期、Apple 是水果、Red 是颜色，都不合题意。【课标依据】第三学段·人与自然：能询问并表达对季节的喜好。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-5s-u03",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元三",
+    "point": "购物用语、节日活动表达、春节/中秋等节日词",
+    "objective": "第三学段·人与社会：能在购物情境中使用礼貌用语。；第三学段·人与社会：能用英语表达中国传统节日的活动。",
+    "example": "Can I help you? 是购物时店员接待顾客的常用语；How are you? 问近况、See you! 道别、Good night",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "进商店时，店员常说的欢迎语是：____",
+        "Can I help you?",
+        "How are you?",
+        "See you!",
+        "Good night!",
+        "Can I help you? 是购物时店员接待顾客的常用语；How are you? 问近况、See you! 道别、Good night! 晚安。【课标依据】第三学段·人与社会：能在购物情境中使用礼貌用语。"
+      ],
+      [
+        "2",
+        "“At the Spring Festival, we eat dumplings.” 这句话与春节习俗相符。",
+        "正确",
+        "错误",
+        "春节吃饺子是中国传统习俗，句子表达正确；at the Spring Festival 表示在春节期间。【课标依据】第三学段·人与社会：能用英语表达中国传统节日的活动。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-5s-u04",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元四",
+    "point": "价格问答",
+    "objective": "第三学段·人与社会：能在购物情境中询问价格。",
+    "example": "How much 用来询问价格；问颜色要用 What colour...?，所以说法错误。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“—How much are the shoes?” 问的是鞋子的颜色。",
+        "错误",
+        "正确",
+        "How much 用来询问价格；问颜色要用 What colour...?，所以说法错误。【课标依据】第三学段·人与社会：能在购物情境中询问价格。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-5s-u05",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元五",
+    "point": "Can you help...?、家务动词短语",
+    "objective": "第三学段·人与社会：能用 Can you help...? 礼貌地寻求帮助。",
+    "example": "Can you help me? 是礼貌地请求别人帮忙的常用句，句末加 please 更加客气。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "请求帮忙可以说：Can you ____ me, please?",
+        "answer": "help",
+        "explanation": "Can you help me? 是礼貌地请求别人帮忙的常用句，句末加 please 更加客气。【课标依据】第三学段·人与社会：能用 Can you help...? 礼貌地寻求帮助。",
+        "aliases": [
+          "help me",
+          "Can you help me"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-5s-u06",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元六",
+    "point": "环保词、简单指路、场所词汇",
+    "objective": "第三学段·人与自然：能理解并表达简单的环保行为。；第三学段·人与社会：能用简单指令为他人指路。",
+    "example": "save water 是节约用水，should 表示“应该”，句子表达正确，属于环保主题。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“We should save water.” 意思是我们应该节约用水。",
+        "正确",
+        "错误",
+        "save water 是节约用水，should 表示“应该”，句子表达正确，属于环保主题。【课标依据】第三学段·人与自然：能理解并表达简单的环保行为。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "指路时说“直走，然后左转”：Go straight and turn ____.",
+        "answer": "left",
+        "explanation": "turn left 是左转，turn right 是右转，Go straight 是直走。【课标依据】第三学段·人与社会：能用简单指令为他人指路。",
+        "aliases": [
+          "turn left",
+          "L E F T"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6f-u01",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元一",
+    "point": "交通方式词汇、There be 句型、变化表达",
+    "objective": "第三学段·人与社会：能用 by 加交通工具表达出行方式。；第三学段·人与社会：能用 There be 句型描述某地有某物。",
+    "example": "by 加交通工具表示出行方式，by subway 是乘地铁；其他选项都不是交通方式。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "乘地铁去上学，可以说：go to school ____",
+        "by subway",
+        "by apple",
+        "on Monday",
+        "with book",
+        "by 加交通工具表示出行方式，by subway 是乘地铁；其他选项都不是交通方式。【课标依据】第三学段·人与社会：能用 by 加交通工具表达出行方式。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "我家附近有一个公园。There ____ a park near my home.（填 is 或 are）",
+        "answer": "is",
+        "explanation": "There be 句型中 be 动词与后面的名词保持一致，a park 是单数，所以用 is。【课标依据】第三学段·人与社会：能用 There be 句型描述某地有某物。",
+        "aliases": [
+          "there is",
+          "I S"
+        ]
+      },
+      {
+        "id": "blank-2",
+        "prompt": "There ____ some books on the desk. （填 is 或 are）",
+        "answer": "are",
+        "explanation": "There be 句型中 be 动词与后面的名词保持一致；some books 是复数，所以用 are。",
+        "aliases": [
+          "there are",
+          "A R"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6f-u02",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元二",
+    "point": "be going to、方位介词、Where is the...?",
+    "objective": "第三学段·人与社会：能用方位介词描述地点位置。；第三学段·人与自我：能用 be going to 表达将来的计划。",
+    "example": "be going to + 动词原形表示打算、计划做某事，句中 tomorrow 是将来时间标志，所以说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“I am going to visit my grandma tomorrow.” 这句话表示将来打算做的事。",
+        "正确",
+        "错误",
+        "be going to + 动词原形表示打算、计划做某事，句中 tomorrow 是将来时间标志，所以说法正确。"
+      ],
+      [
+        "2",
+        "电影院在书店和医院之间。The cinema is ____ the bookstore and the hospital.",
+        "between",
+        "in",
+        "above",
+        "under",
+        "between...and... 表示“在……和……之间”；in 在……里、above 在……上方、under 在……下方。【课标依据】第三学段·人与社会：能用方位介词描述地点位置。"
+      ],
+      [
+        "3",
+        "—What are you going to do tomorrow?  —I ____ going to visit my grandma.",
+        "am",
+        "is",
+        "are",
+        "be",
+        "be going to 结构中的 be 要随主语变化，主语 I 搭配 am；he/she/it 用 is，you/we/they 用 are。【课标依据】第三学段·人与自我：能用 be going to 表达将来的计划。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-6f-u03",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元三",
+    "point": "be going to 结构、计划类问答",
+    "objective": "第三学段·人与自我：能用 be going to 加动词原形表达周末计划。",
+    "example": "be going to 后接动词原形，see a film 是看电影，所以填 to see。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "周末打算去看电影：I'm going ____ a film this weekend.",
+        "answer": "to see",
+        "explanation": "be going to 后接动词原形，see a film 是看电影，所以填 to see。【课标依据】第三学段·人与自我：能用 be going to 加动词原形表达周末计划。",
+        "aliases": [
+          "see",
+          "going to see"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6f-u04",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元四",
+    "point": "职业词、爱好动名词、职业词汇",
+    "objective": "第三学段·人与社会：能说出常见职业名称及其工作内容。；第三学段·人与自我：能用动名词表达兴趣爱好。",
+    "example": "doctor 是医生，帮助病人；driver 司机、cook 厨师、farmer 农民的工作内容都不同。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "帮助病人的人是：____",
+        "doctor",
+        "driver",
+        "cook",
+        "farmer",
+        "doctor 是医生，帮助病人；driver 司机、cook 厨师、farmer 农民的工作内容都不同。【课标依据】第三学段·人与社会：能说出常见职业名称及其工作内容。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "My hobby is ____ (read) books.（用 read 的适当形式填空）",
+        "answer": "reading",
+        "explanation": "表达爱好时用动名词形式，read 变为 reading；My hobby is reading books. 意思是我的爱好是读书。【课标依据】第三学段·人与自我：能用动名词表达兴趣爱好。",
+        "aliases": [
+          "read",
+          "reading books"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6f-u05",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元五",
+    "point": "科普语篇",
+    "objective": "第三学段·人与自然：能读懂简单科普语篇并判断信息正误。",
+    "example": "短文说明地球绕着太阳公转，题干转述与短文一致，属于科普跨学科语篇理解，说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "科普短文说 “The Earth goes around the Sun.” 这句话说明地球绕着太阳转。",
+        "正确",
+        "错误",
+        "短文说明地球绕着太阳公转，题干转述与短文一致，属于科普跨学科语篇理解，说法正确。【课标依据】第三学段·人与自然：能读懂简单科普语篇并判断信息正误。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-6f-u06",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "单元六",
+    "point": "情绪词汇、should/must 建议句型",
+    "objective": "第三学段·人与自我：能识别并表达基本情绪。；第三学段·人与自我：能用 should 提出简单建议。",
+    "example": "happy 是高兴的，sad 才是难过的；题干的情绪词与情境不符，说法错误。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "如果感到难过，可以说 “I feel happy.”",
+        "错误",
+        "正确",
+        "happy 是高兴的，sad 才是难过的；题干的情绪词与情境不符，说法错误。【课标依据】第三学段·人与自我：能识别并表达基本情绪。"
+      ],
+      [
+        "2",
+        "“You should eat more vegetables.” 这句话是在给出建议。",
+        "正确",
+        "错误",
+        "should 表示“应该”，常用来提出建议；句意为你应该多吃蔬菜，说法正确。【课标依据】第三学段·人与自我：能用 should 提出简单建议。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-6s-u01",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元一",
+    "point": "一般过去时 be 动词、规则动词过去式",
+    "objective": "第三学段·人与自我：能在一般过去时中正确使用 be 动词。；第三学段·人与自我：能写出规则动词的过去式。",
+    "example": "last year 是过去时间标志，主语 I 的 be 动词过去式是 was；were 用于复数主语和第二人称 you。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "去年我十岁。I ____ ten years old last year.",
+        "was",
+        "am",
+        "is",
+        "were",
+        "last year 是过去时间标志，主语 I 的 be 动词过去式是 was；were 用于复数主语和第二人称 you。【课标依据】第三学段·人与自我：能在一般过去时中正确使用 be 动词。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "Yesterday I ____ (play) football with my friends.（用 play 的适当形式填空）",
+        "answer": "played",
+        "explanation": "yesterday 是过去时间标志，规则动词 play 的过去式直接加 -ed，即 played。【课标依据】第三学段·人与自我：能写出规则动词的过去式。",
+        "aliases": [
+          "play",
+          "P L A Y E D"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6s-u02",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元二",
+    "point": "文化常识",
+    "objective": "第三学段·人与社会：了解主要英语国家的文化常识。",
+    "example": "kangaroo 袋鼠是澳大利亚的代表动物；panda 熊猫是中国国宝。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "澳大利亚最有代表性的动物是：____",
+        "kangaroo",
+        "panda",
+        "tiger",
+        "elephant",
+        "kangaroo 袋鼠是澳大利亚的代表动物；panda 熊猫是中国国宝。【课标依据】第三学段·人与社会：了解主要英语国家的文化常识。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-6s-u03",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元三",
+    "point": "环保表达、健康习惯表达",
+    "objective": "第三学段·人与自然：能用英语表达保护地球的行动。；第三学段·人与自我：能判断生活习惯是否健康并用英语表达。",
+    "example": "protect 是保护，protect the Earth 表示保护地球，也可以说 save the Earth。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "“We should go to bed late every day.” 是一种健康的习惯。",
+        "错误",
+        "正确",
+        "go to bed late 是晚睡，不是健康习惯；健康生活应该早睡早起、保证充足睡眠，所以说法错误。【课标依据】第三学段·人与自我：能判断生活习惯是否健康并用英语表达。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "保护地球，我们可以说：We should ____ the Earth.",
+        "answer": "protect",
+        "explanation": "protect 是保护，protect the Earth 表示保护地球，也可以说 save the Earth。【课标依据】第三学段·人与自然：能用英语表达保护地球的行动。",
+        "aliases": [
+          "protect the Earth",
+          "P R O T E C T"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6s-u04",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元四",
+    "point": "数字与符号、科普语篇理解、太空词汇",
+    "objective": "第三学段·人与社会：能认读生活中常见的数字与运算符号。；第三学段·人与自然：能从简单科普语篇中获取并理解新词。",
+    "example": "times 表示乘法；plus 是加、minus 是减、divided by 是除以。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "数学符号 “×”（乘）用英语读作：____",
+        "times",
+        "plus",
+        "minus",
+        "divided by",
+        "times 表示乘法；plus 是加、minus 是减、divided by 是除以。【课标依据】第三学段·人与社会：能认读生活中常见的数字与运算符号。"
+      ]
+    ],
+    "fill": [
+      {
+        "id": "blank-1",
+        "prompt": "读短文：Astronauts live and work in a space station. 宇航员用英语说是 ____。（填英文单词）",
+        "answer": "astronaut",
+        "explanation": "短文中的 astronauts 指宇航员，其单数形式是 astronaut；语音作答可接受单复数两种形式。【课标依据】第三学段·人与自然：能从简单科普语篇中获取并理解新词。",
+        "aliases": [
+          "astronauts",
+          "an astronaut"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-en-6s-u05",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元五",
+    "point": "现在进行时描述动作、环保词汇、保护地球表达",
+    "objective": "第三学段·人与自然：能理解并使用环保相关词汇。；第三学段·人与社会：能用现在进行时描述故事中正在发生的动作。",
+    "example": "配图规范：白底卡通男孩坐着手拿一本打开的书在阅读，无其他动作。现在进行时描述动作：He is reading.",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "Look at the picture. What is the boy doing?",
+        "reading",
+        "running",
+        "sleeping",
+        "swimming",
+        "配图规范：白底卡通男孩坐着手拿一本打开的书在阅读，无其他动作。现在进行时描述动作：He is reading."
+      ],
+      [
+        "2",
+        "We should not ____ rubbish everywhere.（我们不应该到处乱扔垃圾）",
+        "throw",
+        "make",
+        "take",
+        "bring",
+        "throw rubbish 是扔垃圾，throw...everywhere 表示到处乱扔；其他动词都不能与 rubbish everywhere 构成这个意思。【课标依据】第三学段·人与自然：能理解并使用环保相关词汇。"
+      ],
+      [
+        "3",
+        "续编故事时，“The girl is singing a song.” 表示女孩正在唱歌。",
+        "正确",
+        "错误",
+        "is singing 是现在进行时（be 加动词-ing），表示动作正在发生；sing a song 是唱歌，说法正确。【课标依据】第三学段·人与社会：能用现在进行时描述故事中正在发生的动作。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-6s-u06",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "单元六",
+    "point": "告别与祝福语",
+    "objective": "第三学段·人与社会：能使用简单的告别与祝福语。",
+    "example": "Good luck! 意思是祝你好运，是常用的祝福语；毕业时也可以说 Best wishes!，说法正确。",
+    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
+    "practice": [
+      [
+        "1",
+        "毕业时对同学说 “Good luck!” 是表达祝福。",
+        "正确",
+        "错误",
+        "Good luck! 意思是祝你好运，是常用的祝福语；毕业时也可以说 Best wishes!，说法正确。【课标依据】第三学段·人与社会：能使用简单的告别与祝福语。"
+      ]
+    ]
   }
 ]

@@ -161,7 +161,9 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val scenery = Trail(this,0,seed)
     val terrain = Terraces(seed)
     val platform = terrain.deck(station)
-    val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f) else options.indices.map { if (it==options.lastIndex && it>0) (platform.left+platform.right)*.5f else station*1.15f+.32f+(it+.5f)/options.size }
+    val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f)
+    else if (options.size >= 3) options.indices.map { station*1.15f + .30f + (it+.5f)*(.65f/options.size) }
+    else options.indices.map { if (it==options.lastIndex && it>0) (platform.left+platform.right)*.5f else station*1.15f+.32f+(it+.5f)/options.size }
     val encounter = ForestEncounter(this,centers,run,terrain)
     val stats = TextView(this)
     fun updateStats() { stats.text = "♥ ${run.optInt("hearts",3)}　积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
@@ -219,7 +221,12 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             world.addOnLayoutChangeListener { _,l,t,r,b,_,_,_,_ ->
                 val cell = (r-l)/options.size
                 val textWidth = android.text.TextPaint().apply { textSize = dp(19).toFloat() }.measureText(answer)
-                val bw = min((cell*.86f).toInt(),(textWidth+dp(38)).toInt().coerceAtLeast(dp(110)))
+                // 多选项时相邻中心间距 = .65/选项数；动物巡逻振幅 ±.034，故最小间距再减 .034。
+                // 标牌宽度取该最小间距的 86%，保证任意时刻相邻标牌不重叠；2 选项保持原布局。
+                val bw = if (!encounter.fill && centers.size >= 3) {
+                    val gapPx = (centers[1]-centers[0]-.034f)*(r-l)
+                    min((gapPx*.86f).toInt().coerceAtLeast(1), (textWidth+dp(22)).toInt().coerceAtLeast(dp(56)))
+                } else min((cell*.86f).toInt(),(textWidth+dp(38)).toInt().coerceAtLeast(dp(110)))
                 runner.halfWidths[i] = bw/(2f*(r-l))
                 val bh = min(((b-t)*.27f).toInt(),dp(40))
                 if (sign.layoutParams.width != bw || sign.layoutParams.height != bh)
