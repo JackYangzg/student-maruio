@@ -47,7 +47,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var resolved = false
     fun step(sign: Int) {
         facing = sign
-        val next = if (sign > 0) centers.firstOrNull { it > x+.01f } ?: end else centers.lastOrNull { it < x-.01f }
+        val next = if (encounter.answered && sign > 0) end else if (sign > 0) centers.firstOrNull { it > x+.01f } ?: end else centers.lastOrNull { it < x-.01f }
         target = next
         invalidate()
     }
@@ -156,7 +156,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f) else options.indices.map { station*1.15f+.32f+(it+.5f)/options.size }
     val encounter = ForestEncounter(this,centers,run)
     val stats = TextView(this)
-    fun updateStats() { stats.text = "积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
+    fun updateStats() { stats.text = "♥ ${run.optInt("hearts",3)}　积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
     val runner = Runner(this,centers,scenery,initialX,persist,encounter,{
         val kind = encounter.kind
         val delta = listOf(0,0,5,5,-8,-4)[kind]
@@ -164,7 +164,15 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         when(kind) {
             2 -> run.put("flower",true)
             3 -> run.put("sizeTier",(encounter.sizeTier+1).coerceAtMost(2))
-            4,5 -> run.put("sizeTier",(encounter.sizeTier-1).coerceAtLeast(0))
+            4,5 -> if (encounter.sizeTier>0) run.put("sizeTier",encounter.sizeTier-1) else {
+                val hearts = run.optInt("hearts",3)-1
+                run.put("hearts",if (hearts==0) 3 else hearts)
+                if (hearts==0) {
+                    run.put("worldX",(station*Terraces.LENGTH+.12f).toDouble())
+                    run.remove("heroHeight"); run.remove("verticalSpeed")
+                    commit(); world.post { if (world.isAttachedToWindow) play() }
+                }
+            }
         }
         commit()
         updateStats()
@@ -220,7 +228,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         setPadding(dp(12),dp(6),dp(12),dp(6))
     }
     world.addView(hud,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.START).apply {
-        setMargins(dp(12),dp(8),dp(212),0)
+        setMargins(dp(12),dp(8),dp(246),0)
     })
     stats.apply {
         setTextColor(0xffffeb96.toInt()); textSize=15f; setTypeface(Typeface.DEFAULT_BOLD)
