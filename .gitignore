@@ -7,13 +7,25 @@ local.properties
 secrets/
 *.keystore
 *.jks
+google-services.json
 
-# Android / Gradle build outputs
+# Gradle and Android build outputs
 .gradle/
 build/
 **/build/
-local.properties
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.aab
+*.apk
+output-metadata.json
+*.hprof
 
-# IDE / OS
+# IDE / OS / logs
 .idea/
+*.iml
+misc.xml
+deploymentTargetDropDown.xml
 .DS_Store
+*.log
