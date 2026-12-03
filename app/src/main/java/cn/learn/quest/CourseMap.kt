@@ -11,6 +11,17 @@ private fun Main.filters(values: List<Triple<String,String,List<String>>>) {
     values.forEach { (key,current,options) ->
         row.addView(Button(this).apply {
             text = "$current ▾"
+            setTextColor(0xff254855.toInt())
+            setPadding(dp(12),0,dp(12),0)
+            val border = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xffffe9ab.toInt()); setStroke(dp(2),0xff9a743f.toInt())
+                cornerRadius = dp(4).toFloat()
+            }
+            background = android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x409a743f),border,null)
+            layoutParams = LinearLayout.LayoutParams(-2,dp(48)).apply {
+                rightMargin = dp(5); bottomMargin = dp(5)
+            }
             setOnClickListener {
                 AlertDialog.Builder(this@filters).setItems(options.toTypedArray()) { _, i ->
                     data.edit().putString(key,options[i]).commit()
@@ -32,6 +43,8 @@ fun Main.map() {
     val selected = books.filter { it.getString("edition") == edition }
     val terms = selected.map { it.getString("term") }.distinct()
     val term = data.getString("term","上册").takeIf { it in terms } ?: terms.firstOrNull()
+    val sceneryColumn = panel
+    useRightPanel()
     filters(listOf(Triple("grade",grade,listOf("四年级","五年级","六年级")),
         Triple("subject",subject,listOf("语文","数学","英语")),Triple("edition",edition,editions)))
     if (term != null) filters(listOf(Triple("term",term,terms)))
@@ -42,6 +55,8 @@ fun Main.map() {
         val items = chapters.getValue(name)
         screen("chapter","$subject · $name")
         label("$grade · $edition · " + (term ?: "体验关"))
+        panel.addView(Trail(this,-1,items.size.coerceAtMost(4)),-1,dp(155))
+        useRightPanel()
         for (level in items) {
             val key = level.getString("id")
             label(level.getString("point"),22)
@@ -59,7 +74,9 @@ fun Main.map() {
         button("返回课程地图") { map() }
     }
     if (entries.isEmpty()) label("本册暂无可学习的章节，可切换版本或学科。")
+    panel = sceneryColumn
     chapters.keys.toList().chunked(4).forEachIndexed { page,names -> chapterScene(names,page*4,::openChapter) }
+    useRightPanel()
     chapters.entries.forEachIndexed { index, (name, items) ->
         val done = items.count { data.contains("stars:" + it.getString("id")) }
         button("第 ${index+1} 章 · $name　$done/${items.size} 关") { openChapter(name) }
@@ -71,7 +88,7 @@ private fun Main.chapterScene(names: List<String>, first: Int, open: (String) ->
     val frame = android.widget.FrameLayout(this)
     val trail = Trail(this,-1,names.size)
     frame.addView(trail,-1,-1)
-    val height = dp(170)
+    val height = dp(205)
     names.forEachIndexed { i,name ->
         val marker = Button(this).apply {
             text = (first+i+1).toString()

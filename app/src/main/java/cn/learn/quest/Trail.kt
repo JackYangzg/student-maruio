@@ -6,7 +6,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
 import android.view.View
-import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
@@ -71,6 +70,26 @@ class Trail(context: Context, private val position: Int, private val stops: Int,
         block(x+1,y+3,w-2,2,0x63ac44)
         for (i in 2 until w-4 step 7) block(x+i,y+5,3,2,0x529342)
     }
+    private fun lookout(x: Int,y: Int) {
+        block(x,y,16,24,0x64516b)
+        block(x+1,y+1,13,22,0xcfa594)
+        for (row in 0..4) {
+            block(x+1,y+row*4+3,14,1,0x97777e)
+            block(x+4+(row%2)*5,y+row*4,1,3,0x97777e)
+        }
+        for (i in 0..2) block(x+i*6,y-4,4,5,0x866879)
+        block(x+6,y+5,4,6,0x554966)
+        block(x+7,y+16,4,7,0x665269)
+        block(x+12,y-17,1,14,0x5d5866)
+        block(x+13,y-17,10,4,0xe75d43)
+        block(x+13,y-13,6,2,0xbc4d42)
+    }
+    private fun coin(x: Int,y: Int) {
+        block(x-3,y-3,6,6,0x965127)
+        block(x-2,y-5,4,9,0xf6a621)
+        block(x-2,y-4,3,6,0xffdb53)
+        block(x-1,y-3,1,4,0xffffbf)
+    }
     private fun traveler(x: Int,y: Int) {
         val rows = listOf("   ddd  ","  dtttd "," dtttttd"," dffedf ","  ffffd "," brrrbb "," brrrff ","  nnnn  ","  nn nn "," dd  dd ")
         val palette = mapOf('d' to 0x343449,'t' to 0x21b6ae,'f' to 0xffce91,'e' to 0x433246,
@@ -94,8 +113,21 @@ class Trail(context: Context, private val position: Int, private val stops: Int,
         var start = -8
         while (start < 256) {
             val length = random.nextInt(26,64)
-            platform(start,ground+random.nextInt(1,6),length,25)
+            val top = ground+random.nextInt(1,6)
+            platform(start,top,length,25)
+            if (start == -8 && position < 0 && stops > 0) traveler(12,top)
             start += length+random.nextInt(6,18)
+        }
+        lookout(random.nextInt(195,229),67)
+        for (i in 1 until stops) {
+            val left = x(i-1)
+            val span = x(i)-left
+            if (span >= 31) {
+                for (j in 1..3) {
+                    val y = (heights[i-1]*(4-j)+heights[i]*j)/4
+                    coin(left+span*j/4,y-if (j==2) 24 else 19)
+                }
+            }
         }
         for (i in heights.indices) {
             val xx=x(i); val y=heights[i]
@@ -103,7 +135,7 @@ class Trail(context: Context, private val position: Int, private val stops: Int,
             platform(xx-w/2,y,w,12)
             if (i==position) traveler(xx,y)
             else {
-                block(xx-3,y-12,6,8,0xad631d);block(xx-2,y-13,4,9,0xffca36);block(xx-1,y-11,1,5,0xfff0a0)
+                coin(xx,y-9)
             }
         }
         block(248,55,2,35,0x3b5552); block(237,56,11,6,0xe94d51);block(241,62,7,3,0xb83c4b)

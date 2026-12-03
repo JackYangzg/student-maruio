@@ -50,15 +50,9 @@ fun Main.play() {
         return map()
     }
     screen("game",level.getString("point"))
-    panel.addView(Trail(this,index,items.length(),key.hashCode()).apply {
-        contentDescription = "岛屿路线：第 ${index+1} 站，共 ${items.length()} 站"
-    }, -1, dp(144))
-    label("第 ${index+1} / ${items.length()} 站")
-    label(q.getString("prompt"),24)
-    if (!run.has("correct")) {
-        val options = q.getJSONArray("options").strings()
+    val options = q.getJSONArray("options").strings()
         val select: (String) -> Unit = select@{ option ->
-                if (page != "game" || run.has("correct") || budget.exhausted()) return@select
+                if ((page != "game" && page != "pause") || run.has("correct") || budget.exhausted()) return@select
                 val ok = option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
@@ -69,21 +63,30 @@ fun Main.play() {
                     .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
                 play()
         }
-        options.forEach { option -> button(option) { select(option) } }
-        if (data.getBoolean("voice",false)) speech.controls(q.getString("prompt"),options,select)
-    } else {
-        label(if (run.getBoolean("correct")) "答对了！" else "一起看看解题思路")
-        label(q.getString("explanation"))
-        button(if (index+1 < items.length()) "前往下一站" else "领取通关成就") {
+    val feedback = run.has("correct")
+    val heading = "第 ${index+1}/${items.length()} 站"
+    val prompt = if (feedback) {
+        (if (run.getBoolean("correct")) "答对了！ " else "再学一招：") + q.getString("explanation")
+    } else q.getString("prompt")
+    stage(heading,prompt,options,key.hashCode(),feedback,select) {
             if (index+1 < items.length()) {
                 run.remove("correct")
                 run.put("index",index+1)
                 data.edit().putString("run",run.toString()).commit()
                 play()
             } else settle(run)
-        }
     }
-    button("保存并退出") { home() }
+    pauseVoice = if (!feedback && data.getBoolean("voice",false)) {
+        { speech.controls(q.getString("prompt"),options,select) }
+    } else null
+}
+
+fun Main.pauseGame() {
+    val voice = pauseVoice
+    screen("pause","游戏暂停")
+    button("继续游戏") { play() }
+    voice?.invoke()
+    button("保存并返回地图") { map() }
 }
 fun Main.settle(run: JSONObject) {
     val key = run.getString("key")

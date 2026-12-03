@@ -20,6 +20,9 @@ class Main : Activity() {
         return getSharedPreferences("learner-" + id, MODE_PRIVATE)
     }
     lateinit var panel: LinearLayout
+    private var rightPanel: LinearLayout? = null
+    fun useRightPanel() { rightPanel?.let { panel = it } }
+    var pauseVoice: (() -> Unit)? = null
     var page = ""
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -28,22 +31,35 @@ class Main : Activity() {
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     fun screen(key: String, title: String) {
         speech.stop()
+        pauseVoice = null
         budget.leave()
         page = key
         if (key == "game") budget.enter()
-        val scroll = ScrollView(this)
-        panel = LinearLayout(this).apply {
-            setBackgroundColor(0xfffff6df.toInt())
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(22),dp(32),dp(22),dp(28))
+        val wide = key in setOf("map","chapter","game","pause","result","rest")
+        requestedOrientation = if (wide) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        val immersive = if (wide) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY else 0
+        window.decorView.systemUiVisibility = immersive or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        rightPanel = null
+        if (key == "game") return
+        val row = LinearLayout(this).apply { setBackgroundColor(0xfffff6df.toInt()) }
+        fun column(): LinearLayout {
+            val content = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(18),dp(if (wide) 8 else 24),dp(18),dp(12))
+            }
+            row.addView(ScrollView(this).apply { isFillViewport = true; addView(content) },
+                LinearLayout.LayoutParams(0,-1,1f))
+            return content
         }
-        scroll.addView(panel)
-        setContentView(scroll)
-        scroll.setOnApplyWindowInsetsListener { v, i ->
-            v.setPadding(0,i.systemWindowInsetTop,0,i.systemWindowInsetBottom)
+        panel = column()
+        if (key == "map" || key == "chapter") rightPanel = column()
+        setContentView(row)
+        row.setOnApplyWindowInsetsListener { v,i ->
+            v.setPadding(i.systemWindowInsetLeft,i.systemWindowInsetTop,i.systemWindowInsetRight,i.systemWindowInsetBottom)
             i
         }
-        scroll.requestApplyInsets()
+        row.requestApplyInsets()
         label(title,28)
     }
     fun label(value: String, size: Int = 18) {
@@ -181,6 +197,8 @@ class Main : Activity() {
         when (page) {
             "consent","chooser" -> finish()
             "home" -> chooser()
+            "game" -> pauseGame()
+            "pause" -> play()
             "chapter" -> map()
             "chapterGrowth" -> growth()
             else -> if (id.isEmpty()) chooser() else home()
