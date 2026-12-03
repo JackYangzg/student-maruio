@@ -33,6 +33,7 @@ class Main : Activity() {
         if (key == "game") budget.enter()
         val scroll = ScrollView(this)
         panel = LinearLayout(this).apply {
+            setBackgroundColor(0xfffff6df.toInt())
             orientation = LinearLayout.VERTICAL
             setPadding(dp(22),dp(32),dp(22),dp(28))
         }
@@ -54,7 +55,21 @@ class Main : Activity() {
         })
     }
     fun button(value: String, action: () -> Unit) {
-        panel.addView(Button(this).apply { text = value; isAllCaps = false; setOnClickListener { action() } })
+        val control = Button(this).apply {
+            text = value
+            isAllCaps = false
+            setTextColor(0xfffff5d4.toInt())
+            setTypeface(android.graphics.Typeface.DEFAULT_BOLD)
+            val face = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xff245664.toInt())
+                setStroke(dp(2),0xff173743.toInt())
+                cornerRadius = dp(4).toFloat()
+            }
+            background = android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x5587dfce),face,null)
+            setOnClickListener { action() }
+        }
+        panel.addView(control,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin = dp(6) })
     }
     fun input(hintText: String, secret: Boolean = false) = EditText(this).also {
         it.hint = hintText
@@ -167,6 +182,7 @@ class Main : Activity() {
             "consent","chooser" -> finish()
             "home" -> chooser()
             "chapter" -> map()
+            "chapterGrowth" -> growth()
             else -> if (id.isEmpty()) chooser() else home()
         }
     }

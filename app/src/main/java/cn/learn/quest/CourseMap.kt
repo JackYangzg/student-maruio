@@ -4,7 +4,7 @@ import android.app.AlertDialog
 import android.widget.Button
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
-import org.json.JSONObject
+
 
 private fun Main.filters(values: List<Triple<String,String,List<String>>>) {
     val row = LinearLayout(this)
@@ -48,6 +48,7 @@ fun Main.map() {
             if (level !in levels) { label(level.getString("status")); continue }
             val count = level.getJSONArray("questions").length()
             label("最佳 " + data.getInt("best:$key",0) + "/$count   " + "★".repeat(data.getInt("stars:$key",0)))
+            label(level.optString("status","原创体验 · 待双审"),15)
             if (level.has("example")) label(level.getString("objective") + "\n" + level.getString("example"))
             val saved = checkpoint(key)
             if (saved != null) button("继续本关 · 第 ${saved.getInt("index")+1} 题") { resumeLevel(saved) }
