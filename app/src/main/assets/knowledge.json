@@ -1,6 +1,630 @@
 [
   {
     "grade": "四年级",
+    "subject": "语文",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-cn-clues",
+        "grade": "四年级",
+        "subject": "语文",
+        "term": "上册",
+        "unit": "词句理解",
+        "point": "借上下文理解词义",
+        "objective": "先找到描述动作、环境或结果的句子，再检验词义能否解释这些线索。",
+        "example": "“广场渐渐静下来，只听见旗绳敲杆的轻响。”从细小的声音也能听见，可以推想广场很安静。",
+        "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-cn-clues-1",
+            "prompt": "山路蜿蜒，小车一会儿向东转，一会儿向西转。“蜿蜒”是什么意思？",
+            "options": [
+              "笔直平坦",
+              "弯弯曲曲"
+            ],
+            "answer": "弯弯曲曲",
+            "explanation": "连续转弯说明道路曲折。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "借上下文理解词义"
+          },
+          {
+            "id": "kb-cn-clues-2",
+            "prompt": "雨停后，叶尖上有一颗晶莹的水珠，映着明亮的天空。“晶莹”接近哪个意思？",
+            "options": [
+              "明亮透澈",
+              "暗淡粗糙"
+            ],
+            "answer": "明亮透澈",
+            "explanation": "水珠能映出亮光，表现出清亮的质感。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "借上下文理解词义"
+          },
+          {
+            "id": "kb-cn-clues-3",
+            "prompt": "风一停，小船便缓缓靠岸，船头一点点挨近木桩。“缓缓”指什么？",
+            "options": [
+              "突然间",
+              "慢慢地"
+            ],
+            "answer": "慢慢地",
+            "explanation": "“一点点挨近”写出了靠岸的速度。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "借上下文理解词义"
+          },
+          {
+            "id": "kb-cn-clues-4",
+            "prompt": "旧照片已经模糊，连门牌上的数字也认不清。“模糊”是什么意思？",
+            "options": [
+              "看不清楚",
+              "颜色鲜艳"
+            ],
+            "answer": "看不清楚",
+            "explanation": "数字难以辨认提示了词义。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "借上下文理解词义"
+          },
+          {
+            "id": "kb-cn-clues-5",
+            "prompt": "比赛前她反复核对清单，连备用鞋带也检查了。“反复”指什么？",
+            "options": [
+              "匆忙地",
+              "多次"
+            ],
+            "answer": "多次",
+            "explanation": "核对一次又一次，强调次数。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "借上下文理解词义"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
+    "subject": "语文",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-cn-sequence",
+        "grade": "四年级",
+        "subject": "语文",
+        "term": "下册",
+        "unit": "叙事阅读",
+        "point": "理清事情的先后",
+        "objective": "用时间词和前后动作串起一件事。",
+        "example": "先画轮廓，再剪外形，最后上色。“最后”提示收尾步骤。",
+        "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-cn-sequence-1",
+            "prompt": "阿宁将豆粒浸水，第二天移进湿布，三天后豆粒冒芽。发芽前的最后一步是什么？",
+            "options": [
+              "将豆粒浸水",
+              "移进湿布"
+            ],
+            "answer": "移进湿布",
+            "explanation": "移进湿布发生在浸水之后、冒芽之前。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "理清事情的先后"
+          },
+          {
+            "id": "kb-cn-sequence-2",
+            "prompt": "灯亮时幕布拉开，演员唱完才向台下鞠躬。哪件事最晚？",
+            "options": [
+              "鞠躬",
+              "拉开幕布"
+            ],
+            "answer": "鞠躬",
+            "explanation": "“唱完才”表明鞠躬在表演之后。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "理清事情的先后"
+          },
+          {
+            "id": "kb-cn-sequence-3",
+            "prompt": "修好车铃之前，小禾先拆开外壳查看弹簧。哪件事先发生？",
+            "options": [
+              "修好车铃",
+              "拆开外壳"
+            ],
+            "answer": "拆开外壳",
+            "explanation": "“之前”和“先”都提示动作顺序。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "理清事情的先后"
+          },
+          {
+            "id": "kb-cn-sequence-4",
+            "prompt": "爷爷等泥坯晾干，再送进窑里烧。入窑前需要什么条件？",
+            "options": [
+              "泥坯晾干",
+              "泥坯刚捏好"
+            ],
+            "answer": "泥坯晾干",
+            "explanation": "“等……再……”写出了必要的先后关系。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "理清事情的先后"
+          },
+          {
+            "id": "kb-cn-sequence-5",
+            "prompt": "我们给树苗培土后才浇水，培土前先把树苗扶正。正确顺序是哪组？",
+            "options": [
+              "培土、浇水、扶正",
+              "扶正、培土、浇水"
+            ],
+            "answer": "扶正、培土、浇水",
+            "explanation": "把“前”和“后”两条线索连起来即可还原过程。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "理清事情的先后"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "语文",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-cn-mainidea",
+        "grade": "五年级",
+        "subject": "语文",
+        "term": "上册",
+        "unit": "信息提取",
+        "point": "概括段落要点",
+        "objective": "找出几句话共同围绕的对象和意思，保留能统领细节的信息。",
+        "example": "“芽钻出土，柳枝泛绿，燕子飞回来了。”三个变化都在表现春天来了。",
+        "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-cn-mainidea-1",
+            "prompt": "阅览室把低处的书架留给小读者，桌角包上软垫，还准备了小靠椅。哪句能概括？",
+            "options": [
+              "阅览室只添了椅子",
+              "阅览室照顾小读者的需要"
+            ],
+            "answer": "阅览室照顾小读者的需要",
+            "explanation": "书架、软垫和靠椅都围绕小读者。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "概括段落要点"
+          },
+          {
+            "id": "kb-cn-mainidea-2",
+            "prompt": "小河给农田送水，给水鸟提供食物，也载着小船往来。主要写什么？",
+            "options": [
+              "小河有多种用途",
+              "小船顺流而下"
+            ],
+            "answer": "小河有多种用途",
+            "explanation": "三件事分别说明河流的不同作用。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "概括段落要点"
+          },
+          {
+            "id": "kb-cn-mainidea-3",
+            "prompt": "为了演好一段戏，阿青听录音、对镜子练表情，还请同学听台词。主要写什么？",
+            "options": [
+              "同学都喜欢唱戏",
+              "阿青认真准备演出"
+            ],
+            "answer": "阿青认真准备演出",
+            "explanation": "列出的动作都服务于演出准备。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "概括段落要点"
+          },
+          {
+            "id": "kb-cn-mainidea-4",
+            "prompt": "清晨菜场里有人吆喝，有人挑菜，推车沿摊位来回穿行。这段重在写什么？",
+            "options": [
+              "菜场忙碌的景象",
+              "推车的制作方法"
+            ],
+            "answer": "菜场忙碌的景象",
+            "explanation": "人物和车辆的活动共同构成忙碌的场面。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "概括段落要点"
+          },
+          {
+            "id": "kb-cn-mainidea-5",
+            "prompt": "沙地里的植物有的根扎得深，有的叶子很小，都能在少雨时生长。概括最恰当的是？",
+            "options": [
+              "所有沙地植物叶子都小",
+              "沙地植物适应缺水环境"
+            ],
+            "answer": "沙地植物适应缺水环境",
+            "explanation": "两种特点都帮助植物在少雨时生长。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "概括段落要点"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "语文",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-cn-character",
+        "grade": "五年级",
+        "subject": "语文",
+        "term": "下册",
+        "unit": "人物阅读",
+        "point": "用细节推断人物特点",
+        "objective": "判断人物特点要指出支持判断的具体语言或行动。",
+        "example": "同伴掉了画笔，阿朵停下自己的画帮他捡。这个行动能支持“乐于助人”。",
+        "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-cn-character-1",
+            "prompt": "队员们收工时，小松又逐一检查炉火是否熄灭。哪个特点有依据？",
+            "options": [
+              "喜欢热闹",
+              "做事细致"
+            ],
+            "answer": "做事细致",
+            "explanation": "“逐一检查”表现了对细节的关注。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用细节推断人物特点"
+          },
+          {
+            "id": "kb-cn-character-2",
+            "prompt": "练习十次仍没成功，小月把失败的地方圈出来又试了一遍。能看出什么？",
+            "options": [
+              "愿意坚持改进",
+              "已经熟练掌握"
+            ],
+            "answer": "愿意坚持改进",
+            "explanation": "再次尝试并查找问题体现坚持。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用细节推断人物特点"
+          },
+          {
+            "id": "kb-cn-character-3",
+            "prompt": "明明是自己碰倒了花盆，小岩主动去向老师说明。哪个词合适？",
+            "options": [
+              "急躁",
+              "诚实"
+            ],
+            "answer": "诚实",
+            "explanation": "主动说明自己的过失支持诚实的判断。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用细节推断人物特点"
+          },
+          {
+            "id": "kb-cn-character-4",
+            "prompt": "弟弟读得磕磕绊绊，姐姐等他说完才轻声提醒。能看出什么？",
+            "options": [
+              "姐姐很有耐心",
+              "姐姐急着催促"
+            ],
+            "answer": "姐姐很有耐心",
+            "explanation": "等待读完并轻声提醒体现了耐心。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用细节推断人物特点"
+          },
+          {
+            "id": "kb-cn-character-5",
+            "prompt": "遇见陌生昆虫，小池画下翅纹又去查图鉴。哪句推断有根据？",
+            "options": [
+              "他早就知道虫名",
+              "他有探究兴趣"
+            ],
+            "answer": "他有探究兴趣",
+            "explanation": "记录特点并查资料说明他想弄清问题。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "用细节推断人物特点"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "语文",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-cn-evidence",
+        "grade": "六年级",
+        "subject": "语文",
+        "term": "上册",
+        "unit": "观点表达",
+        "point": "为观点选择证据",
+        "objective": "事例、记录或观察要直接支持观点；只谈感受通常不够。",
+        "example": "要说明新路灯使夜路更亮，可以比较同一地点安装前后的照度记录。",
+        "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-cn-evidence-1",
+            "prompt": "要说明校园午间阅读人数增加，哪份材料更直接？",
+            "options": [
+              "阅览室窗帘的颜色",
+              "连续四周的阅览室午间人数记录"
+            ],
+            "answer": "连续四周的阅览室午间人数记录",
+            "explanation": "人数记录能直接反映人数变化。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "为观点选择证据"
+          },
+          {
+            "id": "kb-cn-evidence-2",
+            "prompt": "要说明雨棚能挡雨，哪项观察最有用？",
+            "options": [
+              "下雨时棚下地面保持干燥",
+              "雨棚刷了蓝漆"
+            ],
+            "answer": "下雨时棚下地面保持干燥",
+            "explanation": "雨中地面是否被淋湿对应挡雨效果。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "为观点选择证据"
+          },
+          {
+            "id": "kb-cn-evidence-3",
+            "prompt": "要支持“分类标识更易懂”，哪份数据更相关？",
+            "options": [
+              "垃圾桶买了多久",
+              "更换标识前后投放正确率"
+            ],
+            "answer": "更换标识前后投放正确率",
+            "explanation": "正确投放的变化与标识理解有关。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "为观点选择证据"
+          },
+          {
+            "id": "kb-cn-evidence-4",
+            "prompt": "小组说“这条路更短”，哪条理由最充分？",
+            "options": [
+              "相同起终点实测少了两百米",
+              "路旁种了许多花"
+            ],
+            "answer": "相同起终点实测少了两百米",
+            "explanation": "相同起终点的长度比较直接检验观点。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "为观点选择证据"
+          },
+          {
+            "id": "kb-cn-evidence-5",
+            "prompt": "要说明书包结实，哪项材料更有力？",
+            "options": [
+              "书包的广告词",
+              "装入规定重量反复提拉后的缝线检查记录"
+            ],
+            "answer": "装入规定重量反复提拉后的缝线检查记录",
+            "explanation": "负重试验能提供可核验的证据。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "为观点选择证据"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "语文",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-cn-revision",
+        "grade": "六年级",
+        "subject": "语文",
+        "term": "下册",
+        "unit": "习作修改",
+        "point": "根据表达目的修改句子",
+        "objective": "修改时先确定要表达的意思，再检查词语是否重复、具体、连贯。",
+        "example": "“我们大约等了差不多十分钟”可改为“我们大约等了十分钟”，保留一个估计词即可。",
+        "source": "https://www.pep.com.cn/jxzy/ztjf/ydxl/",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-cn-revision-1",
+            "prompt": "想让“她走进教室”表现出怕打扰别人，哪种写法更具体？",
+            "options": [
+              "她走进一间教室",
+              "她轻轻推门，踮着脚走到座位旁"
+            ],
+            "answer": "她轻轻推门，踮着脚走到座位旁",
+            "explanation": "轻推门和踮脚能表现她控制声音的动作。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据表达目的修改句子"
+          },
+          {
+            "id": "kb-cn-revision-2",
+            "prompt": "要写清杯子的位置，哪句更准确？",
+            "options": [
+              "玻璃杯放在书桌左上角",
+              "玻璃杯放在那里"
+            ],
+            "answer": "玻璃杯放在书桌左上角",
+            "explanation": "左上角提供了明确的位置参照。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据表达目的修改句子"
+          },
+          {
+            "id": "kb-cn-revision-3",
+            "prompt": "删去“他亲眼目睹了日食”中重复的意思，哪句保留原意？",
+            "options": [
+              "他听说了日食",
+              "他目睹了日食"
+            ],
+            "answer": "他目睹了日食",
+            "explanation": "“目睹”已经含有亲眼看见的意思。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据表达目的修改句子"
+          },
+          {
+            "id": "kb-cn-revision-4",
+            "prompt": "要让制作说明便于照做，哪句合适？",
+            "options": [
+              "沿虚线向内折一次，再压平折痕",
+              "把这张纸处理好"
+            ],
+            "answer": "沿虚线向内折一次，再压平折痕",
+            "explanation": "明确折叠方向、次数和后续动作更便于操作。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据表达目的修改句子"
+          },
+          {
+            "id": "kb-cn-revision-5",
+            "prompt": "想写出突然安静的变化，哪句更贴合？",
+            "options": [
+              "教室里有一些课桌",
+              "铃声一响，方才的说笑声停了"
+            ],
+            "answer": "铃声一响，方才的说笑声停了",
+            "explanation": "前后声音的变化突出了安静来得突然。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据表达目的修改句子"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
     "subject": "数学",
     "term": "上册",
     "edition": "知识点自学",
