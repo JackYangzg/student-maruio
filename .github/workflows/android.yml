@@ -12,6 +12,7 @@ jobs:
       - name: Validate offline content and generated packages
         run: |
           python3 tools/content.py
+          python3 tools/knowledge.py
           python3 tools/catalog.py
           git diff --exit-code -- app/src/main/assets
       - uses: actions/setup-java@v4

@@ -17,11 +17,11 @@ fun Main.pick(key: String, options: List<String>, current: String) {
 fun Main.map() {
     screen("map","课程地图")
     val grade = data.getString("grade","四年级")!!
-    val edition = data.getString("edition","学校教材（待确认）")!!
+    val edition = data.getString("edition","知识点自学")!!
     val subject = data.getString("subject","数学")!!
     pick("grade",listOf("四年级","五年级","六年级"),grade)
     pick("subject",listOf("语文","数学","英语"),subject)
-    val books = catalog.filter { it.getString("subject") == subject && it.getString("grade") == grade }
+    val books = library.books.filter { it.getString("subject") == subject && it.getString("grade") == grade }
     val editions = books.map { it.getString("edition") }.distinct() + "原创体验"
     val selected = edition.takeIf { it in editions } ?: editions.first()
     pick("edition",editions,selected)
@@ -33,7 +33,7 @@ fun Main.map() {
             entries.forEach { level ->
                 val key = level.getString("id")
                 label(level.getString("unit") + " · " + level.getString("point") + " · " + level.getString("status"))
-                if (level.getString("status") == "已开放") {
+                if (level in library.levels) {
                     label(level.getString("objective") + "\n" + level.getString("example"))
                     button("开始练习") { begin(level,false) }
                     if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
@@ -43,7 +43,8 @@ fun Main.map() {
         }
         button("进入原创体验") { data.edit().putString("edition","原创体验").commit(); map() }
     } else {
-        val level = demo.first { it.getString("subject") == subject }
+        val level = library.demo.firstOrNull { it.getString("subject") == subject }
+        if (level == null) { label("体验题包暂不可用"); button("返回探险岛") { home() }; return }
         val key = level.getString("id")
         label("跨年级原创练习 · 待双审")
         label(level.getString("point") + " · 6 题\n最佳 " + data.getInt("best:$key",0) + "/6")
