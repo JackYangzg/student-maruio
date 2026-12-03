@@ -30,12 +30,19 @@ class Main : Activity() {
         if (global.contains("pin")) chooser() else consent()
     }
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    internal val gameAudio by lazy { GameAudio(this) }
+    private var foreground = false
+    private fun updateAudio(playing: Boolean) {
+        val active = playing && foreground
+        gameAudio.configure(active && data.getBoolean("music",true),active && data.getBoolean("sounds",true))
+    }
     fun screen(key: String, title: String) {
         speech.stop()
         saveWorld = null
         pauseVoice = null
         budget.leave()
         page = key
+        updateAudio(key=="game")
         if (key == "game") budget.enter()
         val wide = key in setOf("map","chapter","game","writing","pause","result","rest")
         requestedOrientation = if (wide) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
@@ -149,6 +156,13 @@ class Main : Activity() {
             val finishes = levels.sumOf { data.getInt("finishes:" + it.getString("id"),0) }
             label("已完成 " + finishes + " / " + data.getInt("starts",0) + " 次闯关")
             label("累计答对 " + data.getInt("right",0) + " / " + data.getInt("attempts",0) + " 题")
+            for ((key,title) in listOf("music" to "背景音乐","sounds" to "游戏音效")) {
+                val enabled = data.getBoolean(key,true)
+                button("$title：" + if(enabled) "开" else "关") {
+                    data.edit().putBoolean(key,!enabled).apply()
+                    parent()
+                }
+            }
             val voice = data.getBoolean("voice",false)
             button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")
@@ -193,8 +207,9 @@ class Main : Activity() {
         label("今天已达到家长设定的闯关时长。进度已保存，明天可以继续。")
         button("返回探险岛") { home() }
     }
-    override fun onPause() { saveWorld?.invoke(); speech.stop(); budget.leave(); super.onPause() }
-    override fun onResume() { super.onResume(); if (page == "game") budget.enter() }
+    override fun onDestroy() { gameAudio.release(); super.onDestroy() }
+    override fun onPause() { foreground=false; updateAudio(false); saveWorld?.invoke(); speech.stop(); budget.leave(); super.onPause() }
+    override fun onResume() { super.onResume(); foreground=true; updateAudio(page=="game"); if (page == "game") budget.enter() }
     @Deprecated("Platform back navigation")
     override fun onBackPressed() {
         when (page) {

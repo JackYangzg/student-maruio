@@ -35,10 +35,11 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     val selected get() = run.optInt("chosen",0).coerceIn(centers.indices)
     fun animalX(i: Int) = centers[i]+sin(time*1.8f+i)*.034f
     fun blockBottom(i: Int) = surface(centers[i])+.24f
-    fun fire(x: Float,y: Float,dir: Int) {
-        if (!run.optBoolean("gun") || answered || fill || cooldown>0f) return
+    fun fire(x: Float,y: Float,dir: Int): Boolean {
+        if (!run.optBoolean("gun") || answered || fill || cooldown>0f) return false
         shots.add(Shot(x,y+.075f,dir))
         cooldown = if (run.optBoolean("flower")) .15f else .38f
+        return true
     }
     fun hitShot(dt: Float): Int? {
         time += dt

@@ -51,9 +51,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         target = next
         invalidate()
     }
-    fun fire() { encounter.fire(x,lift,facing); invalidate() }
+    fun fire() { if (encounter.fire(x,lift,facing)) app.gameAudio.play(R.raw.spark_shot); invalidate() }
     fun jump() {
-        if (grounded && !resolved) { velocity = 1.48f; postInvalidateOnAnimation() }
+        if (grounded && !resolved) { app.gameAudio.play(R.raw.jump_tone); velocity = 1.48f; postInvalidateOnAnimation() }
     }
     fun move(sign: Int) {
         if (sign != 0) { facing = sign; target = null } else save()
@@ -159,6 +159,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     fun updateStats() { stats.text = "♥ ${run.optInt("hearts",3)}　积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
     val runner = Runner(this,centers,scenery,initialX,persist,encounter,{
         val kind = encounter.kind
+        gameAudio.play(if(kind<=3) R.raw.item_chime else R.raw.hazard_tone)
         val delta = listOf(0,0,5,5,-8,-4)[kind]
         run.put("collected",true).put("points",run.optInt("points")+delta)
         when(kind) {
@@ -177,7 +178,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         commit()
         updateStats()
         message(listOf("","","能量花 +5，射速提升","成长蘑菇 +5，角色变大","炸弹 −8","刺果 −4")[kind])
-    },{ message("拾得能量枪，可以射击动物") },advance) { i,block ->
+    },{ gameAudio.play(R.raw.item_chime); message("拾得能量枪，可以射击动物") },advance) { i,block ->
         if (feedback) {
             run.put("released",true)
             commit()
