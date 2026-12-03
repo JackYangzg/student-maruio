@@ -14,9 +14,12 @@ import java.util.Locale
 class Speech(private val app: Main) {
     private var recognizer: SpeechRecognizer? = null
     private var reader: TextToSpeech? = null
+    private var doubao: DoubaoVoice? = null
     private var generation = 0
     fun stop() {
         generation++
+        doubao?.cancel()
+        doubao = null
         recognizer?.cancel()
         recognizer?.destroy()
         recognizer = null
@@ -83,8 +86,22 @@ class Speech(private val app: Main) {
         app.panel.addView(hold)
         hold.setOnTouchListener { _, event ->
             when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> { stop(); if (canRecognize()) listen(language,"请重试或键入答案",receive) }
-                MotionEvent.ACTION_UP -> recognizer?.stopListening()
+                MotionEvent.ACTION_DOWN -> {
+                    stop()
+                    val token = generation
+                    if (app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
+                        app.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO),21)
+                    else if (DoubaoVoice.ready()) {
+                        // 豆包云端实时识别;密钥内嵌,无需配置。识别不到 1 秒后开口,首字更稳。
+                        val session = DoubaoVoice(
+                            onText = { text -> if (token == generation) receive(text) },
+                            onFail = { msg -> if (token == generation) app.message(msg) })
+                        doubao = session
+                        session.start()
+                    }
+                    else if (canRecognize()) listen(language,"请重试或键入答案") { text -> if (token == generation) receive(text) }
+                }
+                MotionEvent.ACTION_UP -> if (doubao != null) doubao?.stop() else recognizer?.stopListening()
                 MotionEvent.ACTION_CANCEL -> stop()
             }
             true

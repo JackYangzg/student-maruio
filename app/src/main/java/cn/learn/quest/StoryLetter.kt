@@ -74,7 +74,7 @@ internal fun Main.storyLetter(run:JSONObject) {
             super.onDraw(c)
         }
     }.apply {
-        textSize=16f; typeface=Typeface.SERIF; setTextColor(0xff483a36.toInt())
+        textSize=16f*fontScale; typeface=Typeface.SERIF; setTextColor(0xff483a36.toInt())
         setLineSpacing(dp(3).toFloat(),1f); text="信纸正在展开……"
     }
     sheet.addView(body,LinearLayout.LayoutParams(-1,0,1f))

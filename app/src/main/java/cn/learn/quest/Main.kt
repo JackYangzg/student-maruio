@@ -184,6 +184,13 @@ class Main : Activity() {
                     parent()
                 }
             }
+            val scaleNames = mapOf(1.0f to "标准 100%",1.5f to "大 150%（推荐）",1.9f to "特大 190%")
+            button("字号大小：" + (scaleNames[fontScale] ?: "大 150%（推荐）")) {
+                val choices = listOf(1.0f,1.5f,1.9f)
+                AlertDialog.Builder(this).setItems(choices.map { scaleNames[it]!! }.toTypedArray()) { _,i ->
+                    data.edit().putFloat("fontScale",choices[i]).commit(); parent()
+                }.show()
+            }
             val voice = data.getBoolean("voice",false)
             button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")
@@ -222,6 +229,8 @@ class Main : Activity() {
     }
     val speech by lazy { Speech(this) }
     val budget by lazy { StudyClock(this) }
+    /** 全局字号系数:家长中心可调,默认放大 50%。选项纸面、填空输入页与故事正文共用。 */
+    val fontScale get() = data.getFloat("fontScale",1.5f)
     fun rest() {
         saveWorld?.invoke()
         screen("rest","休息一下吧")

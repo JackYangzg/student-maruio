@@ -19,6 +19,7 @@ android {
             (env[name]?.takeIf { it.isNotBlank() } ?: fallback).replace("\\", "\\\\").replace("\"", "\\\"")
         buildConfigField("String", "DEEPSEEK_KEY", "\"${secret("DEEPSEEK_API_KEY", "")}\"")
         buildConfigField("String", "DEEPSEEK_MODEL", "\"${secret("DEEPSEEK_MODEL", "deepseek-chat")}\"")
+        buildConfigField("String", "DOUBAO_KEY", "\"${secret("DOUBAO_API_KEY", "")}\"")
     }
     buildFeatures { buildConfig = true }
 }

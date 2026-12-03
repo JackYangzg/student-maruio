@@ -293,7 +293,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             gravity = Gravity.CENTER
             setTextColor(0xff483327.toInt())
             setTypeface(Typeface.DEFAULT_BOLD)
-            setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP)
+            setAutoSizeTextTypeUniformWithConfiguration((10*fontScale).toInt(),(14*fontScale).toInt(),1,android.util.TypedValue.COMPLEX_UNIT_SP)
             setPadding(dp(8),dp(5),dp(11),dp(6))
             setBackgroundResource(R.drawable.letter_paper)
             world.addView(this)

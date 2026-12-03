@@ -237,8 +237,9 @@ private fun normalizeAnswer(text: String) = java.text.Normalizer.normalize(text,
 private fun Main.writeAnswer(q: JSONObject, subject: String, submit: (String) -> Unit) {
     saveWorld?.invoke()
     screen("writing","填空 · 游戏已暂停")
-    label(QuestionMarkdown.render(q.getString("prompt")))
+    label(QuestionMarkdown.render(q.getString("prompt")),(18*fontScale).toInt())
     val field = input("填写答案")
+    field.textSize = 16f*fontScale
     field.imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or android.view.inputmethod.EditorInfo.IME_ACTION_DONE
     field.isSaveEnabled = false
     var judging = false
