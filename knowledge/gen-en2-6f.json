@@ -1,0 +1,402 @@
+[
+ {
+  "id": "kb-ge6f-u01",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "假期",
+  "point": "假期·词汇与拼写",
+  "objective": "Unit 1 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"holiday\" 的中文意思是什么？选一选",
+    "假期",
+    "拜访",
+    "博物馆",
+    "海滩",
+    "holiday 意为“假期”。"
+   ],
+   [
+    "2",
+    "“假期”对应的英文单词是哪一个？选一选",
+    "holiday",
+    "visit",
+    "museum",
+    "beach",
+    "“假期”的英文是 holiday。"
+   ],
+   [
+    "3",
+    "单词 \"visit\" 的中文意思是什么？选一选",
+    "拜访",
+    "假期",
+    "博物馆",
+    "海滩",
+    "visit 意为“拜访”。"
+   ],
+   [
+    "4",
+    "“拜访”对应的英文单词是哪一个？选一选",
+    "visit",
+    "holiday",
+    "museum",
+    "beach",
+    "“拜访”的英文是 visit。"
+   ],
+   [
+    "5",
+    "单词 \"museum\" 的中文意思是什么？选一选",
+    "博物馆",
+    "假期",
+    "拜访",
+    "海滩",
+    "museum 意为“博物馆”。"
+   ],
+   [
+    "6",
+    "“博物馆”对应的英文单词是哪一个？选一选",
+    "museum",
+    "holiday",
+    "visit",
+    "beach",
+    "“博物馆”的英文是 museum。"
+   ],
+   [
+    "7",
+    "单词 \"beach\" 的中文意思是什么？选一选",
+    "海滩",
+    "假期",
+    "拜访",
+    "博物馆",
+    "beach 意为“海滩”。"
+   ],
+   [
+    "8",
+    "“海滩”对应的英文单词是哪一个？选一选",
+    "beach",
+    "holiday",
+    "visit",
+    "museum",
+    "“海滩”的英文是 beach。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“博物馆”的英文单词补全:mu_eum“博物馆”的英文补全:mu_eum____。",
+    "answer": "museum",
+    "explanation": "“博物馆”的英文是 museum。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“保护”的英文单词补全:p_otect“保护”的英文补全:p_otect____。",
+    "answer": "protect",
+    "explanation": "“保护”的英文是 protect。"
+   }
+  ],
+  "chapter": "Unit 1·What did you do during the holidays?"
+ },
+ {
+  "id": "kb-ge6f-u02",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "频率",
+  "point": "频率·词汇与拼写",
+  "objective": "Unit 2 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"always\" 的中文意思是什么？选一选",
+    "总是",
+    "通常",
+    "经常",
+    "有时",
+    "always 意为“总是”。"
+   ],
+   [
+    "2",
+    "“总是”对应的英文单词是哪一个？选一选",
+    "always",
+    "usually",
+    "often",
+    "sometimes",
+    "“总是”的英文是 always。"
+   ],
+   [
+    "3",
+    "单词 \"usually\" 的中文意思是什么？选一选",
+    "通常",
+    "总是",
+    "经常",
+    "有时",
+    "usually 意为“通常”。"
+   ],
+   [
+    "4",
+    "“通常”对应的英文单词是哪一个？选一选",
+    "usually",
+    "always",
+    "often",
+    "sometimes",
+    "“通常”的英文是 usually。"
+   ],
+   [
+    "5",
+    "单词 \"often\" 的中文意思是什么？选一选",
+    "经常",
+    "总是",
+    "通常",
+    "有时",
+    "often 意为“经常”。"
+   ],
+   [
+    "6",
+    "“经常”对应的英文单词是哪一个？选一选",
+    "often",
+    "always",
+    "usually",
+    "sometimes",
+    "“经常”的英文是 often。"
+   ],
+   [
+    "7",
+    "单词 \"sometimes\" 的中文意思是什么？选一选",
+    "有时",
+    "总是",
+    "通常",
+    "经常",
+    "sometimes 意为“有时”。"
+   ],
+   [
+    "8",
+    "“有时”对应的英文单词是哪一个？选一选",
+    "sometimes",
+    "always",
+    "usually",
+    "often",
+    "“有时”的英文是 sometimes。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“经常”的英文单词补全:oft_n“经常”的英文补全:oft_n____。",
+    "answer": "often",
+    "explanation": "“经常”的英文是 often。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“通常”的英文单词补全:usu_lly“通常”的英文补全:usu_lly____。",
+    "answer": "usually",
+    "explanation": "“通常”的英文是 usually。"
+   }
+  ],
+  "chapter": "Unit 2·Katie always gets up early"
+ },
+ {
+  "id": "kb-ge6f-u03",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "电脑",
+  "point": "电脑·词汇与拼写",
+  "objective": "Unit 3 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"computer\" 的中文意思是什么？选一选",
+    "电脑",
+    "键盘",
+    "鼠标",
+    "屏幕",
+    "computer 意为“电脑”。"
+   ],
+   [
+    "2",
+    "“电脑”对应的英文单词是哪一个？选一选",
+    "computer",
+    "keyboard",
+    "mouse",
+    "screen",
+    "“电脑”的英文是 computer。"
+   ],
+   [
+    "3",
+    "单词 \"keyboard\" 的中文意思是什么？选一选",
+    "键盘",
+    "电脑",
+    "鼠标",
+    "屏幕",
+    "keyboard 意为“键盘”。"
+   ],
+   [
+    "4",
+    "“键盘”对应的英文单词是哪一个？选一选",
+    "keyboard",
+    "computer",
+    "mouse",
+    "screen",
+    "“键盘”的英文是 keyboard。"
+   ],
+   [
+    "5",
+    "单词 \"mouse\" 的中文意思是什么？选一选",
+    "鼠标",
+    "电脑",
+    "键盘",
+    "屏幕",
+    "mouse 意为“鼠标”。"
+   ],
+   [
+    "6",
+    "“鼠标”对应的英文单词是哪一个？选一选",
+    "mouse",
+    "computer",
+    "keyboard",
+    "screen",
+    "“鼠标”的英文是 mouse。"
+   ],
+   [
+    "7",
+    "单词 \"screen\" 的中文意思是什么？选一选",
+    "屏幕",
+    "电脑",
+    "键盘",
+    "鼠标",
+    "screen 意为“屏幕”。"
+   ],
+   [
+    "8",
+    "“屏幕”对应的英文单词是哪一个？选一选",
+    "screen",
+    "computer",
+    "keyboard",
+    "mouse",
+    "“屏幕”的英文是 screen。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“电脑”的英文单词补全:comp_ter“电脑”的英文补全:comp_ter____。",
+    "answer": "computer",
+    "explanation": "“电脑”的英文是 computer。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“键盘”的英文单词补全:keyb_ard“键盘”的英文补全:keyb_ard____。",
+    "answer": "keyboard",
+    "explanation": "“键盘”的英文是 keyboard。"
+   }
+  ],
+  "chapter": "Unit 3·I like my computer"
+ },
+ {
+  "id": "kb-ge6f-u04",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "天气",
+  "point": "天气·词汇与拼写",
+  "objective": "Unit 5 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"weather\" 的中文意思是什么？选一选",
+    "天气",
+    "凉爽的",
+    "温暖的",
+    "寒冷的",
+    "weather 意为“天气”。"
+   ],
+   [
+    "2",
+    "“天气”对应的英文单词是哪一个？选一选",
+    "weather",
+    "cool",
+    "warm",
+    "cold",
+    "“天气”的英文是 weather。"
+   ],
+   [
+    "3",
+    "单词 \"cool\" 的中文意思是什么？选一选",
+    "凉爽的",
+    "天气",
+    "温暖的",
+    "寒冷的",
+    "cool 意为“凉爽的”。"
+   ],
+   [
+    "4",
+    "“凉爽的”对应的英文单词是哪一个？选一选",
+    "cool",
+    "weather",
+    "warm",
+    "cold",
+    "“凉爽的”的英文是 cool。"
+   ],
+   [
+    "5",
+    "单词 \"warm\" 的中文意思是什么？选一选",
+    "温暖的",
+    "天气",
+    "凉爽的",
+    "寒冷的",
+    "warm 意为“温暖的”。"
+   ],
+   [
+    "6",
+    "“温暖的”对应的英文单词是哪一个？选一选",
+    "warm",
+    "weather",
+    "cool",
+    "cold",
+    "“温暖的”的英文是 warm。"
+   ],
+   [
+    "7",
+    "单词 \"cold\" 的中文意思是什么？选一选",
+    "寒冷的",
+    "天气",
+    "凉爽的",
+    "温暖的",
+    "cold 意为“寒冷的”。"
+   ],
+   [
+    "8",
+    "“寒冷的”对应的英文单词是哪一个？选一选",
+    "cold",
+    "weather",
+    "cool",
+    "warm",
+    "“寒冷的”的英文是 cold。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“天气”的英文单词补全:w_ather“天气”的英文补全:w_ather____。",
+    "answer": "weather",
+    "explanation": "“天气”的英文是 weather。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“凉爽的”的英文单词补全:co_l“凉爽的”的英文补全:co_l____。",
+    "answer": "cool",
+    "explanation": "“凉爽的”的英文是 cool。"
+   }
+  ],
+  "chapter": "Unit 5·It will be sunny and cool tomorrow"
+ }
+]

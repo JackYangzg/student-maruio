@@ -27,7 +27,6 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val toys = Playthings(encounter.run.optInt("index"))
     private val end = (encounter.run.optInt("index")+1)*Terraces.LENGTH+.13f
     private var leaving = false
-    private var target: Float? = null
     private var savedAt = 0L
     fun save() {
         encounter.savePatrol()
@@ -50,45 +49,35 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var horizontalSpeed = 0f
     private var facing = 1
     private var resolved = false
-    fun step(sign: Int) {
-        facing = sign
-        val next = if (encounter.answered && sign > 0) end else if (sign > 0) centers.firstOrNull { it > x+.01f } ?: end else centers.lastOrNull { it < x-.01f }
-        target = next
-        invalidate()
-    }
     fun fire() { if (encounter.fire(x,lift,facing)) app.gameAudio.play(R.raw.spark_shot); invalidate() }
     fun jump() {
         if (grounded && !resolved) { app.gameAudio.play(R.raw.jump_tone); velocity = 1.48f; postInvalidateOnAnimation() }
     }
     fun move(sign: Int) {
-        if (sign != 0) { facing = sign; target = null } else save()
+        if (sign != 0) facing = sign else save()
         direction = sign
         postInvalidateOnAnimation()
     }
     override fun onWindowFocusChanged(focused: Boolean) {
         super.onWindowFocusChanged(focused)
-        if (!focused) { horizontalSpeed = 0f; direction = 0; target = null; last = 0 }
+        if (!focused) { horizontalSpeed = 0f; direction = 0; last = 0 }
         else postInvalidateOnAnimation()
     }
     override fun onDraw(c: Canvas) {
         val now = SystemClock.uptimeMillis()
         val dt = min((now-last)/1000f,.035f)
         last = now
-        val auto = target
-        val intent = if (auto == null) direction.toFloat() else kotlin.math.sign(auto-x)
-        val desired = intent*.15f
+        // 仅按住方向键时移动（direction），无自动寻路。
+        val desired = direction*.15f
         horizontalSpeed += (desired-horizontalSpeed).coerceIn(-.85f*dt,.85f*dt)
         val oldX = x
         x = (x+horizontalSpeed*dt).coerceIn(start,end)
-        if (auto != null && (auto-x)*(auto-oldX)<=0f) {
-            x = auto; target = null; horizontalSpeed = 0f; save()
-        }
         if (encounter.terrain.height(x)>lift+.002f || deck.blocksSide(x,radius,lift,body)) {
             x = oldX
             horizontalSpeed = 0f
         }
         stride += abs(x-oldX)*23f
-        if ((direction != 0 || target != null) && now-savedAt>850) { save(); savedAt = now }
+        if (direction != 0 && now-savedAt>850) { save(); savedAt = now }
         scenery.drawPanorama(c,width,height,camera)
         scrollObjects(camera)
         val before = lift
@@ -145,7 +134,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             post { if (isAttachedToWindow) onHit(hit,block!=null) }
         }
         if (encounter.updateDrop(dt,x,lift,heroHeight/h)) onPickup()
-        if (hasWindowFocus()) postInvalidateOnAnimation()
+        // 无条件续帧:整屏重建后 hasWindowFocus 可能短暂为 false,加门会让动画循环死亡。
+        postInvalidateOnAnimation()
 
     }
 }
@@ -161,9 +151,19 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val scenery = Trail(this,0,seed)
     val terrain = Terraces(seed)
     val platform = terrain.deck(station)
-    val centers = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f)
+    val rawCenters = if (run.optBoolean("fillStation")) listOf(station*1.15f+.57f)
     else if (options.size >= 3) options.indices.map { station*1.15f + .30f + (it+.5f)*(.65f/options.size) }
     else options.indices.map { if (it==options.lastIndex && it>0) (platform.left+platform.right)*.5f else station*1.15f+.32f+(it+.5f)/options.size }
+    // 金块(非动物选项)避开台阶跳跃区:位于凸起台面边缘±0.08 内会挡住上台阶的跳跃弧线,小幅平移。
+    fun onJumpPath(t: Float): Boolean {
+        val deck = terrain.deckAt(t)
+        return deck.overlaps(t,0f) && deck.top > terrain.height(t)+.02f &&
+            (Math.abs(t-deck.left) < .08f || Math.abs(deck.right-t) < .08f)
+    }
+    val centers = rawCenters.mapIndexed { i,cx ->
+        if (run.optBoolean("fillStation") || options.size < 2 || (run.optInt("index")+i)%2==0) cx
+        else listOf(0f,.06f,-.06f,.12f,-.12f).map { cx+it }.firstOrNull { !onJumpPath(it) } ?: cx
+    }
     val encounter = ForestEncounter(this,centers,run,terrain)
     val stats = TextView(this)
     fun updateStats() { stats.text = "♥ ${run.optInt("hearts",3)}　积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
@@ -194,7 +194,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             commit()
             play()
         } else {
-            run.put("chosen",i).put("released",(block || encounter.animal(i)) && !encounter.fill)
+            run.put("chosen",i).put("released",(block || encounter.animal(i)) && !encounter.fill && !run.optBoolean("multiStation"))
             select(options[i])
         }
     }
@@ -203,38 +203,39 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val signs = mutableListOf<TextView>()
     runner.scrollObjects = { camera ->
         signs.forEachIndexed { index,sign ->
+            // 答案被击中后,该选项的标牌文字随动物/金块一并消失。
+            sign.visibility = if (encounter.answered && index == encounter.selected) View.GONE else View.VISIBLE
             val signX = if (!encounter.animal(index)) centers[index] else encounter.animalX(index)
             sign.translationX = (signX-camera)*world.width-sign.layoutParams.width/2f
         }
     }
-    if (!feedback) {
-        options.forEachIndexed { i,answer ->
-            val sign = TextView(this).apply {
-                text = answer; gravity = Gravity.CENTER
-                setTextColor(0xff423140.toInt()); setTypeface(Typeface.DEFAULT_BOLD)
-                setAutoSizeTextTypeUniformWithConfiguration(10,20,1,android.util.TypedValue.COMPLEX_UNIT_SP)
-                setPadding(dp(12),dp(3),dp(12),0)
-                background = face(0xe8fff3c8.toInt(),0xff916735.toInt(),this@stage)
-            }
-            signs.add(sign)
-            world.addView(sign)
-            world.addOnLayoutChangeListener { _,l,t,r,b,_,_,_,_ ->
-                val cell = (r-l)/options.size
-                val textWidth = android.text.TextPaint().apply { textSize = dp(19).toFloat() }.measureText(answer)
-                // 多选项时相邻中心间距 = .65/选项数；动物巡逻振幅 ±.034，故最小间距再减 .034。
-                // 标牌宽度取该最小间距的 86%，保证任意时刻相邻标牌不重叠；2 选项保持原布局。
-                val bw = if (!encounter.fill && centers.size >= 3) {
-                    val gapPx = (centers[1]-centers[0]-.034f)*(r-l)
-                    min((gapPx*.86f).toInt().coerceAtLeast(1), (textWidth+dp(22)).toInt().coerceAtLeast(dp(56)))
-                } else min((cell*.86f).toInt(),(textWidth+dp(38)).toInt().coerceAtLeast(dp(110)))
-                runner.halfWidths[i] = bw/(2f*(r-l))
-                val bh = min(((b-t)*.27f).toInt(),dp(40))
-                if (sign.layoutParams.width != bw || sign.layoutParams.height != bh)
-                    sign.layoutParams = FrameLayout.LayoutParams(bw,bh)
-                sign.translationX = (centers[i]-runner.camera)*(r-l)-bw/2f
-                sign.translationY = if(encounter.animal(i)) (b-t)*(scenery.ground-encounter.surface(centers[i])-.135f)-bh else (b-t)*(scenery.ground-encounter.blockBottom(i)) - bh
-                if (!encounter.animal(i) && !encounter.fill) sign.background = getDrawable(R.drawable.ingot)
-            }
+    // 标牌在作答后仍保留：子弹只击中一格，其余选项照常显示。
+    options.forEachIndexed { i,answer ->
+        val sign = TextView(this).apply {
+            text = answer; gravity = Gravity.CENTER
+            setTextColor(0xff423140.toInt()); setTypeface(Typeface.DEFAULT_BOLD)
+            setAutoSizeTextTypeUniformWithConfiguration(10,20,1,android.util.TypedValue.COMPLEX_UNIT_SP)
+            setPadding(dp(12),dp(3),dp(12),0)
+            background = face(0xe8fff3c8.toInt(),0xff916735.toInt(),this@stage)
+        }
+        signs.add(sign)
+        world.addView(sign)
+        world.addOnLayoutChangeListener { _,l,t,r,b,_,_,_,_ ->
+            val cell = (r-l)/options.size
+            val textWidth = android.text.TextPaint().apply { textSize = dp(19).toFloat() }.measureText(answer)
+            // 多选项时相邻中心间距 = .65/选项数；动物巡逻振幅 ±.034，故最小间距再减 .034。
+            // 标牌宽度取该最小间距的 86%，保证任意时刻相邻标牌不重叠；2 选项保持原布局。
+            val bw = if (!encounter.fill && centers.size >= 3) {
+                val gapPx = (centers[1]-centers[0]-.034f)*(r-l)
+                min((gapPx*.86f).toInt().coerceAtLeast(1), (textWidth+dp(22)).toInt().coerceAtLeast(dp(56)))
+            } else min((cell*.86f).toInt(),(textWidth+dp(38)).toInt().coerceAtLeast(dp(110)))
+            runner.halfWidths[i] = bw/(2f*(r-l))
+            val bh = min(((b-t)*.27f).toInt(),dp(40))
+            if (sign.layoutParams.width != bw || sign.layoutParams.height != bh)
+                sign.layoutParams = FrameLayout.LayoutParams(bw,bh)
+            sign.translationX = (centers[i]-runner.camera)*(r-l)-bw/2f
+            sign.translationY = if(encounter.animal(i)) (b-t)*(scenery.ground-encounter.surface(centers[i])-.135f)-bh else (b-t)*(scenery.ground-encounter.blockBottom(i)) - bh
+            if (!encounter.animal(i) && !encounter.fill) sign.background = getDrawable(R.drawable.ingot)
         }
     }
     val hud = TextView(this).apply {
@@ -273,18 +274,23 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             })
         }
     }
+    // 按住方向键才移动：按下开始跑，抬起或取消立即停下；轻点不触发自动前进。
+    // 按住状态记录在 Activity 上，进入新关卡时恢复，保证过关瞬间的连贯。
     for (sign in listOf(-1,1)) {
-        val btn = control(if (sign<0) "◀" else "▶",if(sign<0) "向左移动" else "向右移动",Gravity.BOTTOM or Gravity.LEFT,if(sign<0) 12 else 82,60) { runner.step(sign) }
-        var pressed = 0L
-        btn.setOnTouchListener { view,event ->
+        val btn = control(if (sign<0) "◀" else "▶",if(sign<0) "向左移动" else "向右移动",Gravity.BOTTOM or Gravity.LEFT,if(sign<0) 12 else 82,60) { }
+        btn.setOnTouchListener { _,event ->
             when(event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> { pressed = SystemClock.uptimeMillis(); runner.move(sign) }
-                MotionEvent.ACTION_UP -> { runner.move(0); if(SystemClock.uptimeMillis()-pressed<160) view.performClick() }
-                MotionEvent.ACTION_CANCEL -> runner.move(0)
+                MotionEvent.ACTION_DOWN -> { heldDirection = sign; heldStamp = SystemClock.uptimeMillis(); runner.move(sign) }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { heldDirection = 0; runner.move(0) }
             }
             true
         }
     }
+    // 关卡切换的连贯延续：若过关时仍按着方向键，新关卡开始即继续前进。
+    // 停止时机由 Activity 级 dispatchTouchEvent 的真实抬指事件决定,不再用计时器,
+    // 避免进关 1 秒后误判松手造成停顿。
+    steer = runner::move
+    if (heldDirection != 0) runner.move(heldDirection)
     control("↑","跳跃",Gravity.BOTTOM or Gravity.RIGHT,16,64) { runner.jump() }
     if (!feedback && !encounter.fill) control("✦","发射能量弹",Gravity.BOTTOM or Gravity.RIGHT,90,54) { if(run.optBoolean("gun")) runner.fire() else message("先在地面拾取能量枪") }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }

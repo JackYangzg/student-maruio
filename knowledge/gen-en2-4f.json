@@ -1,0 +1,802 @@
+[
+ {
+  "id": "kb-ge4f-u01",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "问候",
+  "point": "问候·词汇与拼写",
+  "objective": "Unit 1 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"hello\" 的中文意思是什么？选一选",
+    "你好",
+    "名字",
+    "朋友",
+    "老师",
+    "hello 意为“你好”。"
+   ],
+   [
+    "2",
+    "“你好”对应的英文单词是哪一个？选一选",
+    "hello",
+    "name",
+    "friend",
+    "teacher",
+    "“你好”的英文是 hello。"
+   ],
+   [
+    "3",
+    "单词 \"name\" 的中文意思是什么？选一选",
+    "名字",
+    "你好",
+    "朋友",
+    "老师",
+    "name 意为“名字”。"
+   ],
+   [
+    "4",
+    "“名字”对应的英文单词是哪一个？选一选",
+    "name",
+    "hello",
+    "friend",
+    "teacher",
+    "“名字”的英文是 name。"
+   ],
+   [
+    "5",
+    "单词 \"friend\" 的中文意思是什么？选一选",
+    "朋友",
+    "你好",
+    "名字",
+    "老师",
+    "friend 意为“朋友”。"
+   ],
+   [
+    "6",
+    "“朋友”对应的英文单词是哪一个？选一选",
+    "friend",
+    "hello",
+    "name",
+    "teacher",
+    "“朋友”的英文是 friend。"
+   ],
+   [
+    "7",
+    "单词 \"teacher\" 的中文意思是什么？选一选",
+    "老师",
+    "你好",
+    "名字",
+    "朋友",
+    "teacher 意为“老师”。"
+   ],
+   [
+    "8",
+    "“老师”对应的英文单词是哪一个？选一选",
+    "teacher",
+    "hello",
+    "name",
+    "friend",
+    "“老师”的英文是 teacher。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“朋友”的英文单词补全:fr_end“朋友”的英文补全:fr_end____。",
+    "answer": "friend",
+    "explanation": "“朋友”的英文是 friend。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“再见”的英文单词补全:g_odbye“再见”的英文补全:g_odbye____。",
+    "answer": "goodbye",
+    "explanation": "“再见”的英文是 goodbye。"
+   }
+  ],
+  "chapter": "Unit 1·Nice to meet you!"
+ },
+ {
+  "id": "kb-ge4f-u02",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "形状",
+  "point": "形状·词汇与拼写",
+  "objective": "Unit 2 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"circle\" 的中文意思是什么？选一选",
+    "圆形",
+    "正方形",
+    "三角形",
+    "直线",
+    "circle 意为“圆形”。"
+   ],
+   [
+    "2",
+    "“圆形”对应的英文单词是哪一个？选一选",
+    "circle",
+    "square",
+    "triangle",
+    "line",
+    "“圆形”的英文是 circle。"
+   ],
+   [
+    "3",
+    "单词 \"square\" 的中文意思是什么？选一选",
+    "正方形",
+    "圆形",
+    "三角形",
+    "直线",
+    "square 意为“正方形”。"
+   ],
+   [
+    "4",
+    "“正方形”对应的英文单词是哪一个？选一选",
+    "square",
+    "circle",
+    "triangle",
+    "line",
+    "“正方形”的英文是 square。"
+   ],
+   [
+    "5",
+    "单词 \"triangle\" 的中文意思是什么？选一选",
+    "三角形",
+    "圆形",
+    "正方形",
+    "直线",
+    "triangle 意为“三角形”。"
+   ],
+   [
+    "6",
+    "“三角形”对应的英文单词是哪一个？选一选",
+    "triangle",
+    "circle",
+    "square",
+    "line",
+    "“三角形”的英文是 triangle。"
+   ],
+   [
+    "7",
+    "单词 \"line\" 的中文意思是什么？选一选",
+    "直线",
+    "圆形",
+    "正方形",
+    "三角形",
+    "line 意为“直线”。"
+   ],
+   [
+    "8",
+    "“直线”对应的英文单词是哪一个？选一选",
+    "line",
+    "circle",
+    "square",
+    "triangle",
+    "“直线”的英文是 line。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“圆形”的英文单词补全:circ_e“圆形”的英文补全:circ_e____。",
+    "answer": "circle",
+    "explanation": "“圆形”的英文是 circle。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“星形”的英文单词补全:st_r“星形”的英文补全:st_r____。",
+    "answer": "star",
+    "explanation": "“星形”的英文是 star。"
+   }
+  ],
+  "chapter": "Unit 2·It's a circle."
+ },
+ {
+  "id": "kb-ge4f-u03",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "动物",
+  "point": "动物·词汇与拼写",
+  "objective": "Unit 3 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"elephant\" 的中文意思是什么？选一选",
+    "大象",
+    "老虎",
+    "猴子",
+    "熊猫",
+    "elephant 意为“大象”。"
+   ],
+   [
+    "2",
+    "“大象”对应的英文单词是哪一个？选一选",
+    "elephant",
+    "tiger",
+    "monkey",
+    "panda",
+    "“大象”的英文是 elephant。"
+   ],
+   [
+    "3",
+    "单词 \"tiger\" 的中文意思是什么？选一选",
+    "老虎",
+    "大象",
+    "猴子",
+    "熊猫",
+    "tiger 意为“老虎”。"
+   ],
+   [
+    "4",
+    "“老虎”对应的英文单词是哪一个？选一选",
+    "tiger",
+    "elephant",
+    "monkey",
+    "panda",
+    "“老虎”的英文是 tiger。"
+   ],
+   [
+    "5",
+    "单词 \"monkey\" 的中文意思是什么？选一选",
+    "猴子",
+    "大象",
+    "老虎",
+    "熊猫",
+    "monkey 意为“猴子”。"
+   ],
+   [
+    "6",
+    "“猴子”对应的英文单词是哪一个？选一选",
+    "monkey",
+    "elephant",
+    "tiger",
+    "panda",
+    "“猴子”的英文是 monkey。"
+   ],
+   [
+    "7",
+    "单词 \"panda\" 的中文意思是什么？选一选",
+    "熊猫",
+    "大象",
+    "老虎",
+    "猴子",
+    "panda 意为“熊猫”。"
+   ],
+   [
+    "8",
+    "“熊猫”对应的英文单词是哪一个？选一选",
+    "panda",
+    "elephant",
+    "tiger",
+    "monkey",
+    "“熊猫”的英文是 panda。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“狮子”的英文单词补全:li_n“狮子”的英文补全:li_n____。",
+    "answer": "lion",
+    "explanation": "“狮子”的英文是 lion。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“狮子”的英文单词补全:l_on“狮子”的英文补全:l_on____。",
+    "answer": "lion",
+    "explanation": "“狮子”的英文是 lion。"
+   }
+  ],
+  "chapter": "Unit 3·Look at this elephant."
+ },
+ {
+  "id": "kb-ge4f-u04",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "植物",
+  "point": "植物·词汇与拼写",
+  "objective": "Unit 4 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"flower\" 的中文意思是什么？选一选",
+    "花",
+    "树",
+    "草",
+    "叶子",
+    "flower 意为“花”。"
+   ],
+   [
+    "2",
+    "“花”对应的英文单词是哪一个？选一选",
+    "flower",
+    "tree",
+    "grass",
+    "leaf",
+    "“花”的英文是 flower。"
+   ],
+   [
+    "3",
+    "单词 \"tree\" 的中文意思是什么？选一选",
+    "树",
+    "花",
+    "草",
+    "叶子",
+    "tree 意为“树”。"
+   ],
+   [
+    "4",
+    "“树”对应的英文单词是哪一个？选一选",
+    "tree",
+    "flower",
+    "grass",
+    "leaf",
+    "“树”的英文是 tree。"
+   ],
+   [
+    "5",
+    "单词 \"grass\" 的中文意思是什么？选一选",
+    "草",
+    "花",
+    "树",
+    "叶子",
+    "grass 意为“草”。"
+   ],
+   [
+    "6",
+    "“草”对应的英文单词是哪一个？选一选",
+    "grass",
+    "flower",
+    "tree",
+    "leaf",
+    "“草”的英文是 grass。"
+   ],
+   [
+    "7",
+    "单词 \"leaf\" 的中文意思是什么？选一选",
+    "叶子",
+    "花",
+    "树",
+    "草",
+    "leaf 意为“叶子”。"
+   ],
+   [
+    "8",
+    "“叶子”对应的英文单词是哪一个？选一选",
+    "leaf",
+    "flower",
+    "tree",
+    "grass",
+    "“叶子”的英文是 leaf。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“草”的英文单词补全:gra_s“草”的英文补全:gra_s____。",
+    "answer": "grass",
+    "explanation": "“草”的英文是 grass。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“叶子”的英文单词补全:le_f“叶子”的英文补全:le_f____。",
+    "answer": "leaf",
+    "explanation": "“叶子”的英文是 leaf。"
+   }
+  ],
+  "chapter": "Unit 4·These are flowers."
+ },
+ {
+  "id": "kb-ge4f-u05",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "食物",
+  "point": "食物·词汇与拼写",
+  "objective": "Unit 5 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"noodles\" 的中文意思是什么？选一选",
+    "面条",
+    "米饭",
+    "牛奶",
+    "鸡蛋",
+    "noodles 意为“面条”。"
+   ],
+   [
+    "2",
+    "“面条”对应的英文单词是哪一个？选一选",
+    "noodles",
+    "rice",
+    "milk",
+    "egg",
+    "“面条”的英文是 noodles。"
+   ],
+   [
+    "3",
+    "单词 \"rice\" 的中文意思是什么？选一选",
+    "米饭",
+    "面条",
+    "牛奶",
+    "鸡蛋",
+    "rice 意为“米饭”。"
+   ],
+   [
+    "4",
+    "“米饭”对应的英文单词是哪一个？选一选",
+    "rice",
+    "noodles",
+    "milk",
+    "egg",
+    "“米饭”的英文是 rice。"
+   ],
+   [
+    "5",
+    "单词 \"milk\" 的中文意思是什么？选一选",
+    "牛奶",
+    "面条",
+    "米饭",
+    "鸡蛋",
+    "milk 意为“牛奶”。"
+   ],
+   [
+    "6",
+    "“牛奶”对应的英文单词是哪一个？选一选",
+    "milk",
+    "noodles",
+    "rice",
+    "egg",
+    "“牛奶”的英文是 milk。"
+   ],
+   [
+    "7",
+    "单词 \"egg\" 的中文意思是什么？选一选",
+    "鸡蛋",
+    "面条",
+    "米饭",
+    "牛奶",
+    "egg 意为“鸡蛋”。"
+   ],
+   [
+    "8",
+    "“鸡蛋”对应的英文单词是哪一个？选一选",
+    "egg",
+    "noodles",
+    "rice",
+    "milk",
+    "“鸡蛋”的英文是 egg。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“米饭”的英文单词补全:ri_e“米饭”的英文补全:ri_e____。",
+    "answer": "rice",
+    "explanation": "“米饭”的英文是 rice。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“鸡蛋”的英文单词补全:e_g“鸡蛋”的英文补全:e_g____。",
+    "answer": "egg",
+    "explanation": "“鸡蛋”的英文是 egg。"
+   }
+  ],
+  "chapter": "Unit 5·I like noodles."
+ },
+ {
+  "id": "kb-ge4f-u06",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "方位",
+  "point": "方位·词汇与拼写",
+  "objective": "Unit 6 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"left\" 的中文意思是什么？选一选",
+    "左",
+    "右",
+    "停",
+    "转弯",
+    "left 意为“左”。"
+   ],
+   [
+    "2",
+    "“左”对应的英文单词是哪一个？选一选",
+    "left",
+    "right",
+    "stop",
+    "turn",
+    "“左”的英文是 left。"
+   ],
+   [
+    "3",
+    "单词 \"right\" 的中文意思是什么？选一选",
+    "右",
+    "左",
+    "停",
+    "转弯",
+    "right 意为“右”。"
+   ],
+   [
+    "4",
+    "“右”对应的英文单词是哪一个？选一选",
+    "right",
+    "left",
+    "stop",
+    "turn",
+    "“右”的英文是 right。"
+   ],
+   [
+    "5",
+    "单词 \"stop\" 的中文意思是什么？选一选",
+    "停",
+    "左",
+    "右",
+    "转弯",
+    "stop 意为“停”。"
+   ],
+   [
+    "6",
+    "“停”对应的英文单词是哪一个？选一选",
+    "stop",
+    "left",
+    "right",
+    "turn",
+    "“停”的英文是 stop。"
+   ],
+   [
+    "7",
+    "单词 \"turn\" 的中文意思是什么？选一选",
+    "转弯",
+    "左",
+    "右",
+    "停",
+    "turn 意为“转弯”。"
+   ],
+   [
+    "8",
+    "“转弯”对应的英文单词是哪一个？选一选",
+    "turn",
+    "left",
+    "right",
+    "stop",
+    "“转弯”的英文是 turn。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“右”的英文单词补全:ri_ht“右”的英文补全:ri_ht____。",
+    "answer": "right",
+    "explanation": "“右”的英文是 right。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“左”的英文单词补全:l_ft“左”的英文补全:l_ft____。",
+    "answer": "left",
+    "explanation": "“左”的英文是 left。"
+   }
+  ],
+  "chapter": "Unit 6·Turn right!"
+ },
+ {
+  "id": "kb-ge4f-u07",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "衣物",
+  "point": "衣物·词汇与拼写",
+  "objective": "Unit 8 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"sweater\" 的中文意思是什么？选一选",
+    "毛衣",
+    "衬衫",
+    "短裙",
+    "连衣裙",
+    "sweater 意为“毛衣”。"
+   ],
+   [
+    "2",
+    "“毛衣”对应的英文单词是哪一个？选一选",
+    "sweater",
+    "shirt",
+    "skirt",
+    "dress",
+    "“毛衣”的英文是 sweater。"
+   ],
+   [
+    "3",
+    "单词 \"shirt\" 的中文意思是什么？选一选",
+    "衬衫",
+    "毛衣",
+    "短裙",
+    "连衣裙",
+    "shirt 意为“衬衫”。"
+   ],
+   [
+    "4",
+    "“衬衫”对应的英文单词是哪一个？选一选",
+    "shirt",
+    "sweater",
+    "skirt",
+    "dress",
+    "“衬衫”的英文是 shirt。"
+   ],
+   [
+    "5",
+    "单词 \"skirt\" 的中文意思是什么？选一选",
+    "短裙",
+    "毛衣",
+    "衬衫",
+    "连衣裙",
+    "skirt 意为“短裙”。"
+   ],
+   [
+    "6",
+    "“短裙”对应的英文单词是哪一个？选一选",
+    "skirt",
+    "sweater",
+    "shirt",
+    "dress",
+    "“短裙”的英文是 skirt。"
+   ],
+   [
+    "7",
+    "单词 \"dress\" 的中文意思是什么？选一选",
+    "连衣裙",
+    "毛衣",
+    "衬衫",
+    "短裙",
+    "dress 意为“连衣裙”。"
+   ],
+   [
+    "8",
+    "“连衣裙”对应的英文单词是哪一个？选一选",
+    "dress",
+    "sweater",
+    "shirt",
+    "skirt",
+    "“连衣裙”的英文是 dress。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“帽子”的英文单词补全:h_t“帽子”的英文补全:h_t____。",
+    "answer": "hat",
+    "explanation": "“帽子”的英文是 hat。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“连衣裙”的英文单词补全:dr_ss“连衣裙”的英文补全:dr_ss____。",
+    "answer": "dress",
+    "explanation": "“连衣裙”的英文是 dress。"
+   }
+  ],
+  "chapter": "Unit 8·She wears a white and black sweater."
+ },
+ {
+  "id": "kb-ge4f-u08",
+  "grade": "四年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "数字",
+  "point": "数字·词汇与拼写",
+  "objective": "Unit 9 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"hundred\" 的中文意思是什么？选一选",
+    "一百",
+    "一千",
+    "二十",
+    "五十",
+    "hundred 意为“一百”。"
+   ],
+   [
+    "2",
+    "“一百”对应的英文单词是哪一个？选一选",
+    "hundred",
+    "thousand",
+    "twenty",
+    "fifty",
+    "“一百”的英文是 hundred。"
+   ],
+   [
+    "3",
+    "单词 \"thousand\" 的中文意思是什么？选一选",
+    "一千",
+    "一百",
+    "二十",
+    "五十",
+    "thousand 意为“一千”。"
+   ],
+   [
+    "4",
+    "“一千”对应的英文单词是哪一个？选一选",
+    "thousand",
+    "hundred",
+    "twenty",
+    "fifty",
+    "“一千”的英文是 thousand。"
+   ],
+   [
+    "5",
+    "单词 \"twenty\" 的中文意思是什么？选一选",
+    "二十",
+    "一百",
+    "一千",
+    "五十",
+    "twenty 意为“二十”。"
+   ],
+   [
+    "6",
+    "“二十”对应的英文单词是哪一个？选一选",
+    "twenty",
+    "hundred",
+    "thousand",
+    "fifty",
+    "“二十”的英文是 twenty。"
+   ],
+   [
+    "7",
+    "单词 \"fifty\" 的中文意思是什么？选一选",
+    "五十",
+    "一百",
+    "一千",
+    "二十",
+    "fifty 意为“五十”。"
+   ],
+   [
+    "8",
+    "“五十”对应的英文单词是哪一个？选一选",
+    "fifty",
+    "hundred",
+    "thousand",
+    "twenty",
+    "“五十”的英文是 fifty。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“二十”的英文单词补全:twe_ty“二十”的英文补全:twe_ty____。",
+    "answer": "twenty",
+    "explanation": "“二十”的英文是 twenty。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“二十”的英文单词补全:twen_y“二十”的英文补全:twen_y____。",
+    "answer": "twenty",
+    "explanation": "“二十”的英文是 twenty。"
+   }
+  ],
+  "chapter": "Unit 9·It's one hundred."
+ }
+]

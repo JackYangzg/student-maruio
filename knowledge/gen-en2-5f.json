@@ -1,0 +1,602 @@
+[
+ {
+  "id": "kb-ge5f-u01",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "外貌",
+  "point": "外貌·词汇与拼写",
+  "objective": "Unit 1 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"tall\" 的中文意思是什么？选一选",
+    "高的",
+    "矮的",
+    "胖的",
+    "瘦的",
+    "tall 意为“高的”。"
+   ],
+   [
+    "2",
+    "“高的”对应的英文单词是哪一个？选一选",
+    "tall",
+    "short",
+    "fat",
+    "thin",
+    "“高的”的英文是 tall。"
+   ],
+   [
+    "3",
+    "单词 \"short\" 的中文意思是什么？选一选",
+    "矮的",
+    "高的",
+    "胖的",
+    "瘦的",
+    "short 意为“矮的”。"
+   ],
+   [
+    "4",
+    "“矮的”对应的英文单词是哪一个？选一选",
+    "short",
+    "tall",
+    "fat",
+    "thin",
+    "“矮的”的英文是 short。"
+   ],
+   [
+    "5",
+    "单词 \"fat\" 的中文意思是什么？选一选",
+    "胖的",
+    "高的",
+    "矮的",
+    "瘦的",
+    "fat 意为“胖的”。"
+   ],
+   [
+    "6",
+    "“胖的”对应的英文单词是哪一个？选一选",
+    "fat",
+    "tall",
+    "short",
+    "thin",
+    "“胖的”的英文是 fat。"
+   ],
+   [
+    "7",
+    "单词 \"thin\" 的中文意思是什么？选一选",
+    "瘦的",
+    "高的",
+    "矮的",
+    "胖的",
+    "thin 意为“瘦的”。"
+   ],
+   [
+    "8",
+    "“瘦的”对应的英文单词是哪一个？选一选",
+    "thin",
+    "tall",
+    "short",
+    "fat",
+    "“瘦的”的英文是 thin。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“年轻的”的英文单词补全:you_g“年轻的”的英文补全:you_g____。",
+    "answer": "young",
+    "explanation": "“年轻的”的英文是 young。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“胖的”的英文单词补全:f_t“胖的”的英文补全:f_t____。",
+    "answer": "fat",
+    "explanation": "“胖的”的英文是 fat。"
+   }
+  ],
+  "chapter": "Unit 1·What does she look like?"
+ },
+ {
+  "id": "kb-ge5f-u02",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "食物",
+  "point": "食物·词汇与拼写",
+  "objective": "Unit 2 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"hamburger\" 的中文意思是什么？选一选",
+    "汉堡",
+    "三明治",
+    "果汁",
+    "可乐",
+    "hamburger 意为“汉堡”。"
+   ],
+   [
+    "2",
+    "“汉堡”对应的英文单词是哪一个？选一选",
+    "hamburger",
+    "sandwich",
+    "juice",
+    "cola",
+    "“汉堡”的英文是 hamburger。"
+   ],
+   [
+    "3",
+    "单词 \"sandwich\" 的中文意思是什么？选一选",
+    "三明治",
+    "汉堡",
+    "果汁",
+    "可乐",
+    "sandwich 意为“三明治”。"
+   ],
+   [
+    "4",
+    "“三明治”对应的英文单词是哪一个？选一选",
+    "sandwich",
+    "hamburger",
+    "juice",
+    "cola",
+    "“三明治”的英文是 sandwich。"
+   ],
+   [
+    "5",
+    "单词 \"juice\" 的中文意思是什么？选一选",
+    "果汁",
+    "汉堡",
+    "三明治",
+    "可乐",
+    "juice 意为“果汁”。"
+   ],
+   [
+    "6",
+    "“果汁”对应的英文单词是哪一个？选一选",
+    "juice",
+    "hamburger",
+    "sandwich",
+    "cola",
+    "“果汁”的英文是 juice。"
+   ],
+   [
+    "7",
+    "单词 \"cola\" 的中文意思是什么？选一选",
+    "可乐",
+    "汉堡",
+    "三明治",
+    "果汁",
+    "cola 意为“可乐”。"
+   ],
+   [
+    "8",
+    "“可乐”对应的英文单词是哪一个？选一选",
+    "cola",
+    "hamburger",
+    "sandwich",
+    "juice",
+    "“可乐”的英文是 cola。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“三明治”的英文单词补全:sa_dwich“三明治”的英文补全:sa_dwich____。",
+    "answer": "sandwich",
+    "explanation": "“三明治”的英文是 sandwich。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“汉堡”的英文单词补全:h_mburger“汉堡”的英文补全:h_mburger____。",
+    "answer": "hamburger",
+    "explanation": "“汉堡”的英文是 hamburger。"
+   }
+  ],
+  "chapter": "Unit 2·I'd like a hamburger"
+ },
+ {
+  "id": "kb-ge5f-u03",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "宠物",
+  "point": "宠物·词汇与拼写",
+  "objective": "Unit 5 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"cat\" 的中文意思是什么？选一选",
+    "猫",
+    "狗",
+    "鸟",
+    "仓鼠",
+    "cat 意为“猫”。"
+   ],
+   [
+    "2",
+    "“猫”对应的英文单词是哪一个？选一选",
+    "cat",
+    "dog",
+    "bird",
+    "hamster",
+    "“猫”的英文是 cat。"
+   ],
+   [
+    "3",
+    "单词 \"dog\" 的中文意思是什么？选一选",
+    "狗",
+    "猫",
+    "鸟",
+    "仓鼠",
+    "dog 意为“狗”。"
+   ],
+   [
+    "4",
+    "“狗”对应的英文单词是哪一个？选一选",
+    "dog",
+    "cat",
+    "bird",
+    "hamster",
+    "“狗”的英文是 dog。"
+   ],
+   [
+    "5",
+    "单词 \"bird\" 的中文意思是什么？选一选",
+    "鸟",
+    "猫",
+    "狗",
+    "仓鼠",
+    "bird 意为“鸟”。"
+   ],
+   [
+    "6",
+    "“鸟”对应的英文单词是哪一个？选一选",
+    "bird",
+    "cat",
+    "dog",
+    "hamster",
+    "“鸟”的英文是 bird。"
+   ],
+   [
+    "7",
+    "单词 \"hamster\" 的中文意思是什么？选一选",
+    "仓鼠",
+    "猫",
+    "狗",
+    "鸟",
+    "hamster 意为“仓鼠”。"
+   ],
+   [
+    "8",
+    "“仓鼠”对应的英文单词是哪一个？选一选",
+    "hamster",
+    "cat",
+    "dog",
+    "bird",
+    "“仓鼠”的英文是 hamster。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“乌龟”的英文单词补全:t_rtle“乌龟”的英文补全:t_rtle____。",
+    "answer": "turtle",
+    "explanation": "“乌龟”的英文是 turtle。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“鸟”的英文单词补全:b_rd“鸟”的英文补全:b_rd____。",
+    "answer": "bird",
+    "explanation": "“鸟”的英文是 bird。"
+   }
+  ],
+  "chapter": "Unit 5·Can I have a pet?"
+ },
+ {
+  "id": "kb-ge5f-u04",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "时间",
+  "point": "时间·词汇与拼写",
+  "objective": "Unit 7 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"early\" 的中文意思是什么？选一选",
+    "早的",
+    "晚的",
+    "早餐",
+    "午餐",
+    "early 意为“早的”。"
+   ],
+   [
+    "2",
+    "“早的”对应的英文单词是哪一个？选一选",
+    "early",
+    "late",
+    "breakfast",
+    "lunch",
+    "“早的”的英文是 early。"
+   ],
+   [
+    "3",
+    "单词 \"late\" 的中文意思是什么？选一选",
+    "晚的",
+    "早的",
+    "早餐",
+    "午餐",
+    "late 意为“晚的”。"
+   ],
+   [
+    "4",
+    "“晚的”对应的英文单词是哪一个？选一选",
+    "late",
+    "early",
+    "breakfast",
+    "lunch",
+    "“晚的”的英文是 late。"
+   ],
+   [
+    "5",
+    "单词 \"breakfast\" 的中文意思是什么？选一选",
+    "早餐",
+    "早的",
+    "晚的",
+    "午餐",
+    "breakfast 意为“早餐”。"
+   ],
+   [
+    "6",
+    "“早餐”对应的英文单词是哪一个？选一选",
+    "breakfast",
+    "early",
+    "late",
+    "lunch",
+    "“早餐”的英文是 breakfast。"
+   ],
+   [
+    "7",
+    "单词 \"lunch\" 的中文意思是什么？选一选",
+    "午餐",
+    "早的",
+    "晚的",
+    "早餐",
+    "lunch 意为“午餐”。"
+   ],
+   [
+    "8",
+    "“午餐”对应的英文单词是哪一个？选一选",
+    "lunch",
+    "early",
+    "late",
+    "breakfast",
+    "“午餐”的英文是 lunch。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“晚餐”的英文单词补全:di_ner“晚餐”的英文补全:di_ner____。",
+    "answer": "dinner",
+    "explanation": "“晚餐”的英文是 dinner。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“晚的”的英文单词补全:la_e“晚的”的英文补全:la_e____。",
+    "answer": "late",
+    "explanation": "“晚的”的英文是 late。"
+   }
+  ],
+  "chapter": "Unit 7·What time do you get up?"
+ },
+ {
+  "id": "kb-ge5f-u05",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "家务",
+  "point": "家务·词汇与拼写",
+  "objective": "Unit 8 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"clean\" 的中文意思是什么？选一选",
+    "打扫",
+    "洗",
+    "做饭",
+    "帮助",
+    "clean 意为“打扫”。"
+   ],
+   [
+    "2",
+    "“打扫”对应的英文单词是哪一个？选一选",
+    "clean",
+    "wash",
+    "cook",
+    "help",
+    "“打扫”的英文是 clean。"
+   ],
+   [
+    "3",
+    "单词 \"wash\" 的中文意思是什么？选一选",
+    "洗",
+    "打扫",
+    "做饭",
+    "帮助",
+    "wash 意为“洗”。"
+   ],
+   [
+    "4",
+    "“洗”对应的英文单词是哪一个？选一选",
+    "wash",
+    "clean",
+    "cook",
+    "help",
+    "“洗”的英文是 wash。"
+   ],
+   [
+    "5",
+    "单词 \"cook\" 的中文意思是什么？选一选",
+    "做饭",
+    "打扫",
+    "洗",
+    "帮助",
+    "cook 意为“做饭”。"
+   ],
+   [
+    "6",
+    "“做饭”对应的英文单词是哪一个？选一选",
+    "cook",
+    "clean",
+    "wash",
+    "help",
+    "“做饭”的英文是 cook。"
+   ],
+   [
+    "7",
+    "单词 \"help\" 的中文意思是什么？选一选",
+    "帮助",
+    "打扫",
+    "洗",
+    "做饭",
+    "help 意为“帮助”。"
+   ],
+   [
+    "8",
+    "“帮助”对应的英文单词是哪一个？选一选",
+    "help",
+    "clean",
+    "wash",
+    "cook",
+    "“帮助”的英文是 help。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“打扫”的英文单词补全:cl_an“打扫”的英文补全:cl_an____。",
+    "answer": "clean",
+    "explanation": "“打扫”的英文是 clean。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“打扫”的英文单词补全:cle_n“打扫”的英文补全:cle_n____。",
+    "answer": "clean",
+    "explanation": "“打扫”的英文是 clean。"
+   }
+  ],
+  "chapter": "Unit 8·Lingling helps her parents"
+ },
+ {
+  "id": "kb-ge5f-u06",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "unit": "爱好",
+  "point": "爱好·词汇与拼写",
+  "objective": "Unit 9 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"hobby\" 的中文意思是什么？选一选",
+    "爱好",
+    "收集",
+    "邮票",
+    "钢琴",
+    "hobby 意为“爱好”。"
+   ],
+   [
+    "2",
+    "“爱好”对应的英文单词是哪一个？选一选",
+    "hobby",
+    "collect",
+    "stamp",
+    "piano",
+    "“爱好”的英文是 hobby。"
+   ],
+   [
+    "3",
+    "单词 \"collect\" 的中文意思是什么？选一选",
+    "收集",
+    "爱好",
+    "邮票",
+    "钢琴",
+    "collect 意为“收集”。"
+   ],
+   [
+    "4",
+    "“收集”对应的英文单词是哪一个？选一选",
+    "collect",
+    "hobby",
+    "stamp",
+    "piano",
+    "“收集”的英文是 collect。"
+   ],
+   [
+    "5",
+    "单词 \"stamp\" 的中文意思是什么？选一选",
+    "邮票",
+    "爱好",
+    "收集",
+    "钢琴",
+    "stamp 意为“邮票”。"
+   ],
+   [
+    "6",
+    "“邮票”对应的英文单词是哪一个？选一选",
+    "stamp",
+    "hobby",
+    "collect",
+    "piano",
+    "“邮票”的英文是 stamp。"
+   ],
+   [
+    "7",
+    "单词 \"piano\" 的中文意思是什么？选一选",
+    "钢琴",
+    "爱好",
+    "收集",
+    "邮票",
+    "piano 意为“钢琴”。"
+   ],
+   [
+    "8",
+    "“钢琴”对应的英文单词是哪一个？选一选",
+    "piano",
+    "hobby",
+    "collect",
+    "stamp",
+    "“钢琴”的英文是 piano。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“爱好”的英文单词补全:ho_by“爱好”的英文补全:ho_by____。",
+    "answer": "hobby",
+    "explanation": "“爱好”的英文是 hobby。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“钢琴”的英文单词补全:p_ano“钢琴”的英文补全:p_ano____。",
+    "answer": "piano",
+    "explanation": "“钢琴”的英文是 piano。"
+   }
+  ],
+  "chapter": "Unit 9·What's your hobby?"
+ }
+]

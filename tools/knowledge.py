@@ -2,10 +2,13 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from textbook_toc import chapter_sort_key
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app/src/main/assets"
-EDITION = "知识点自学"
+EDITION = "学校教材（待确认）"
 books = []
 ids = set()
 total_questions = 0
@@ -37,6 +40,22 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
             questions.append(dict(id=qid, prompt=prompt, options=options, answer=answer,
                                   explanation=explanation, type="选择", source="项目原创",
                                   review="待双审", reviewers=[], copyright="项目原创", tag=unit["point"]))
+        multi = unit.get("multi") or []
+        if isinstance(multi, dict):
+            multi = [multi]
+        for index, item in enumerate(multi):
+            qid = key + "-" + item["id"]
+            options = item["options"]
+            answers = item["answers"]
+            letters = ["ABCD"[i] for i, text in enumerate(options) if text in answers]
+            if qid in ids or len(options) != 4 or len(set(options)) != 4 or len(letters) not in (2, 3):
+                raise ValueError(f"Invalid multi item: {qid}")
+            ids.add(qid)
+            total_questions += 1
+            questions.add(dict(id=qid, prompt=item["prompt"], options=options,
+                               answer="、".join(letters), explanation=item["explanation"],
+                               type="多选", source="项目原创", review="待双审", reviewers=[],
+                               copyright="项目原创", tag=unit["point"]))
         blanks = unit.get("fill") or []
         if isinstance(blanks, dict):
             blanks = [blanks]
@@ -53,14 +72,19 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
             questions.insert(1 + index, dict(blank, id=qid, type="填空", source="项目原创",
                                              review="待双审", reviewers=[], copyright="项目原创",
                                              tag=unit["point"]))
-        level = {k: v for k, v in unit.items() if k not in ("practice", "fill")}
+        level = {k: v for k, v in unit.items() if k not in ("practice", "fill", "multi")}
         level.update(status="原创自学 · 待双审", questions=questions)
-        book = next((book for book in books if all(book[k] == unit[k] for k in ("grade", "subject", "term"))), None)
+        edition = unit.get("edition") or EDITION
+        book = next((book for book in books
+                     if all(book[k] == unit[k] for k in ("grade", "subject", "term"))
+                     and book["edition"] == edition), None)
         if book is None:
             book = dict(grade=unit["grade"], subject=unit["subject"], term=unit["term"],
-                        edition=EDITION, source=unit["source"], version=1, levels=[])
+                        edition=edition, source=unit["source"], version=1, levels=[])
             books.append(book)
         book["levels"].append(level)
+for book in books:
+    book["levels"].sort(key=chapter_sort_key)   # 章节号稳定排序,同章保持原有顺序
 raw = json.dumps(books, ensure_ascii=False, indent=2).encode()
 (ASSETS / "knowledge.json").write_bytes(raw)
 (ASSETS / "knowledge.sha256").write_text(hashlib.sha256(raw).hexdigest())

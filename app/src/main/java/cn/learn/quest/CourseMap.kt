@@ -50,27 +50,31 @@ fun Main.map() {
     if (term != null) filters(listOf(Triple("term",term,terms)))
     val entries = if (edition == "原创体验") library.demo.filter { it.getString("subject") == subject }
         else selected.filter { it.getString("term") == term }.flatMap { it.getJSONArray("levels").objects() }
-    val chapters = entries.groupBy { it.optString("unit","跨年级体验") }
+    val chapters = entries.groupBy { it.optString("chapter", it.optString("unit","跨年级体验")) }
+    // 每章最多 5 关,题池不足时按每关抽题量自动缩减,保证章节间均匀。
+    fun routeCount(pool: Int) = minOf(5, (pool + SESSION_QUESTIONS - 1) / SESSION_QUESTIONS).coerceAtLeast(1)
     fun openChapter(name: String) {
         val items = chapters.getValue(name)
+        val all = org.json.JSONArray()
+        items.forEach { it.getJSONArray("questions").objects().forEach { all.put(it) } }
+        val key = "ch:" + name
+        val chapterLevel = org.json.JSONObject()
+            .put("id",key).put("point",name).put("questions",all)
+            .put("status","章节题池 · 随机抽题")
         screen("chapter","$subject · $name")
         label("$grade · $edition · " + (term ?: "体验关"))
-        panel.addView(Trail(this,items.size.coerceAtMost(4)),-1,dp(155))
+        val routeLevels = routeCount(all.length())
+        panel.addView(Trail(this,routeLevels.coerceAtMost(4)),-1,dp(155))
         useRightPanel()
-        for (level in items) {
-            val key = level.getString("id")
-            label(level.getString("point"),22)
-            if (level !in levels) { label(level.getString("status")); continue }
-            val count = level.getJSONArray("questions").length()
-            label("最佳 " + data.getInt("best:$key",0) + "/$count   " + "★".repeat(data.getInt("stars:$key",0)))
-            label(level.optString("status","原创体验 · 待双审"),15)
-            if (level.has("example")) label(level.getString("objective") + "\n" + level.getString("example"))
-            val saved = checkpoint(key)
-            if (saved != null) button("继续本关 · 第 ${saved.getInt("index")+1} 题") { resumeLevel(saved) }
-            button("开始闯关 · " + level.getString("point")) { begin(level,false) }
-            if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
-                button("复练本关错题") { begin(level,true) }
-        }
+        if (all.length() == 0) { label("本章暂无题目。"); button("返回课程地图") { map() }; return }
+        label("本章题库共 ${all.length()} 题,每关随机抽取 $SESSION_QUESTIONS 题,可反复挑战。",15)
+        val saved = checkpoint(key)
+        if (saved != null) button("继续上次闯关 · 第 ${saved.getInt("index")+1} 题") { resumeLevel(saved) }
+        val best = data.getInt("best:$key",0)
+        if (best > 0) label("最佳 $best/" + all.length() + "   " + "★".repeat(data.getInt("stars:$key",0)))
+        for (n in 1..routeLevels) button("第 $n 关 · 开始闯关(随机抽题)") { begin(chapterLevel,false) }
+        if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
+            button("本章错题闯关") { begin(chapterLevel,true) }
         button("返回课程地图") { map() }
     }
     if (entries.isEmpty()) label("本册暂无可学习的章节，可切换版本或学科。")

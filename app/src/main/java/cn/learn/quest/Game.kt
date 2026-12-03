@@ -24,10 +24,15 @@ fun Main.checkpoint(key: String): JSONObject? {
     return data.getString("paused:$key",null)?.let { JSONObject(it) }
 }
 
+/** 每次进入关卡从章节题池中抽取的题量;题库是整体,同一关每次刷出的题可以不同。 */
+const val SESSION_QUESTIONS = 8
+
 fun Main.begin(level: JSONObject, review: Boolean) {
     val key = level.getString("id")
     val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
-    val items = level.getJSONArray("questions").objects().map { it.getString("id") }.filter { !review || it in missed }
+    val pool = level.getJSONArray("questions").objects().map { it.getString("id") }
+    val items = if (review) pool.filter { it in missed }
+        else pool.shuffled().take(SESSION_QUESTIONS)
     val start = {
         val run = JSONObject().put("key",key).put("items",JSONArray(items)).put("index",0)
             .put("score",0).put("review",review)
@@ -49,9 +54,10 @@ fun Main.play() {
         message("题包已更新，请重新选择关卡")
         return map()
     }
-    screen("game",level.getString("point"))
+    screen("game",level.optString("chapter",level.getString("point")))
     val fill = q.optString("type") == "填空"
-    run.put("fillStation",fill)
+    val multi = q.optString("type") == "多选"
+    run.put("fillStation",fill).put("multiStation",multi)
     val options = if (fill) listOf("顶卷轴 · 填空") else q.getJSONArray("options").strings()
         val select: (String) -> Unit = select@{ option ->
                 if ((page != "game" && page != "writing") || run.has("correct") || budget.exhausted()) return@select
@@ -60,7 +66,7 @@ fun Main.play() {
                     accepted.any { normalizeAnswer(it) == normalizeAnswer(option) }
                 } else option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
-                if (fill) run.put("released",true)
+                if (fill || multi) run.put("released",true)
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
                 run.put("points",run.optInt("points")+if(ok) 10 else -5)
                 val known = data.getStringSet("known:$key",emptySet()).orEmpty()
@@ -74,8 +80,8 @@ fun Main.play() {
     val feedback = run.has("correct")
     val heading = "第 ${index+1}/${items.length()} 站"
     val prompt = if (feedback) {
-        (if (run.getBoolean("correct")) "答对了！ " else "再学一招：") + q.getString("explanation")
-    } else q.getString("prompt")
+        if (run.getBoolean("correct")) "答对了！向右前进 →" else "答错了，看解析后向右前进 →"
+    } else q.getString("prompt") + if (multi) "\n多选题：碰到选项后打开勾选面板，须全部选对。" else ""
     val initialX = run.optDouble("worldX",index*1.15+.16).toFloat()
     val persist: (Float) -> Unit = { x ->
         if (page == "game") {
@@ -84,11 +90,15 @@ fun Main.play() {
         }
     }
     val respond: (String) -> Unit = { answer ->
-        if (fill) writeAnswer(q,level.getString("subject"),select) else select(answer)
+        when {
+            fill -> writeAnswer(q,level.getString("subject"),select)
+            multi -> writeMultiAnswer(q,select)
+            else -> select(answer)
+        }
     }
     stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,respond) {
             if (index+1 < items.length()) {
-                for (field in listOf("correct","chosen","released","collected","dropAge")) run.remove(field)
+                for (field in listOf("correct","chosen","released","collected","dropAge","explained")) run.remove(field)
                 run.put("index",index+1)
                 data.edit().putString("run",run.toString()).commit()
                 play()
@@ -97,13 +107,24 @@ fun Main.play() {
     pauseVoice = if (!feedback && data.getBoolean("voice",false)) {
         { speech.readControl(q.getString("prompt")) }
     } else null
+    // 做错才弹解析：答对不弹；explained 标记保证暂停/返回后不重复弹出。
+    if (feedback && !run.getBoolean("correct") && !run.optBoolean("explained")) {
+        run.put("explained",true)
+        data.edit().putString("run",run.toString()).commit()
+        AlertDialog.Builder(this)
+            .setTitle("答错了，再学一招")
+            .setMessage("正确答案：" + q.getString("answer") + "\n\n" +
+                q.optString("explanation","本题暂无解析"))
+            .setPositiveButton("知道了",null)
+            .show()
+    }
 }
 
 fun Main.pauseGame() {
     saveWorld?.invoke()
     val voice = pauseVoice
     screen("pause","游戏暂停")
-    label("方向键移动，↑ 跳跃上台阶，✦ 发射能量弹。跳顶卷轴填写答案，金块可顶出道具。")
+    label("方向键移动，↑ 跳跃上台阶，✦ 发射能量弹。跳顶卷轴填写答案；多选题碰到选项后打开勾选面板。")
     button("继续游戏") { play() }
     voice?.invoke()
     button("保存并返回地图") { map() }
@@ -137,6 +158,27 @@ fun Main.resumeLevel(run: JSONObject) = activate(run,false)
 
 private fun normalizeAnswer(text: String) = java.text.Normalizer.normalize(text,java.text.Normalizer.Form.NFKC)
     .trim().trimEnd('。','.', '！','!','？','?').trim().lowercase(java.util.Locale.ROOT)
+
+private fun Main.writeMultiAnswer(q: JSONObject, submit: (String) -> Unit) {
+    saveWorld?.invoke()
+    val options = q.getJSONArray("options").strings()
+    val checked = BooleanArray(options.size)
+    screen("writing","多选题 · 游戏已暂停")
+    label(q.getString("prompt") + "\n请选择所有正确选项，漏选或多选都不得分。")
+    AlertDialog.Builder(this)
+        .setTitle("多选题")
+        .setMultiChoiceItems(options.toTypedArray(),checked) { _,which,isChecked -> checked[which] = isChecked }
+        .setPositiveButton("提交") { _, _ ->
+            val answer = checked.indices.filter { checked[it] }.joinToString("、") { ('A'+it).toString() }
+            if (answer.isEmpty()) {
+                play()
+                message("请至少选择一个选项")
+            } else submit(answer)
+        }
+        .setNegativeButton("返回") { _, _ -> play() }
+        .setOnCancelListener { play() }
+        .show()
+}
 
 private fun Main.writeAnswer(q: JSONObject, subject: String, submit: (String) -> Unit) {
     saveWorld?.invoke()

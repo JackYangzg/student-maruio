@@ -50,15 +50,19 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             shot.x += shot.dir*dt*.9f
             shot.life -= dt
             if (shot.life<=0 || shot.y<terrain.height(shot.x)) { iter.remove();continue }
+            // 一颗子弹只命中飞行方向上最先接触的一只动物，命中即销毁，绝不穿透。
+            var first: Int? = null
+            var lead = Float.MAX_VALUE
             for (i in centers.indices) {
                 if (!animal(i)) continue
                 val ax = animalX(i)
                 if (ax in min(old,shot.x)-.042f..max(old,shot.x)+.042f &&
                     shot.y in surface(ax)..surface(ax)+.15f) {
-                    iter.remove()
-                    return i
+                    val ahead = (ax-old)*shot.dir
+                    if (ahead < lead) { lead = ahead; first = i }
                 }
             }
+            if (first != null) { iter.remove(); return first }
         }
         return null
     }
@@ -75,7 +79,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     } else if(run.optInt("index")%2==0) 4 else 5
 
     fun updateDrop(dt: Float,x: Float,y: Float,body: Float): Boolean {
-        if (!run.optBoolean("released") || run.optBoolean("collected")) return false
+        if (!answered || run.optBoolean("collected")) return false
         run.put("dropAge",(age+dt).toDouble())
         return age>.25f && abs(dropX()-x)<.046f && y<dropY()+.083f && y+body>dropY()
     }
@@ -93,11 +97,12 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     fun draw(c: Canvas,camera: Float,w: Float,h: Float,ground: Float) {
         fun sx(x:Float)=(x-camera)*w
         for (i in centers.indices) {
-            if (answered && i!=selected) continue
+            // 子弹/顶撞只移除被击中的那一格（selected），其余目标保留原样。
+            val struck = answered && i==selected
             val ax = animalX(i)
             val foot = ground-surface(ax)*h
-            if (!answered && animal(i)) sprite(c,i%2,sx(ax),foot-abs(sin(time*5+i))*h*.009f,h*.17f,cos(time*1.8f+i)<0)
-            if (!animal(i) && !run.optBoolean("released")) {
+            if (animal(i) && !struck) sprite(c,i%2,sx(ax),foot-abs(sin(time*5+i))*h*.009f,h*.17f,cos(time*1.8f+i)<0)
+            if (!animal(i) && !struck) {
                 val bottom = ground-blockBottom(i)*h
                 dest.set(sx(centers[i])-h*.088f,bottom-h*.09f,sx(centers[i])+h*.088f,bottom)
                 ink.color = Color.WHITE
@@ -124,7 +129,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             ink.color=0x9070e7ff.toInt();c.drawCircle(px,py,h*.023f,ink)
             ink.color=0xffffed9a.toInt();c.drawCircle(px,py,h*.013f,ink)
         }
-        if (run.optBoolean("released") && !run.optBoolean("collected"))
+        if (answered && !run.optBoolean("collected"))
             sprite(c,kind,sx(dropX()),ground-dropY()*h,h*.115f)
     }
 }

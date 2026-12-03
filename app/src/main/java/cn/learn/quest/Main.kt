@@ -25,6 +25,18 @@ class Main : Activity() {
     var saveWorld: (() -> Unit)? = null
     var pauseVoice: (() -> Unit)? = null
     var page = ""
+    // 跨关卡延续的方向键按住状态:整屏重建后新按钮收不到旧触摸流,用它在进关时恢复前进。
+    var heldDirection = 0
+    var heldStamp = 0L
+    // 当前关卡的移动控制入口,供 Activity 级抬指检测停车使用。
+    var steer: ((Int) -> Unit)? = null
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        val up = ev.actionMasked == android.view.MotionEvent.ACTION_UP ||
+            ev.actionMasked == android.view.MotionEvent.ACTION_CANCEL
+        // 最后一个手指离开窗口时结束前进;即使重建后没有视图接收该事件,Activity 也能看到。
+        if (up && ev.pointerCount <= 1) { heldDirection = 0; steer?.invoke(0) }
+        return super.dispatchTouchEvent(ev)
+    }
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         if (global.contains("pin")) chooser() else consent()

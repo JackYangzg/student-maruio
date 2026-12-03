@@ -1,0 +1,502 @@
+[
+ {
+  "id": "kb-ge6s-u01",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "郊游",
+  "point": "郊游·词汇与拼写",
+  "objective": "Unit 1 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"outing\" 的中文意思是什么？选一选",
+    "郊游",
+    "野餐",
+    "父母",
+    "一起",
+    "outing 意为“郊游”。"
+   ],
+   [
+    "2",
+    "“郊游”对应的英文单词是哪一个？选一选",
+    "outing",
+    "picnic",
+    "parent",
+    "together",
+    "“郊游”的英文是 outing。"
+   ],
+   [
+    "3",
+    "单词 \"picnic\" 的中文意思是什么？选一选",
+    "野餐",
+    "郊游",
+    "父母",
+    "一起",
+    "picnic 意为“野餐”。"
+   ],
+   [
+    "4",
+    "“野餐”对应的英文单词是哪一个？选一选",
+    "picnic",
+    "outing",
+    "parent",
+    "together",
+    "“野餐”的英文是 picnic。"
+   ],
+   [
+    "5",
+    "单词 \"parent\" 的中文意思是什么？选一选",
+    "父母",
+    "郊游",
+    "野餐",
+    "一起",
+    "parent 意为“父母”。"
+   ],
+   [
+    "6",
+    "“父母”对应的英文单词是哪一个？选一选",
+    "parent",
+    "outing",
+    "picnic",
+    "together",
+    "“父母”的英文是 parent。"
+   ],
+   [
+    "7",
+    "单词 \"together\" 的中文意思是什么？选一选",
+    "一起",
+    "郊游",
+    "野餐",
+    "父母",
+    "together 意为“一起”。"
+   ],
+   [
+    "8",
+    "“一起”对应的英文单词是哪一个？选一选",
+    "together",
+    "outing",
+    "picnic",
+    "parent",
+    "“一起”的英文是 together。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“父母”的英文单词补全:par_nt“父母”的英文补全:par_nt____。",
+    "answer": "parent",
+    "explanation": "“父母”的英文是 parent。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“一起”的英文单词补全:togeth_r“一起”的英文补全:togeth_r____。",
+    "answer": "together",
+    "explanation": "“一起”的英文是 together。"
+   }
+  ],
+  "chapter": "Unit 1·A family outing"
+ },
+ {
+  "id": "kb-ge6s-u02",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "健康",
+  "point": "健康·词汇与拼写",
+  "objective": "Unit 3 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"healthy\" 的中文意思是什么？选一选",
+    "健康的",
+    "锻炼",
+    "睡觉",
+    "水果",
+    "healthy 意为“健康的”。"
+   ],
+   [
+    "2",
+    "“健康的”对应的英文单词是哪一个？选一选",
+    "healthy",
+    "exercise",
+    "sleep",
+    "fruit",
+    "“健康的”的英文是 healthy。"
+   ],
+   [
+    "3",
+    "单词 \"exercise\" 的中文意思是什么？选一选",
+    "锻炼",
+    "健康的",
+    "睡觉",
+    "水果",
+    "exercise 意为“锻炼”。"
+   ],
+   [
+    "4",
+    "“锻炼”对应的英文单词是哪一个？选一选",
+    "exercise",
+    "healthy",
+    "sleep",
+    "fruit",
+    "“锻炼”的英文是 exercise。"
+   ],
+   [
+    "5",
+    "单词 \"sleep\" 的中文意思是什么？选一选",
+    "睡觉",
+    "健康的",
+    "锻炼",
+    "水果",
+    "sleep 意为“睡觉”。"
+   ],
+   [
+    "6",
+    "“睡觉”对应的英文单词是哪一个？选一选",
+    "sleep",
+    "healthy",
+    "exercise",
+    "fruit",
+    "“睡觉”的英文是 sleep。"
+   ],
+   [
+    "7",
+    "单词 \"fruit\" 的中文意思是什么？选一选",
+    "水果",
+    "健康的",
+    "锻炼",
+    "睡觉",
+    "fruit 意为“水果”。"
+   ],
+   [
+    "8",
+    "“水果”对应的英文单词是哪一个？选一选",
+    "fruit",
+    "healthy",
+    "exercise",
+    "sleep",
+    "“水果”的英文是 fruit。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“水果”的英文单词补全:fru_t“水果”的英文补全:fru_t____。",
+    "answer": "fruit",
+    "explanation": "“水果”的英文是 fruit。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“蔬菜”的英文单词补全:vegeta_le“蔬菜”的英文补全:vegeta_le____。",
+    "answer": "vegetable",
+    "explanation": "“蔬菜”的英文是 vegetable。"
+   }
+  ],
+  "chapter": "Unit 3·We should learn to take care of ourselves"
+ },
+ {
+  "id": "kb-ge6s-u03",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "太空",
+  "point": "太空·词汇与拼写",
+  "objective": "Unit 5 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"earth\" 的中文意思是什么？选一选",
+    "地球",
+    "太空",
+    "月亮",
+    "行星",
+    "earth 意为“地球”。"
+   ],
+   [
+    "2",
+    "“地球”对应的英文单词是哪一个？选一选",
+    "earth",
+    "space",
+    "moon",
+    "planet",
+    "“地球”的英文是 earth。"
+   ],
+   [
+    "3",
+    "单词 \"space\" 的中文意思是什么？选一选",
+    "太空",
+    "地球",
+    "月亮",
+    "行星",
+    "space 意为“太空”。"
+   ],
+   [
+    "4",
+    "“太空”对应的英文单词是哪一个？选一选",
+    "space",
+    "earth",
+    "moon",
+    "planet",
+    "“太空”的英文是 space。"
+   ],
+   [
+    "5",
+    "单词 \"moon\" 的中文意思是什么？选一选",
+    "月亮",
+    "地球",
+    "太空",
+    "行星",
+    "moon 意为“月亮”。"
+   ],
+   [
+    "6",
+    "“月亮”对应的英文单词是哪一个？选一选",
+    "moon",
+    "earth",
+    "space",
+    "planet",
+    "“月亮”的英文是 moon。"
+   ],
+   [
+    "7",
+    "单词 \"planet\" 的中文意思是什么？选一选",
+    "行星",
+    "地球",
+    "太空",
+    "月亮",
+    "planet 意为“行星”。"
+   ],
+   [
+    "8",
+    "“行星”对应的英文单词是哪一个？选一选",
+    "planet",
+    "earth",
+    "space",
+    "moon",
+    "“行星”的英文是 planet。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“森林”的英文单词补全:f_rest“森林”的英文补全:f_rest____。",
+    "answer": "forest",
+    "explanation": "“森林”的英文是 forest。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“绘画”的英文单词补全:paint_ng“绘画”的英文补全:paint_ng____。",
+    "answer": "painting",
+    "explanation": "“绘画”的英文是 painting。"
+   }
+  ],
+  "chapter": "Unit 5·Our Earth looks like this in space"
+ },
+ {
+  "id": "kb-ge6s-u04",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "情感",
+  "point": "情感·词汇与拼写",
+  "objective": "Unit 7 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"afraid\" 的中文意思是什么？选一选",
+    "害怕的",
+    "勇敢的",
+    "黑暗的",
+    "夜晚",
+    "afraid 意为“害怕的”。"
+   ],
+   [
+    "2",
+    "“害怕的”对应的英文单词是哪一个？选一选",
+    "afraid",
+    "brave",
+    "dark",
+    "night",
+    "“害怕的”的英文是 afraid。"
+   ],
+   [
+    "3",
+    "单词 \"brave\" 的中文意思是什么？选一选",
+    "勇敢的",
+    "害怕的",
+    "黑暗的",
+    "夜晚",
+    "brave 意为“勇敢的”。"
+   ],
+   [
+    "4",
+    "“勇敢的”对应的英文单词是哪一个？选一选",
+    "brave",
+    "afraid",
+    "dark",
+    "night",
+    "“勇敢的”的英文是 brave。"
+   ],
+   [
+    "5",
+    "单词 \"dark\" 的中文意思是什么？选一选",
+    "黑暗的",
+    "害怕的",
+    "勇敢的",
+    "夜晚",
+    "dark 意为“黑暗的”。"
+   ],
+   [
+    "6",
+    "“黑暗的”对应的英文单词是哪一个？选一选",
+    "dark",
+    "afraid",
+    "brave",
+    "night",
+    "“黑暗的”的英文是 dark。"
+   ],
+   [
+    "7",
+    "单词 \"night\" 的中文意思是什么？选一选",
+    "夜晚",
+    "害怕的",
+    "勇敢的",
+    "黑暗的",
+    "night 意为“夜晚”。"
+   ],
+   [
+    "8",
+    "“夜晚”对应的英文单词是哪一个？选一选",
+    "night",
+    "afraid",
+    "brave",
+    "dark",
+    "“夜晚”的英文是 night。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“黑暗的”的英文单词补全:da_k“黑暗的”的英文补全:da_k____。",
+    "answer": "dark",
+    "explanation": "“黑暗的”的英文是 dark。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“夜晚”的英文单词补全:n_ght“夜晚”的英文补全:n_ght____。",
+    "answer": "night",
+    "explanation": "“夜晚”的英文是 night。"
+   }
+  ],
+  "chapter": "Unit 7·I'm not afraid!"
+ },
+ {
+  "id": "kb-ge6s-u05",
+  "grade": "六年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "世界",
+  "point": "世界·词汇与拼写",
+  "objective": "Unit 9 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"children\" 的中文意思是什么？选一选",
+    "儿童们",
+    "世界",
+    "国家",
+    "著名的",
+    "children 意为“儿童们”。"
+   ],
+   [
+    "2",
+    "“儿童们”对应的英文单词是哪一个？选一选",
+    "children",
+    "world",
+    "country",
+    "famous",
+    "“儿童们”的英文是 children。"
+   ],
+   [
+    "3",
+    "单词 \"world\" 的中文意思是什么？选一选",
+    "世界",
+    "儿童们",
+    "国家",
+    "著名的",
+    "world 意为“世界”。"
+   ],
+   [
+    "4",
+    "“世界”对应的英文单词是哪一个？选一选",
+    "world",
+    "children",
+    "country",
+    "famous",
+    "“世界”的英文是 world。"
+   ],
+   [
+    "5",
+    "单词 \"country\" 的中文意思是什么？选一选",
+    "国家",
+    "儿童们",
+    "世界",
+    "著名的",
+    "country 意为“国家”。"
+   ],
+   [
+    "6",
+    "“国家”对应的英文单词是哪一个？选一选",
+    "country",
+    "children",
+    "world",
+    "famous",
+    "“国家”的英文是 country。"
+   ],
+   [
+    "7",
+    "单词 \"famous\" 的中文意思是什么？选一选",
+    "著名的",
+    "儿童们",
+    "世界",
+    "国家",
+    "famous 意为“著名的”。"
+   ],
+   [
+    "8",
+    "“著名的”对应的英文单词是哪一个？选一选",
+    "famous",
+    "children",
+    "world",
+    "country",
+    "“著名的”的英文是 famous。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“世界”的英文单词补全:wo_ld“世界”的英文补全:wo_ld____。",
+    "answer": "world",
+    "explanation": "“世界”的英文是 world。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“世界”的英文单词补全:w_rld“世界”的英文补全:w_rld____。",
+    "answer": "world",
+    "explanation": "“世界”的英文是 world。"
+   }
+  ],
+  "chapter": "Unit 9·Look at these beautiful places in the world"
+ }
+]

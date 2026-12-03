@@ -30,7 +30,12 @@ def load_bank(bank: Path):
     questions = json.loads((bank / "questions.json").read_text())
     knowledge = json.loads((bank / "knowledge-points.json").read_text())
     names = {item["kpId"]: item["name"] for item in knowledge["knowledgePoints"]}
-    return questions, names
+    chapter_path = bank / "expansion-chapters.json"
+    chapters = {}
+    if chapter_path.exists():
+        payload = json.loads(chapter_path.read_text())
+        chapters = {item["kpId"]: item.get("chapter", "") for item in payload.get("chapters", [])}
+    return questions, names, chapters
 
 
 def unit_identity(taxonomy):
@@ -126,6 +131,19 @@ def practice_row(question, item):
     return row
 
 
+def multi_of(question, item):
+    """Convert a multiple-choice question while preserving its answer set."""
+    options = [option["text"].strip() for option in question["options"]]
+    keys = question["answer"]["key"].split("、")
+    answers = [option["text"].strip() for option in question["options"] if option["key"] in keys]
+    if len(options) != 4 or len(answers) not in (2, 3) or len(set(options)) != 4:
+        raise ValueError(f"Invalid multi-choice question {question['questionId']}")
+    return {
+        "id": f"multi-{item}", "prompt": question["stem"]["text"].strip(),
+        "options": options, "answers": answers, "explanation": question["analysis"].strip(),
+    }
+
+
 def blank_of(question, item):
     """Convert a fill-in-the-blank question into a fill object."""
     answer = question["answer"]
@@ -142,7 +160,7 @@ def blank_of(question, item):
     return blank
 
 
-def build_unit(identity, questions, names):
+def build_unit(identity, questions, names, chapters):
     """Build one self-study unit from a group of source questions."""
     subject, grade, semester, unit = identity
     code = int(unit[1:]) - 1
@@ -150,12 +168,17 @@ def build_unit(identity, questions, names):
         raise ValueError(f"Unknown unit code: {unit}")
     practice = []
     blanks = []
+    multi = []
     item = 0
     blank_item = 0
+    multi_item = 0
     for question in questions:
         if question["type"] == "FILL_BLANK":
             blank_item += 1
             blanks.append(blank_of(question, blank_item))
+        elif question["type"] == "MULTI_CHOICE":
+            multi_item += 1
+            multi.append(multi_of(question, multi_item))
         else:
             item += 1
             practice.append(practice_row(question, item))
@@ -173,6 +196,11 @@ def build_unit(identity, questions, names):
     }
     if blanks:
         result["fill"] = blanks
+    if multi:
+        result["multi"] = multi
+    chapter = next((chapters.get(kp, "") for q in questions for kp in q["taxonomy"]["knowledgePointIds"] if chapters.get(kp)), "")
+    if chapter:
+        result["chapter"] = chapter
     return result
 
 
@@ -186,14 +214,14 @@ def main():
         help="题库目录（包含 questions.json 与 knowledge-points.json）；也可用 MARIO_QUESTION_BANK 环境变量",
     )
     args = parser.parse_args()
-    questions, names = load_bank(args.bank)
+    questions, names, chapters = load_bank(args.bank)
     grouped = OrderedDict()
     for question in questions:
         grouped.setdefault(unit_identity(question["taxonomy"]), []).append(question)
     identities = sorted(grouped, key=lambda key: (
         SUBJECT_ORDER[key[0]], key[1], 0 if key[2] == "FIRST" else 1, key[3]))
 
-    report = {"SINGLE_CHOICE": 0, "PICTURE_WORD": 0, "JUDGE": 0, "FILL_BLANK": 0}
+    report = {"SINGLE_CHOICE": 0, "MULTI_CHOICE": 0, "PICTURE_WORD": 0, "JUDGE": 0, "FILL_BLANK": 0}
     for question in questions:
         report[question["type"]] += 1
 
@@ -203,7 +231,7 @@ def main():
         original = json.loads(path.read_text())
         kept = [unit for unit in original if not IMPORTED_UNIT.match(unit["id"])]
         removed = len(original) - len(kept)
-        added = [build_unit(key, grouped[key], names) for key in identities
+        added = [build_unit(key, grouped[key], names, chapters) for key in identities
                  if SUBJECT_SLUG[key[0]] == slug]
         merged = kept + added
         path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n")

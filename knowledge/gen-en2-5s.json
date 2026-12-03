@@ -1,0 +1,502 @@
+[
+ {
+  "id": "kb-ge5s-u01",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "计划",
+  "point": "计划·词汇与拼写",
+  "objective": "Unit 1 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"story\" 的中文意思是什么？选一选",
+    "故事",
+    "研究",
+    "计划",
+    "周末",
+    "story 意为“故事”。"
+   ],
+   [
+    "2",
+    "“故事”对应的英文单词是哪一个？选一选",
+    "story",
+    "research",
+    "plan",
+    "weekend",
+    "“故事”的英文是 story。"
+   ],
+   [
+    "3",
+    "单词 \"research\" 的中文意思是什么？选一选",
+    "研究",
+    "故事",
+    "计划",
+    "周末",
+    "research 意为“研究”。"
+   ],
+   [
+    "4",
+    "“研究”对应的英文单词是哪一个？选一选",
+    "research",
+    "story",
+    "plan",
+    "weekend",
+    "“研究”的英文是 research。"
+   ],
+   [
+    "5",
+    "单词 \"plan\" 的中文意思是什么？选一选",
+    "计划",
+    "故事",
+    "研究",
+    "周末",
+    "plan 意为“计划”。"
+   ],
+   [
+    "6",
+    "“计划”对应的英文单词是哪一个？选一选",
+    "plan",
+    "story",
+    "research",
+    "weekend",
+    "“计划”的英文是 plan。"
+   ],
+   [
+    "7",
+    "单词 \"weekend\" 的中文意思是什么？选一选",
+    "周末",
+    "故事",
+    "研究",
+    "计划",
+    "weekend 意为“周末”。"
+   ],
+   [
+    "8",
+    "“周末”对应的英文单词是哪一个？选一选",
+    "weekend",
+    "story",
+    "research",
+    "plan",
+    "“周末”的英文是 weekend。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“周末”的英文单词补全:wee_end“周末”的英文补全:wee_end____。",
+    "answer": "weekend",
+    "explanation": "“周末”的英文是 weekend。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“计划”的英文单词补全:pl_n“计划”的英文补全:pl_n____。",
+    "answer": "plan",
+    "explanation": "“计划”的英文是 plan。"
+   }
+  ],
+  "chapter": "Unit 1·We're going to read stories"
+ },
+ {
+  "id": "kb-ge5s-u02",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "生日",
+  "point": "生日·词汇与拼写",
+  "objective": "Unit 5 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"birthday\" 的中文意思是什么？选一选",
+    "生日",
+    "聚会",
+    "礼物",
+    "蜡烛",
+    "birthday 意为“生日”。"
+   ],
+   [
+    "2",
+    "“生日”对应的英文单词是哪一个？选一选",
+    "birthday",
+    "party",
+    "gift",
+    "candle",
+    "“生日”的英文是 birthday。"
+   ],
+   [
+    "3",
+    "单词 \"party\" 的中文意思是什么？选一选",
+    "聚会",
+    "生日",
+    "礼物",
+    "蜡烛",
+    "party 意为“聚会”。"
+   ],
+   [
+    "4",
+    "“聚会”对应的英文单词是哪一个？选一选",
+    "party",
+    "birthday",
+    "gift",
+    "candle",
+    "“聚会”的英文是 party。"
+   ],
+   [
+    "5",
+    "单词 \"gift\" 的中文意思是什么？选一选",
+    "礼物",
+    "生日",
+    "聚会",
+    "蜡烛",
+    "gift 意为“礼物”。"
+   ],
+   [
+    "6",
+    "“礼物”对应的英文单词是哪一个？选一选",
+    "gift",
+    "birthday",
+    "party",
+    "candle",
+    "“礼物”的英文是 gift。"
+   ],
+   [
+    "7",
+    "单词 \"candle\" 的中文意思是什么？选一选",
+    "蜡烛",
+    "生日",
+    "聚会",
+    "礼物",
+    "candle 意为“蜡烛”。"
+   ],
+   [
+    "8",
+    "“蜡烛”对应的英文单词是哪一个？选一选",
+    "candle",
+    "birthday",
+    "party",
+    "gift",
+    "“蜡烛”的英文是 candle。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“聚会”的英文单词补全:pa_ty“聚会”的英文补全:pa_ty____。",
+    "answer": "party",
+    "explanation": "“聚会”的英文是 party。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“卡片”的英文单词补全:c_rd“卡片”的英文补全:c_rd____。",
+    "answer": "card",
+    "explanation": "“卡片”的英文是 card。"
+   }
+  ],
+  "chapter": "Unit 5·When's your birthday?"
+ },
+ {
+  "id": "kb-ge5s-u03",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "场所",
+  "point": "场所·词汇与拼写",
+  "objective": "Unit 7 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"hospital\" 的中文意思是什么？选一选",
+    "医院",
+    "银行",
+    "公园",
+    "电影院",
+    "hospital 意为“医院”。"
+   ],
+   [
+    "2",
+    "“医院”对应的英文单词是哪一个？选一选",
+    "hospital",
+    "bank",
+    "park",
+    "cinema",
+    "“医院”的英文是 hospital。"
+   ],
+   [
+    "3",
+    "单词 \"bank\" 的中文意思是什么？选一选",
+    "银行",
+    "医院",
+    "公园",
+    "电影院",
+    "bank 意为“银行”。"
+   ],
+   [
+    "4",
+    "“银行”对应的英文单词是哪一个？选一选",
+    "bank",
+    "hospital",
+    "park",
+    "cinema",
+    "“银行”的英文是 bank。"
+   ],
+   [
+    "5",
+    "单词 \"park\" 的中文意思是什么？选一选",
+    "公园",
+    "医院",
+    "银行",
+    "电影院",
+    "park 意为“公园”。"
+   ],
+   [
+    "6",
+    "“公园”对应的英文单词是哪一个？选一选",
+    "park",
+    "hospital",
+    "bank",
+    "cinema",
+    "“公园”的英文是 park。"
+   ],
+   [
+    "7",
+    "单词 \"cinema\" 的中文意思是什么？选一选",
+    "电影院",
+    "医院",
+    "银行",
+    "公园",
+    "cinema 意为“电影院”。"
+   ],
+   [
+    "8",
+    "“电影院”对应的英文单词是哪一个？选一选",
+    "cinema",
+    "hospital",
+    "bank",
+    "park",
+    "“电影院”的英文是 cinema。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“书店”的英文单词补全:bo_kstore“书店”的英文补全:bo_kstore____。",
+    "answer": "bookstore",
+    "explanation": "“书店”的英文是 bookstore。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“医院”的英文单词补全:hospi_al“医院”的英文补全:hospi_al____。",
+    "answer": "hospital",
+    "explanation": "“医院”的英文是 hospital。"
+   }
+  ],
+  "chapter": "Unit 7·There's a post office near my school"
+ },
+ {
+  "id": "kb-ge5s-u04",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "问路",
+  "point": "问路·词汇与拼写",
+  "objective": "Unit 8 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"straight\" 的中文意思是什么？选一选",
+    "直的",
+    "十字路口",
+    "在……附近",
+    "远的",
+    "straight 意为“直的”。"
+   ],
+   [
+    "2",
+    "“直的”对应的英文单词是哪一个？选一选",
+    "straight",
+    "crossroads",
+    "near",
+    "far",
+    "“直的”的英文是 straight。"
+   ],
+   [
+    "3",
+    "单词 \"crossroads\" 的中文意思是什么？选一选",
+    "十字路口",
+    "直的",
+    "在……附近",
+    "远的",
+    "crossroads 意为“十字路口”。"
+   ],
+   [
+    "4",
+    "“十字路口”对应的英文单词是哪一个？选一选",
+    "crossroads",
+    "straight",
+    "near",
+    "far",
+    "“十字路口”的英文是 crossroads。"
+   ],
+   [
+    "5",
+    "单词 \"near\" 的中文意思是什么？选一选",
+    "在……附近",
+    "直的",
+    "十字路口",
+    "远的",
+    "near 意为“在……附近”。"
+   ],
+   [
+    "6",
+    "“在……附近”对应的英文单词是哪一个？选一选",
+    "near",
+    "straight",
+    "crossroads",
+    "far",
+    "“在……附近”的英文是 near。"
+   ],
+   [
+    "7",
+    "单词 \"far\" 的中文意思是什么？选一选",
+    "远的",
+    "直的",
+    "十字路口",
+    "在……附近",
+    "far 意为“远的”。"
+   ],
+   [
+    "8",
+    "“远的”对应的英文单词是哪一个？选一选",
+    "far",
+    "straight",
+    "crossroads",
+    "near",
+    "“远的”的英文是 far。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“远的”的英文单词补全:f_r“远的”的英文补全:f_r____。",
+    "answer": "far",
+    "explanation": "“远的”的英文是 far。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“在……附近”的英文单词补全:n_ar“在……附近”的英文补全:n_ar____。",
+    "answer": "near",
+    "explanation": "“在……附近”的英文是 near。"
+   }
+  ],
+  "chapter": "Unit 8·Can you show me the way to the Xinhua Hotel?"
+ },
+ {
+  "id": "kb-ge5s-u05",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "下册",
+  "unit": "性格",
+  "point": "性格·词汇与拼写",
+  "objective": "Unit 9 主题词汇、拼写与语法练习。",
+  "example": "看词选义,看义选词,补全拼写。",
+  "source": "https://github.com/TapXWorld/ChinaTextbook (湘少版目录对齐,题目原创)",
+  "practice": [
+   [
+    "1",
+    "单词 \"friendly\" 的中文意思是什么？选一选",
+    "友好的",
+    "严格的",
+    "安静的",
+    "聪明的",
+    "friendly 意为“友好的”。"
+   ],
+   [
+    "2",
+    "“友好的”对应的英文单词是哪一个？选一选",
+    "friendly",
+    "strict",
+    "quiet",
+    "clever",
+    "“友好的”的英文是 friendly。"
+   ],
+   [
+    "3",
+    "单词 \"strict\" 的中文意思是什么？选一选",
+    "严格的",
+    "友好的",
+    "安静的",
+    "聪明的",
+    "strict 意为“严格的”。"
+   ],
+   [
+    "4",
+    "“严格的”对应的英文单词是哪一个？选一选",
+    "strict",
+    "friendly",
+    "quiet",
+    "clever",
+    "“严格的”的英文是 strict。"
+   ],
+   [
+    "5",
+    "单词 \"quiet\" 的中文意思是什么？选一选",
+    "安静的",
+    "友好的",
+    "严格的",
+    "聪明的",
+    "quiet 意为“安静的”。"
+   ],
+   [
+    "6",
+    "“安静的”对应的英文单词是哪一个？选一选",
+    "quiet",
+    "friendly",
+    "strict",
+    "clever",
+    "“安静的”的英文是 quiet。"
+   ],
+   [
+    "7",
+    "单词 \"clever\" 的中文意思是什么？选一选",
+    "聪明的",
+    "友好的",
+    "严格的",
+    "安静的",
+    "clever 意为“聪明的”。"
+   ],
+   [
+    "8",
+    "“聪明的”对应的英文单词是哪一个？选一选",
+    "clever",
+    "friendly",
+    "strict",
+    "quiet",
+    "“聪明的”的英文是 clever。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "把“活跃的”的英文单词补全:a_tive“活跃的”的英文补全:a_tive____。",
+    "answer": "active",
+    "explanation": "“活跃的”的英文是 active。"
+   },
+   {
+    "id": "b2",
+    "prompt": "把“活跃的”的英文单词补全:ac_ive“活跃的”的英文补全:ac_ive____。",
+    "answer": "active",
+    "explanation": "“活跃的”的英文是 active。"
+   }
+  ],
+  "chapter": "Unit 9·He's kind to children"
+ }
+]
