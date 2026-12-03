@@ -5,6 +5,53 @@
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "形容词",
+  "point": "形容词",
+  "objective": "依据开源题库整理的“形容词”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "The vegetables are very _____. Just from the farm.",
+    "answer": "fresh",
+    "explanation": "刚从农场采摘形容为fresh。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u002",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "形容词位置",
+  "point": "形容词位置",
+  "objective": "依据开源题库整理的“形容词位置”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "The milk is _____.",
+    "sweet",
+    "thirsty",
+    "dry",
+    "hungry",
+    "形容牛奶味道甜。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u003",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
   "unit": "性格与外貌特征词汇",
   "point": "性格与外貌特征词汇",
   "objective": "依据开源题库整理的“性格与外貌特征词汇”专项练习。",
@@ -110,11 +157,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u002",
+  "id": "kb-cc-en-5f-u004",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
   "unit": "性格与外貌特征词汇",
   "point": "性格与外貌特征词汇",
   "objective": "依据开源题库整理的“性格与外貌特征词汇”专项练习。",
@@ -226,11 +274,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u003",
+  "id": "kb-cc-en-5f-u005",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
   "unit": "性格与外貌特征词汇",
   "point": "性格与外貌特征词汇",
   "objective": "依据开源题库整理的“性格与外貌特征词汇”专项练习。",
@@ -267,11 +316,527 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u004",
+  "id": "kb-cc-en-5f-u006",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "情景对话",
+  "point": "情景对话",
+  "objective": "依据开源题库整理的“情景对话”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "—What would you like to drink? —_____.",
+    "Apple juice, please.",
+    "I'd like some rice.",
+    "I like apples.",
+    "I'm hungry.",
+    "针对drink的询问回答具体的饮料。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u007",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "日常表达",
+  "point": "日常表达",
+  "objective": "依据开源题库整理的“日常表达”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "I am _____. I'd like some water.",
+    "answer": "thirsty",
+    "explanation": "想喝水是因为渴（thirsty）。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u008",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "确认特征的一般疑问句",
+  "point": "确认特征的一般疑问句",
+  "objective": "依据开源题库整理的“确认特征的一般疑问句”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "当回答“Is he polite?”时，可以用“Yes, he is.”",
+    "正确",
+    "错误",
+    "“Is he...?”的肯定回答是“Yes, he is.”，主语和 be 动词与问句保持一致。"
+   ],
+   [
+    "2",
+    "— Is she quiet? — ______",
+    "No, she isn't.",
+    "Yes, she isn't.",
+    "No, she is.",
+    "No, he isn't.",
+    "否定回答使用“No, 主语 + isn't.”；问句主语是 she，回答也要用 she。"
+   ],
+   [
+    "3",
+    "— Is your father strict? — Yes, ______ very strict.",
+    "he's",
+    "she's",
+    "it's",
+    "they're",
+    "your father 指男性，回答时用 he；“he is”可以缩写为“he's”。"
+   ],
+   [
+    "4",
+    "回答 'Is Mr Jones funny?' 只能用 'Yes, she is.'",
+    "错误",
+    "正确",
+    "Mr Jones 是男性，回答应该用 he。"
+   ],
+   [
+    "5",
+    "— Is Ms Wang funny? — No, ______. she is very strict.",
+    "she isn't",
+    "he is",
+    "he isn't",
+    "she is",
+    "Ms Wang 是女性，排除 he；后文说她严肃，说明前面是否定回答。"
+   ],
+   [
+    "6",
+    "— ______ they helpful? — Yes, they are.",
+    "Are",
+    "Is",
+    "Do",
+    "Am",
+    "主语是 they，be动词用 are。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "— Is he funny? — No, he ______.",
+    "answer": "isn't",
+    "explanation": "“No, he isn't.”是“Is he funny?”的否定回答。注意缩写中有撇号。",
+    "id": "b1"
+   },
+   {
+    "prompt": "连词成句：Is, kind, she, ?",
+    "answer": "Is she kind?",
+    "explanation": "确认特征的一般疑问句结构是“Be 动词 + 主语 + 形容词？”，因此排列为“Is she kind?”。",
+    "id": "b2"
+   },
+   {
+    "prompt": "补全对话：— Is your dog friendly? — Yes, ______.",
+    "answer": "Yes, it is.",
+    "explanation": "问句主语是单数名词“My dog”，回答时可用 it 代替，肯定回答为“Yes, it is.”。",
+    "id": "b3"
+   },
+   {
+    "prompt": "— ______ she polite? — Yes, she is.",
+    "answer": "is",
+    "explanation": "she 对应的 be 动词是 is。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u009",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "词义理解",
+  "point": "词义理解",
+  "objective": "依据开源题库整理的“词义理解”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Don't eat too much _____. It's not healthy.",
+    "ice cream",
+    "salad",
+    "fruit",
+    "water",
+    "在选项中，ice cream多吃被视为不健康的（糖分高）。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u010",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "询问人物特征的特殊疑问句",
+  "point": "询问人物特征的特殊疑问句",
+  "objective": "依据开源题库整理的“询问人物特征的特殊疑问句”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "— ______ is your music teacher? — Mr Young.",
+    "Who",
+    "What",
+    "Where",
+    "How",
+    "回答是人名，询问人物身份或“谁”用 Who。"
+   ],
+   [
+    "2",
+    "— What's she like? — ______",
+    "She is very kind.",
+    "She is 10.",
+    "She is a doctor.",
+    "She likes cats.",
+    "What is she like? 询问她的性格或外貌特征；very kind 描述性格。"
+   ],
+   [
+    "3",
+    "— ______ — He is tall and strong.",
+    "What's he like?",
+    "Who is he?",
+    "How is he?",
+    "Is he friendly?",
+    "tall and strong 描述外貌和身材，因此用 What's he like? 提问。"
+   ],
+   [
+    "4",
+    "你想知道一位男老师的性格或外貌特征，应该怎样提问？",
+    "What is he like?",
+    "Who is he?",
+    "What does he like?",
+    "Who he is?",
+    "想询问一个人的性格或外貌特征，用“What + be 动词 + 主语 + like?”。句子“What is he like?”意为“他是什么样的人？”"
+   ],
+   [
+    "5",
+    "'What's he like?' 是问他的长相或性格。",
+    "正确",
+    "错误",
+    "like 在此句中作为介词，询问某人处于什么品质或状态。"
+   ],
+   [
+    "6",
+    "— Who's your PE teacher? — ______",
+    "Mr Wu.",
+    "He is tall.",
+    "He is funny.",
+    "He likes music.",
+    "Who 引导的疑问句回答特定的某人。"
+   ],
+   [
+    "7",
+    "— ______ is your head teacher? — He is kind.",
+    "What",
+    "Who",
+    "How",
+    "What's",
+    "What is ... like? 省略了 like 时，常问的是身份或概括。但标准课本中 What's ... like? 完整问性格。"
+   ],
+   [
+    "8",
+    "— Who is your music teacher? — ______",
+    "She's Miss Wang.",
+    "She's funny.",
+    "She's tall.",
+    "She's quiet.",
+    "询问谁是老师，回答身份/姓名。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "______ is your English teacher? Mr Smith is.",
+    "answer": "Who",
+    "explanation": "询问谁是英语老师，用 Who；句首首字母大写。",
+    "id": "b1"
+   },
+   {
+    "prompt": "连词成句：your, sister, like, What, is, ?",
+    "answer": "What is your sister like?",
+    "explanation": "询问你姐姐的性格或外貌特征，用“What + is + 人物 + like?”。",
+    "id": "b2"
+   },
+   {
+    "prompt": "What's your friend ______? He is quiet.",
+    "answer": "like",
+    "explanation": "问性格特征固定句型 What is ... like?",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u011",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "语法：would like to",
+  "point": "语法：would like to",
+  "objective": "依据开源题库整理的“语法：would like to”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "I'd like _____ some noodles.",
+    "to eat",
+    "eat",
+    "eating",
+    "eats",
+    "would like to do sth 固定结构。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u012",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 1",
+  "unit": "语音：字母y在词尾的发音",
+  "point": "语音：字母y在词尾的发音",
+  "objective": "依据开源题库整理的“语音：字母y在词尾的发音”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "单词 'baby' 和 'happy' 中字母 y 的发音是相同的。",
+    "正确",
+    "错误",
+    "baby 和 happy 的词尾 y 都发 /i/。"
+   ],
+   [
+    "2",
+    "Which word has the same 'y' sound as 'sunny'?",
+    "candy",
+    "my",
+    "fly",
+    "sky",
+    "sunny 和 candy 中的词尾 y 都发 /i/；my、fly 和 sky 中的 y 发 /aɪ/。"
+   ],
+   [
+    "3",
+    "Which word has a final 'y' pronounced /i/?",
+    "A. happy",
+    "B. my",
+    "C. fly",
+    "D. sky",
+    "happy 的词尾 y 发 /i/；其余三个单词中的 y 发 /aɪ/。"
+   ],
+   [
+    "4",
+    "Which word has the same final 'y' sound as 'try'?",
+    "B. fly",
+    "A. baby",
+    "C. sunny",
+    "D. candy",
+    "fly 的词尾 y 发 /aɪ/，与 try 中的 y 发音相同。"
+   ],
+   [
+    "5",
+    "单词 'my' 和 'baby' 中的词尾 y 发音相同。",
+    "正确",
+    "错误",
+    "my 的词尾 y 发 /aɪ/，而 baby 的词尾 y 发 /i/，两者不同。"
+   ],
+   [
+    "6",
+    "单词 'sunny', 'windy' 结尾的 y 都发 /i/。",
+    "正确",
+    "错误",
+    "在多音节单词词尾，y 常发短音 /i/。"
+   ],
+   [
+    "7",
+    "Which word has a different 'y' sound?",
+    "shy",
+    "funny",
+    "candy",
+    "baby",
+    "shy 发 /ai/，其他三个发 /i/。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "Fill in the blank: The final 'y' in 'funny' sounds like /____/.",
+    "answer": "i",
+    "explanation": "funny 的词尾 y 发 /i/，与 happy 的词尾 y 发音相同。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u013",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "名词变复数",
+  "point": "名词变复数",
+  "objective": "依据开源题库整理的“名词变复数”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "Sarah likes _____. She eats two every day.",
+    "answer": "apples",
+    "explanation": "eats two 指示后面接名词复数。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u014",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "名词辨析",
+  "point": "名词辨析",
+  "objective": "依据开源题库整理的“名词辨析”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "My father likes _____. They are healthy.",
+    "vegetables",
+    "hamburger",
+    "ice cream",
+    "cake",
+    "vegetables被公认为健康的。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u015",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "拼写检查",
+  "point": "拼写检查",
+  "objective": "依据开源题库整理的“拼写检查”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Which one is spelled correctly?",
+    "sandwiches",
+    "sandwichs",
+    "sandwicheses",
+    "sandwhichs",
+    "sandwich复数的正确形式。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u016",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "指示代词",
+  "point": "指示代词",
+  "objective": "依据开源题库整理的“指示代词”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "I love _____. They are delicious.",
+    "carrots",
+    "carrot",
+    "tomato",
+    "an apple",
+    "they 指代复数名词。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u017",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "描述词匹配",
+  "point": "描述词匹配",
+  "objective": "依据开源题库整理的“描述词匹配”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "将形容词与其描述的对象连线。「hungry」应连接哪一项？",
+    "饥饿的",
+    "美味的",
+    "洋葱",
+    "三明治",
+    "形容词与名词的合理对应。"
+   ],
+   [
+    "2",
+    "将形容词与其描述的对象连线。「sandwich」应连接哪一项？",
+    "三明治",
+    "美味的",
+    "洋葱",
+    "饥饿的",
+    "形容词与名词的合理对应。"
+   ],
+   [
+    "3",
+    "将形容词与其描述的对象连线。「delicious」应连接哪一项？",
+    "美味的",
+    "洋葱",
+    "饥饿的",
+    "三明治",
+    "形容词与名词的合理对应。"
+   ],
+   [
+    "4",
+    "将形容词与其描述的对象连线。「onions」应连接哪一项？",
+    "洋葱",
+    "美味的",
+    "饥饿的",
+    "三明治",
+    "形容词与名词的合理对应。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u018",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
   "unit": "星期与课程安排词汇",
   "point": "星期与课程安排词汇",
   "objective": "依据开源题库整理的“星期与课程安排词汇”专项练习。",
@@ -371,11 +936,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u005",
+  "id": "kb-cc-en-5f-u019",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
   "unit": "星期与课程安排词汇",
   "point": "星期与课程安排词汇",
   "objective": "依据开源题库整理的“星期与课程安排词汇”专项练习。",
@@ -490,11 +1056,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u006",
+  "id": "kb-cc-en-5f-u020",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
   "unit": "星期与课程安排词汇",
   "point": "星期与课程安排词汇",
   "objective": "依据开源题库整理的“星期与课程安排词汇”专项练习。",
@@ -522,11 +1089,1368 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u007",
+  "id": "kb-cc-en-5f-u021",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "物主代词",
+  "point": "物主代词",
+  "objective": "依据开源题库整理的“物主代词”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "They are _____ favourite food.",
+    "your",
+    "you",
+    "him",
+    "she",
+    "修饰名词用形容词性物主代词。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u022",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "询问及描述课程安排",
+  "point": "询问及描述课程安排",
+  "objective": "依据开源题库整理的“询问及描述课程安排”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "在句子 “What do you have on Mondays?” 中，Monday 用复数形式表示每周的周一。",
+    "正确",
+    "错误",
+    "on Mondays 通常表示每逢周一，Monday 用复数形式表示每周重复出现的周一。"
+   ],
+   [
+    "2",
+    "What ______ you have on Tuesdays?",
+    "do",
+    "does",
+    "is",
+    "are",
+    "主语是 you，询问日常安排时用助动词 do。"
+   ],
+   [
+    "3",
+    "What do you do on ______?",
+    "Saturdays",
+    "saturdays",
+    "Saturday",
+    "the Saturday",
+    "星期名称首字母要大写；表示每逢周六时通常使用复数形式 Saturdays。"
+   ],
+   [
+    "4",
+    "— Do you often read books here? — ______",
+    "No, I don't.",
+    "Yes, I am.",
+    "Yes, I do often.",
+    "No, I'm not.",
+    "Do 引导的一般疑问句，否定简短回答用 No, I don't。"
+   ],
+   [
+    "5",
+    "Who is your music teacher? — ______",
+    "Mr. Li.",
+    "He is kind.",
+    "I have music.",
+    "It's Wednesday.",
+    "Who 询问的是人，因此应回答老师的姓名或称呼。"
+   ],
+   [
+    "6",
+    "你想询问同学每周一有什么课，应该怎么说？",
+    "What do you have on Mondays?",
+    "What does you have on Mondays?",
+    "What do you have in Mondays?",
+    "Who do you have on Mondays?",
+    "询问每周一的课程安排，可以说“What do you have on Mondays?”主语是 you，因此用 do；星期名称 Monday 首字母大写，表示每周一时可用 Mondays。"
+   ],
+   [
+    "7",
+    "'What do you have on Mondays?' 只能回答学科，不能回答活动。",
+    "正确",
+    "错误",
+    "have 通常接课程/学科，问活动常用 What do you do。"
+   ],
+   [
+    "8",
+    "We have ______ on Mondays.",
+    "Chinese",
+    "a Chinese",
+    "Chineses",
+    "a Chinese classs",
+    "学科名词前不加冠词，Chinese 作为学科是不可数名词。"
+   ],
+   [
+    "9",
+    "— Is it Friday today? — ______",
+    "Yes, it is.",
+    "No, it is Wednesday.",
+    "It's Friday.",
+    "Yes, it's.",
+    "Is it 开头的一般疑问句，肯定回答用 Yes, it is.（不可缩写）"
+   ],
+   [
+    "10",
+    "What ______ you do on the weekend?",
+    "do",
+    "does",
+    "are",
+    "is",
+    "助动词 do 用于第二人称。"
+   ],
+   [
+    "11",
+    "I have English, maths and art. ______ you?",
+    "What about",
+    "How are",
+    "How about is",
+    "What",
+    "What about you? 用于反问对方同样的问题。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "What ______ you have on Fridays?",
+    "answer": "do",
+    "explanation": "主语是 you，特殊疑问句 What do you have ...? 中使用 do。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u023",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "询问及描述课程安排",
+  "point": "询问及描述课程安排",
+  "objective": "依据开源题库整理的“询问及描述课程安排”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "What do you ______ on Saturdays?",
+    "answer": "do",
+    "explanation": "询问活动用 do。",
+    "id": "b1"
+   },
+   {
+    "prompt": "I have ______ and music. I like numbers.",
+    "answer": "maths",
+    "explanation": "numbers 表明是数学课。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u024",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "语法规则",
+  "point": "语法规则",
+  "objective": "依据开源题库整理的“语法规则”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "在句子 'He would like some soup.' 中，soup不能加s。",
+    "正确",
+    "错误",
+    "soup通常作为不可数名词使用。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u025",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "语音：字母组合ee和ea的发音",
+  "point": "语音：字母组合ee和ea的发音",
+  "objective": "依据开源题库整理的“语音：字母组合ee和ea的发音”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "单词 'beef' 和 'tea' 中划线部分发音相同。",
+    "正确",
+    "错误",
+    "beef 中的 ee 和 tea 中的 ea 都发长元音 /iː/。"
+   ],
+   [
+    "2",
+    "Which word has a different sound?",
+    "bread",
+    "feet",
+    "meet",
+    "tea",
+    "bread 中的 ea 发 /e/；feet、meet 和 tea 中划线部分都发 /iː/。"
+   ],
+   [
+    "3",
+    "单词 'bread' 中的 ea 发 /iː/。",
+    "错误",
+    "正确",
+    "bread 中的 ea 发 /e/，而不是 /iː/。"
+   ],
+   [
+    "4",
+    "Which word has the same vowel sound as 'eat'?",
+    "green",
+    "head",
+    "bread",
+    "ready",
+    "green 中的 ee 发 /iː/，与 eat 中的 ea 发音相同。"
+   ],
+   [
+    "5",
+    "单词 'head' 中 ea 的发音和 'read' 完全相同。",
+    "错误",
+    "正确",
+    "head 发 /e/，read 发 /i:/。"
+   ],
+   [
+    "6",
+    "Find the word with different sound for 'ea'.",
+    "healthy",
+    "eat",
+    "repeat",
+    "tea",
+    "healthy 中的 ea 发 /e/，其他发 /i:/。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "填入一个含有字母组合 ee，且 ee 发 /iː/ 的单词：I can ___ you.",
+    "answer": "see",
+    "explanation": "see 中的 ee 通常发长元音 /iː/。",
+    "id": "b1"
+   },
+   {
+    "prompt": "填入单词 tea：I like a cup of ___.",
+    "answer": "tea",
+    "explanation": "tea 中的 ea 发长元音 /iː/。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u026",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "频度副词often的用法",
+  "point": "频度副词often的用法",
+  "objective": "依据开源题库整理的“频度副词often的用法”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "I ______ play football on the weekend.",
+    "often",
+    "do",
+    "is",
+    "am",
+    "often 表示“经常”，放在实义动词 play 前面。"
+   ],
+   [
+    "2",
+    "选出 often 位置正确的句子。",
+    "She is often happy.",
+    "She often is happy.",
+    "Often she happy is.",
+    "She happy often is.",
+    "句中谓语是 be 动词 is，often 应放在 be 动词后面。"
+   ],
+   [
+    "3",
+    "句子 'I often watch TV' 中 often 的位置是正确的。",
+    "正确",
+    "错误",
+    "often 位于实义动词 watch 之前。"
+   ],
+   [
+    "4",
+    "Do you ______ wash your clothes?",
+    "often",
+    "is",
+    "be",
+    "am",
+    "放在动词前的频度副词。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "I ______ watch TV on Saturdays.",
+    "answer": "often",
+    "explanation": "often 表示“经常”，放在实义动词 watch 前面。",
+    "id": "b1"
+   },
+   {
+    "prompt": "We ______ go to the park after school.",
+    "answer": "often",
+    "explanation": "often 表示“经常”，放在实义动词 go 前面。",
+    "id": "b2"
+   },
+   {
+    "prompt": "My brother ______ helps me with my homework.",
+    "answer": "often",
+    "explanation": "often 表示“经常”，放在实义动词 help 前面。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u027",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "饮食名单",
+  "point": "饮食名单",
+  "objective": "依据开源题库整理的“饮食名单”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Tomatoes 翻译成中文是 '土豆'。",
+    "错误",
+    "正确",
+    "Tomatoes是西红柿，土豆是potatoes。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u028",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 2",
+  "unit": "饮食词汇",
+  "point": "饮食词汇",
+  "objective": "依据开源题库整理的“饮食词汇”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Today is Monday. We have _____ on Mondays.",
+    "beef",
+    "hot dogs",
+    "sweet",
+    "fresh",
+    "名词作宾语，beef最合适。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u029",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "句意理解",
+  "point": "句意理解",
+  "objective": "依据开源题库整理的“句意理解”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "The fish is too _____. Please give me some water.",
+    "salty",
+    "sweet",
+    "fresh",
+    "delicious",
+    "句子说鱼太咸了，所以需要水。salty 意为“咸的”。"
+   ],
+   [
+    "2",
+    "Lily gets up at half past six. This means Lily wakes up at 6:30 in the morning.",
+    "错误",
+    "正确",
+    "句子说莉莉六点半起床，意思是她早晨起床的时间是六点半。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "Tom likes dogs _____ they are friendly.（汤姆喜欢狗，因为它们很友好。）",
+    "answer": "because",
+    "explanation": "后半句说明了汤姆喜欢狗的原因，因此用 because（因为）连接。",
+    "id": "b1"
+   },
+   {
+    "prompt": "请写出句子的意思：The window is open.",
+    "answer": "窗户是开着的。",
+    "explanation": "The window 是“窗户”，is open 是“是开着的”。整句话描述窗户当前的状态。",
+    "id": "b2"
+   },
+   {
+    "prompt": "Where is her bag? Her bag is under the desk. 请用中文回答。",
+    "answer": "她的书包在桌子下面。",
+    "explanation": "Her bag 表示“她的书包”，under the desk 表示“在桌子下面”。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u030",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "名词复数",
+  "point": "名词复数",
+  "objective": "依据开源题库整理的“名词复数”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "I often eat some _____ for lunch.",
+    "potatoes",
+    "potatos",
+    "potato",
+    "a potato",
+    "potato 的复数形式是 potatoes，词尾加 es。some 后面可以接可数名词复数。"
+   ],
+   [
+    "2",
+    "There are three _____ on the desk.",
+    "books",
+    "book",
+    "bookes",
+    "a books",
+    "book 是一般情况，复数形式在词尾加 s，变为 books。"
+   ],
+   [
+    "3",
+    "The two _____ are sleeping.",
+    "babies",
+    "babys",
+    "babyes",
+    "baby",
+    "baby 以辅音字母加 y 结尾，变 y 为 i，再加 es，构成 babies。"
+   ],
+   [
+    "4",
+    "Many _____ stop near our school.",
+    "buses",
+    "buss",
+    "busses",
+    "bus",
+    "bus 以 s 结尾，复数形式加 es，变为 buses。"
+   ],
+   [
+    "5",
+    "The _____ are playing in the garden.",
+    "children",
+    "childs",
+    "childes",
+    "child",
+    "child 的复数形式是不规则变化 children，不能写成 childs。"
+   ],
+   [
+    "6",
+    "We saw two _____ on the farm.",
+    "sheep",
+    "sheeps",
+    "sheepes",
+    "a sheep",
+    "sheep 的单数和复数形式相同。句中的 two 表示两只，因此仍用 sheep。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u031",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "名词复数的变化规则",
+  "point": "名词复数的变化规则",
+  "objective": "依据开源题库整理的“名词复数的变化规则”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "选择child的正确复数形式。",
+    "children",
+    "childs",
+    "childes",
+    "childrens",
+    "child的复数是不规则变化，正确形式是children。"
+   ],
+   [
+    "2",
+    "判断正误：以-s、-x、-ch或-sh结尾的名词，变复数时通常加-es。",
+    "正确",
+    "错误",
+    "以-s、-x、-ch或-sh结尾的名词，变复数时通常加-es。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "将单词book变为复数：two ____.",
+    "answer": "books",
+    "explanation": "book不是特殊结尾的名词，变复数时通常直接加-s：book—books。",
+    "id": "b1"
+   },
+   {
+    "prompt": "将单词box变为复数：three ____.",
+    "answer": "boxes",
+    "explanation": "box以字母x结尾，变复数时通常加-es：box—boxes。",
+    "id": "b2"
+   },
+   {
+    "prompt": "将单词baby变为复数：two ____.",
+    "answer": "babies",
+    "explanation": "baby以辅音字母b加y结尾，变复数时去掉y，再加-ies：baby—babies。",
+    "id": "b3"
+   },
+   {
+    "prompt": "将单词toy变为复数：many ____.",
+    "answer": "toys",
+    "explanation": "toy中的y前面是元音字母o，因此直接加-s：toy—toys。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u032",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "味道形容词",
+  "point": "味道形容词",
+  "objective": "依据开源题库整理的“味道形容词”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "单词“sweet”的意思是“咸的”。",
+    "错误",
+    "正确",
+    "sweet 意为“甜的”，咸的通常说 salty。"
+   ],
+   [
+    "2",
+    "This tea is _____. I don't like it.",
+    "hot",
+    "fresh",
+    "delicious",
+    "healthy",
+    "hot 可以表示“热的”。结合“I don't like it”可理解为茶太烫了。"
+   ],
+   [
+    "3",
+    "The cake tastes very _____. I want another piece.",
+    "delicious",
+    "sour",
+    "hot",
+    "fresh",
+    "delicious 意为“美味的”，用来描述食物很好吃。"
+   ],
+   [
+    "4",
+    "In “This chili is hot,” what does “hot” mean?",
+    "辣的",
+    "热的",
+    "甜的",
+    "新鲜的",
+    "hot 除了表示“热的”，也可以表示“辣的”。在句子中，chili 通常指辣椒，因此 hot 表示“辣的”。"
+   ],
+   [
+    "5",
+    "'hot' 既可以表示热的，也可以表示辣的。",
+    "正确",
+    "错误",
+    "hot在食物语境下有这两个意思。"
+   ],
+   [
+    "6",
+    "The peppers are too _____. I need some water.",
+    "hot",
+    "sweet",
+    "fresh",
+    "delicious",
+    "辣椒（peppers）的特征是辣（hot）。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "The grapes are _____. They are not sweet.",
+    "answer": "sour",
+    "explanation": "sour 表示“酸的”。葡萄不甜时，可以用 sour 描述其味道。",
+    "id": "b1"
+   },
+   {
+    "prompt": "用 fresh 补全句子：The oranges are new and good to eat. _____",
+    "answer": "They are fresh.",
+    "explanation": "oranges 是复数名词，所以用 They are；fresh 表示“新鲜的”。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u033",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "常用句型",
+  "point": "常用句型",
+  "objective": "依据开源题库整理的“常用句型”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "连词成句，并补上标点：",
+    "answer": "What,would,you,like",
+    "explanation": "这是询问对方想要什么的常用句型：What would you like? 疑问词 What 放句首，后接 would you like。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u034",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "形容词词义",
+  "point": "形容词词义",
+  "objective": "依据开源题库整理的“形容词词义”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Ice cream is very _____. Children like it.",
+    "sweet",
+    "hot",
+    "salty",
+    "fresh",
+    "冰淇淋常见的味道是甜的，sweet 意为“甜的”。"
+   ],
+   [
+    "2",
+    "It is winter. The weather is very _____.",
+    "cold",
+    "warm",
+    "sweet",
+    "tall",
+    "冬天常常很冷，cold 意为“冷的”。"
+   ],
+   [
+    "3",
+    "Tom is taller than his little brother. Tom is _____.",
+    "tall",
+    "short",
+    "hungry",
+    "clean",
+    "句子说这名男孩比他的弟弟高，tall 意为“高的”。"
+   ],
+   [
+    "4",
+    "We walked for a long time. We want some water. We are _____.",
+    "thirsty",
+    "sleepy",
+    "angry",
+    "cold",
+    "走了很长时间后，人物感到口渴；thirsty 意为“口渴的”。"
+   ],
+   [
+    "5",
+    "Mum cleaned the room. Now it is _____.",
+    "clean",
+    "dirty",
+    "noisy",
+    "slow",
+    "打扫房间后，房间没有灰尘，说明它很干净；clean 意为“干净的”。"
+   ],
+   [
+    "6",
+    "There are many lovely flowers in the garden. It is _____.",
+    "beautiful",
+    "hungry",
+    "late",
+    "strong",
+    "句子说花园里的花很好看，beautiful 意为“美丽的”。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u035",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "核心词汇匹配",
+  "point": "核心词汇匹配",
+  "objective": "依据开源题库整理的“核心词汇匹配”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "healthy 的意思是什么？",
+    "健康的",
+    "美味的",
+    "新鲜的",
+    "渴的",
+    "Healthy 的意思是“健康的”，不是“新鲜的”。"
+   ],
+   [
+    "2",
+    "单词 chicken 的意思是什么？",
+    "鸡肉",
+    "牛肉",
+    "葡萄",
+    "洋葱",
+    "Chicken 的意思是“鸡肉”，不是牛肉、葡萄或洋葱。"
+   ],
+   [
+    "3",
+    "单词 carrots 的意思是什么？",
+    "胡萝卜",
+    "鱼肉",
+    "甜的",
+    "咸的",
+    "Carrots 的意思是“胡萝卜”，其他选项分别是“鱼肉”“甜的”和“咸的”。"
+   ],
+   [
+    "4",
+    "单词 milk 的意思是什么？",
+    "牛奶",
+    "西红柿",
+    "酸的",
+    "辣的",
+    "milk 的意思是“牛奶”。tomatoes 是“西红柿”，sour 是“酸的”，hot 描述食物时可以表示“辣的”。"
+   ],
+   [
+    "5",
+    "“hungry”是什么意思？",
+    "饿的",
+    "土豆",
+    "果汁",
+    "卷心菜",
+    "hungry 的意思是“饿的”，不是“土豆”或“果汁”。"
+   ],
+   [
+    "6",
+    "rice 的中文意思是什么？",
+    "米饭",
+    "茶",
+    "面包",
+    "面条",
+    "Rice 的意思是“米饭”，不是“面包”。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u036",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "特定名词形式",
+  "point": "特定名词形式",
+  "objective": "依据开源题库整理的“特定名词形式”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "He would like some _____ to drink.",
+    "water",
+    "waters",
+    "a water",
+    "some waters",
+    "water 表示水，是不可数名词；some 可修饰不可数名词，因此用 water，不加 -s，也不加 a。"
+   ],
+   [
+    "2",
+    "There is some _____ on the table.",
+    "bread",
+    "a bread",
+    "breads",
+    "a breads",
+    "bread 表示面包时通常是不可数名词，不能直接说 a bread。表示一块面包可说 a piece of bread。"
+   ],
+   [
+    "3",
+    "There are two _____ under the desk.",
+    "boxes",
+    "box",
+    "boxs",
+    "a box",
+    "box 是可数名词，变复数时通常在词尾加 -es，因此 two boxes 正确。"
+   ],
+   [
+    "4",
+    "We had _____ for dinner.",
+    "some chicken",
+    "a chicken",
+    "chickens",
+    "a chickens",
+    "句中表示晚餐吃的“鸡肉”，chicken 是不可数名词，因此用 some chicken。表示一只鸡时才说 a chicken。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "I have a _____ of trousers.",
+    "answer": "pair",
+    "explanation": "trousers 通常以复数形式出现，表示一条裤子时要用 a pair of trousers。",
+    "id": "b1"
+   },
+   {
+    "prompt": "The teacher gave us two _____ of information.",
+    "answer": "piece",
+    "explanation": "information 是不可数名词，不能直接说 two informations。表示两条信息时，可说 two pieces of information。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u037",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "表达饮食意愿与偏好",
+  "point": "表达饮食意愿与偏好",
+  "objective": "依据开源题库整理的“表达饮食意愿与偏好”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "判断正误：问句“Do you like fish?”的否定回答可以是“No, I’m not.”",
+    "错误",
+    "正确",
+    "Do you like...? 的否定回答是 No, I don’t.，不是 No, I’m not.。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "根据中文写句子：我想要一些牛奶。",
+    "answer": "I’d like some milk.",
+    "explanation": "表达“我想要……”可以用 I’d like + 名词。milk 是不可数名词，前面可用 some。",
+    "id": "b1"
+   },
+   {
+    "prompt": "填入合适的词：I’d like ___ (eat) an apple.",
+    "answer": "to eat",
+    "explanation": "would like 后接动作时，要用 would like to + 动词原形，因此填 to eat。",
+    "id": "b2"
+   },
+   {
+    "prompt": "根据中文写句子：我喜欢苹果。",
+    "answer": "I like apples.",
+    "explanation": "表达喜欢某种食物可用 I like + 食物名称。表示一般喜好时，食物名称常用复数形式 apples。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u038",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "语法：favourite",
+  "point": "语法：favourite",
+  "objective": "依据开源题库整理的“语法：favourite”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Beef is _____ favourite food.",
+    "my",
+    "me",
+    "I",
+    "mine",
+    "这里需要形容词性物主代词 my 来修饰名词 food。"
+   ],
+   [
+    "2",
+    "选出询问“你最喜欢什么颜色？”的正确句子。",
+    "What’s your favourite colour?",
+    "What favourite is your colour?",
+    "What your colour favourite?",
+    "What’s colour your favourite?",
+    "询问对方最喜欢的颜色，可以用“What’s your favourite colour?”"
+   ],
+   [
+    "3",
+    "选出正确表达“她最喜欢的动物是熊猫”的句子。",
+    "Her favourite animal is the panda.",
+    "She favourite animal are the panda.",
+    "Her favourite is animal the panda.",
+    "Hers favourite animal is the panda.",
+    "favourite 放在名词 animal 前；主语 Her favourite animal 是单数，所以用 is。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "English is my _____ subject.（最喜欢的）",
+    "answer": "favourite",
+    "explanation": "favourite 意为“最喜欢的”，可以放在名词 subject 前。",
+    "id": "b1"
+   },
+   {
+    "prompt": "My favourite food is rice. What’s _____?（你的最喜欢的食物）",
+    "answer": "mine",
+    "explanation": "空格后没有名词，应用名词性物主代词 mine。若后面有 food，则应说 my favourite food。",
+    "id": "b2"
+   },
+   {
+    "prompt": "用 favourite 补全句子：_____ _____ _____ is football.（我最喜欢的运动是足球。）",
+    "answer": "My favourite sport is football.",
+    "explanation": "用“My favourite + 名词 + is + 喜欢的事物”回答；favourite sport 是单数，因此用 is。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u039",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "语法：would like",
+  "point": "语法：would like",
+  "objective": "依据开源题库整理的“语法：would like”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "What _____ you like to drink?",
+    "would",
+    "do",
+    "are",
+    "is",
+    "询问“你想喝什么？”常用句型 What would you like to drink?"
+   ],
+   [
+    "2",
+    "判断正误：I would like some juice. 可以表示“我想要一些果汁。”",
+    "正确",
+    "错误",
+    "would like 表示“想要”，后接名词时不需要加 to。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "I would like _____ play football after school.",
+    "answer": "to",
+    "explanation": "表示“想做某事”时，would like 后接 to + 动词原形，因此填 to。",
+    "id": "b1"
+   },
+   {
+    "prompt": "I’m hungry. I’d like _____ (一些苹果).",
+    "answer": "some apples",
+    "explanation": "would like 后可以直接接名词。some apples 表示“一些苹果”，符合句意。",
+    "id": "b2"
+   },
+   {
+    "prompt": "连词成句：like / you / some milk / would / ?",
+    "answer": "Would you like some milk?",
+    "explanation": "“你想要一些牛奶吗？”用 Would you like + 名词?；some milk 表示“一些牛奶”。",
+    "id": "b3"
+   },
+   {
+    "prompt": "用 would like 改写句子：She wants to read a book.",
+    "answer": "She would like to read a book.",
+    "explanation": "“想做某事”用 would like to + 动词原形；主语是 She 时，would 不变，read 用原形。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u040",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "语音规律",
+  "point": "语音规律",
+  "objective": "依据开源题库整理的“语音规律”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "单词 'cow' 和 'now' 中 'ow' 的发音相同。",
+    "正确",
+    "错误",
+    "cow 和 now 中的 ow 都发 /aʊ/，所以这句话正确。"
+   ],
+   [
+    "2",
+    "单词 'snow' 和 'cow' 中 'ow' 的发音相同。",
+    "错误",
+    "正确",
+    "字母组合 ow 在 snow 中通常发 /oʊ/，而在 cow 中发 /aʊ/，所以发音不相同。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "补全单词：在 ship、shop、____ 中，字母组合 sh 都发 /ʃ/。可选单词：fish、sit。",
+    "answer": "fish",
+    "explanation": "ship 中的 sh 通常发 /ʃ/，fish 末尾的 sh 也发 /ʃ/。",
+    "id": "b1"
+   },
+   {
+    "prompt": "根据 eat 和 sea 中 ea 的发音，写一个 ea 发音相同的单词：____。",
+    "answer": "tea",
+    "explanation": "tea 中的 ea 发 /iː/，与 eat、sea 中 ea 的发音相同。",
+    "id": "b2"
+   },
+   {
+    "prompt": "读出单词 'bike' 和 'like'，其中字母 i 发 /aɪ/ 的次数是多少？",
+    "answer": "14",
+    "explanation": "bike 的 i 发长音 /aɪ/，如 five；like 的 i 也发 /aɪ/。因此两处都发 /aɪ/，共 2 处，不是 14；本题答案应为“2”。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u041",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "语音辨析",
+  "point": "语音辨析",
+  "objective": "依据开源题库整理的“语音辨析”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Which word has a different sound for 'ow'?",
+    "snow",
+    "flower",
+    "down",
+    "how",
+    "snow中的ow读/əʊ/，flower、down和how中的ow读/aʊ/，所以snow的发音不同。"
+   ],
+   [
+    "2",
+    "Which word has a different sound for the letter 'a'?",
+    "cake",
+    "cat",
+    "map",
+    "bag",
+    "cake中的a读/eɪ/；cat、map和bag中的a读/æ/。"
+   ],
+   [
+    "3",
+    "Which word has a different vowel sound?",
+    "sheep",
+    "bread",
+    "head",
+    "ready",
+    "sheep中的ee读长音/iː/；bread、head和ready中的ea读/e/。"
+   ],
+   [
+    "4",
+    "Which word has a different sound for 'th'?",
+    "three",
+    "this",
+    "that",
+    "there",
+    "three中的th读清辅音/θ/；this、that和there中的th读浊辅音/ð/。"
+   ],
+   [
+    "5",
+    "Which word has a different sound for 'oo'?",
+    "book",
+    "moon",
+    "food",
+    "school",
+    "book中的oo读/ʊ/；moon、food和school中的oo读/uː/。"
+   ],
+   [
+    "6",
+    "True or false: The letters “gh” are silent in the word “night”. Answer: True.",
+    "正确",
+    "错误",
+    "night 中的 gh 通常不发音，单词读作 /naɪt/，所以该判断正确。"
+   ],
+   [
+    "7",
+    "'slow' 和 'yellow' 中 'ow' 的读音相同。",
+    "正确",
+    "错误",
+    "都发 /əʊ/。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u042",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "语音：字母组合ow的发音规律",
+  "point": "语音：字母组合ow的发音规律",
+  "objective": "依据开源题库整理的“语音：字母组合ow的发音规律”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "判断：how和snow中的ow发音不同。",
+    "正确",
+    "错误",
+    "how中的ow通常发/aʊ/，snow中的ow通常发/əʊ/（美式英语常读/oʊ/），两者发音不同。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "填空：brown中的字母组合ow通常发音为______。",
+    "answer": "/aʊ/",
+    "explanation": "brown中的ow发/aʊ/，与cow、down中的ow发音相同。",
+    "id": "b1"
+   },
+   {
+    "prompt": "从下面的单词中找出ow发/əʊ/（美式英语常读/oʊ/）的单词：how、snow、town、cow。",
+    "answer": "snow",
+    "explanation": "snow中的ow发/əʊ/（美式英语常读/oʊ/）；how、town和cow中的ow发/aʊ/。",
+    "id": "b2"
+   },
+   {
+    "prompt": "写出下列单词中ow的常见读音：1. now；2. window。",
+    "answer": "1. /aʊ/；2. /əʊ/（美式英语常读/oʊ/）",
+    "explanation": "now中的ow发/aʊ/，而window中的ow发/əʊ/（美式英语常读/oʊ/）。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u043",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "饮食偏好表达",
+  "point": "饮食偏好表达",
+  "objective": "依据开源题库整理的“饮食偏好表达”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "My favourite food is onions. 这句话表达的是我最喜欢的食物是洋葱。",
+    "正确",
+    "错误",
+    "favourite 意为“最喜欢的”，所以这句话表示“我最喜欢的食物是洋葱”。"
+   ],
+   [
+    "2",
+    "—What's your favourite drink? —_____.",
+    "Milk",
+    "Bread",
+    "Cakes",
+    "Apples",
+    "问题询问最喜欢的饮料，Milk（牛奶）是饮料；其他选项都是食物。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "—What's your _____ food? —Carrots.",
+    "answer": "favourite",
+    "explanation": "询问最喜欢的食物用“What’s your favourite food?”",
+    "id": "b1"
+   },
+   {
+    "prompt": "根据答句补全问句：—__________? —My favourite food is noodles.",
+    "answer": "What’s your favourite food?",
+    "explanation": "询问对方最喜欢的食物，可以说“What’s your favourite food?”",
+    "id": "b2"
+   },
+   {
+    "prompt": "用 juice 补全句子：My favourite drink is _____.",
+    "answer": "My favourite drink is juice.",
+    "explanation": "回答最喜欢的饮料，可以用“My favourite drink is …”句型。",
+    "id": "b3"
+   },
+   {
+    "prompt": "把“我喜欢苹果。”翻译成英语。",
+    "answer": "I like apples.",
+    "explanation": "“I like …”可以表达“我喜欢……”，apples 是苹果。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u044",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "饮食名词",
+  "point": "饮食名词",
+  "objective": "依据开源题库整理的“饮食名词”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "判断正误：We can say “a rice” to mean “一碗米饭”。",
+    "错误",
+    "正确",
+    "rice 通常作不可数名词，不能直接说 a rice。可以说 some rice 或 a bowl of rice。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "I'd like a chicken _____ for lunch.",
+    "answer": "sandwich",
+    "explanation": "chicken sandwich 表示“鸡肉三明治”，sandwich 是饮食名词。",
+    "id": "b1"
+   },
+   {
+    "prompt": "I'd like some _____ for breakfast.",
+    "answer": "bread",
+    "explanation": "bread 意为“面包”，句意是“早餐我想吃一些面包”。表示一些面包可用 some bread。",
+    "id": "b2"
+   },
+   {
+    "prompt": "I drink a glass of _____ every morning.",
+    "answer": "milk",
+    "explanation": "milk 意为“牛奶”，通常作不可数名词，可以说 some milk。",
+    "id": "b3"
+   },
+   {
+    "prompt": "There are two _____ on the plate. (egg)",
+    "answer": "eggs",
+    "explanation": "egg 是可数名词；句中 two 表示两个，因此要用复数 eggs。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u045",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "饮食名词与味道形容词",
+  "point": "饮食名词与味道形容词",
+  "objective": "依据开源题库整理的“饮食名词与味道形容词”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Which word is a food noun?",
+    "A. apple",
+    "B. sweet",
+    "C. sour",
+    "D. salty",
+    "Apple表示“苹果”，是饮食名词；sweet表示“甜的”，是味道形容词。"
+   ],
+   [
+    "2",
+    "“Sweet” means “甜的”.",
+    "正确",
+    "错误",
+    "Sweet意为“甜的”，可以用来描述蛋糕的味道。"
+   ],
+   [
+    "3",
+    "The soup ______ salty.（汤尝起来是咸的。）",
+    "B. salty",
+    "A. sweet",
+    "C. sour",
+    "D. bitter",
+    "Salty意为“咸的”。句子主语The soup是单数，taste需要加-s，组成tastes salty。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "A lemon tastes ______.（柠檬尝起来是酸的。）",
+    "answer": "sour",
+    "explanation": "Lemon通常味道很酸，sour意为“酸的”。",
+    "id": "b1"
+   },
+   {
+    "prompt": "连词成句：sweet / apples / taste / The",
+    "answer": "The apples taste sweet.",
+    "explanation": "可用“The + 食物 + taste + 形容词”描述味道。Apples是复数，所以用taste，不加-s。",
+    "id": "b2"
+   },
+   {
+    "prompt": "填入合适的味道形容词：The milk tastes ______.（这牛奶尝起来是苦的。）",
+    "answer": "bitter",
+    "explanation": "Bitter意为“苦的”。Milk（牛奶）和bitter搭配，表示牛奶尝起来是苦的。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u046",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
   "unit": "饮食名词词汇",
   "point": "饮食名词词汇",
   "objective": "依据开源题库整理的“饮食名词词汇”专项练习。",
@@ -582,11 +2506,114 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u008",
+  "id": "kb-cc-en-5f-u047",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "饮食意愿",
+  "point": "饮食意愿",
+  "objective": "依据开源题库整理的“饮食意愿”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "I'd like... 是 I would like... 的缩写形式。",
+    "正确",
+    "错误",
+    "这是标准的缩写规则。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "What _____ you like to eat?",
+    "answer": "would",
+    "explanation": "询问对方想吃什么的常用句型是“What would you like to eat?”",
+    "id": "b1"
+   },
+   {
+    "prompt": "—What would you like to eat? —_____ some noodles, please.",
+    "answer": "I’d like",
+    "explanation": "表示“我想要……”可用“I’d like…”，I’d是I would的缩写。",
+    "id": "b2"
+   },
+   {
+    "prompt": "_____ you like some bread?",
+    "answer": "Would",
+    "explanation": "询问对方是否想要某种食物，用“Would you like…?”；句首首字母大写。",
+    "id": "b3"
+   },
+   {
+    "prompt": "“Would you like some milk?”“_____” （接受牛奶）",
+    "answer": "Yes, please.",
+    "explanation": "接受对方提供的食物时，可以礼貌地回答“Yes, please.”",
+    "id": "b4"
+   },
+   {
+    "prompt": "“Would you like some cake?”“_____” （礼貌拒绝）",
+    "answer": "No, thank you.",
+    "explanation": "礼貌地拒绝食物时，可以说“No, thank you.”",
+    "id": "b5"
+   },
+   {
+    "prompt": "根据答句补全问句：—_____? —I’d like some rice.",
+    "answer": "What would you like to eat?",
+    "explanation": "询问对方想吃什么，可用“What would you like to eat?”",
+    "id": "b6"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u048",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 3",
+  "unit": "饮食意愿表达",
+  "point": "饮食意愿表达",
+  "objective": "依据开源题库整理的“饮食意愿表达”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "What would you like to eat? 是询问别人想喝什么。",
+    "错误",
+    "正确",
+    "eat 是“吃”，drink 是“喝”。What would you like to eat? 是询问对方想吃什么。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "补全句子：What would you like to eat? — ______",
+    "answer": "I'd like some apples.",
+    "explanation": "I'd like 是 I would like 的缩写，表示“我想要”；apples 是“苹果”。",
+    "id": "b1"
+   },
+   {
+    "prompt": "填空：What would you like to ______? — I'd like some juice.",
+    "answer": "drink",
+    "explanation": "juice 是果汁，是饮料；询问想喝什么要用 What would you like to drink?",
+    "id": "b2"
+   },
+   {
+    "prompt": "用英语写出“你想吃什么？”。",
+    "answer": "What would you like to eat?",
+    "explanation": "“你想吃什么？”可以表达为 What would you like to eat?。",
+    "id": "b3"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u049",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 4",
   "unit": "个人能力动词短语",
   "point": "个人能力动词短语",
   "objective": "依据开源题库整理的“个人能力动词短语”专项练习。",
@@ -696,11 +2723,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u009",
+  "id": "kb-cc-en-5f-u050",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 4",
   "unit": "个人能力动词短语",
   "point": "个人能力动词短语",
   "objective": "依据开源题库整理的“个人能力动词短语”专项练习。",
@@ -815,11 +2843,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u010",
+  "id": "kb-cc-en-5f-u051",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 4",
   "unit": "个人能力动词短语",
   "point": "个人能力动词短语",
   "objective": "依据开源题库整理的“个人能力动词短语”专项练习。",
@@ -901,11 +2930,390 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u011",
+  "id": "kb-cc-en-5f-u052",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 4",
+  "unit": "乐器与球类运动的冠词规则",
+  "point": "乐器与球类运动的冠词规则",
+  "objective": "依据开源题库整理的“乐器与球类运动的冠词规则”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "玩足球应该说 'play the football'。",
+    "错误",
+    "正确",
+    "表示进行足球运动时，football 前不加 the，应说 play football。"
+   ],
+   [
+    "2",
+    "Chen Jie can play _____ pipa.",
+    "the",
+    "a",
+    "an",
+    "/",
+    "演奏乐器时，乐器名称前通常加 the，所以说 play the pipa。"
+   ],
+   [
+    "3",
+    "He can play _____ basketball and play _____ erhu.",
+    "/; the",
+    "the; /",
+    "the; the",
+    "/; /",
+    "basketball 表示球类运动，前面不加冠词；erhu 是乐器，前面通常加 the。"
+   ],
+   [
+    "4",
+    "弹钢琴是 'play piano'，打篮球是 'play basketball'。",
+    "错误",
+    "正确",
+    "乐器piano前面必须加the。"
+   ],
+   [
+    "5",
+    "I like music. I can play _____ piano, but I can't play _____ ping-pong.",
+    "the; /",
+    "/; the",
+    "the; the",
+    "/; /",
+    "乐器前有the，球类前无the。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "Sarah can play _____ piano.",
+    "answer": "the",
+    "explanation": "piano 是乐器，演奏乐器时通常在名称前加 the。",
+    "id": "b1"
+   },
+   {
+    "prompt": "We play _____ tennis after school.",
+    "answer": "/",
+    "explanation": "tennis 表示球类运动，play 后直接接运动名称，不加冠词。",
+    "id": "b2"
+   },
+   {
+    "prompt": "My brother can play _____ guitar.",
+    "answer": "the",
+    "explanation": "guitar 是乐器，表示演奏吉他时通常说 play the guitar。",
+    "id": "b3"
+   },
+   {
+    "prompt": "I often play _____ football with my friends.",
+    "answer": "play",
+    "explanation": "根据题干，这里缺动词play。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u053",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 4",
+  "unit": "情态动词can的肯否定用法",
+  "point": "情态动词can的肯否定用法",
+  "objective": "依据开源题库整理的“情态动词can的肯否定用法”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "句子 'I can sing, but I can't dance.' 表达了能力的转折。",
+    "正确",
+    "错误",
+    "but连接两个分句，表示我会唱歌但是不会跳舞。"
+   ],
+   [
+    "2",
+    "-Can you swim? -______.",
+    "Yes, I can",
+    "Yes, I can't",
+    "No, I can",
+    "No, I do",
+    "Can you引导的一般疑问句，肯定回答用Yes, I can."
+   ],
+   [
+    "3",
+    "I can't play ping-pong, _____ I can play football.",
+    "but",
+    "and",
+    "too",
+    "or",
+    "前后属于转折关系，使用but连接。"
+   ],
+   [
+    "4",
+    "Can you speak Chinese? 意思是你不能说汉语吗？",
+    "错误",
+    "正确",
+    "这是一个肯定形式的一般疑问句，意思是‘你会说汉语吗？’。"
+   ],
+   [
+    "5",
+    "He can plays the pipa.",
+    "错误",
+    "正确",
+    "不管主语是否为第三人称单数，can后面的动词都必须用原形。"
+   ],
+   [
+    "6",
+    "Oliver can't play football, _____ he can do some kung fu.",
+    "but",
+    "and",
+    "so",
+    "or",
+    "表示转折关系用but。"
+   ],
+   [
+    "7",
+    "-What can you do?  -_____.",
+    "I can dance",
+    "I am helpful",
+    "You can dance",
+    "I like dancing",
+    "针对What can you do的回答，应使用I can..."
+   ],
+   [
+    "8",
+    "-Can you do any kung fu? -_____.",
+    "No, I can't",
+    "Yes, I do",
+    "No, I can",
+    "Yes, I can't",
+    "否定回答用No, I can't."
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "What _____ you do for the party?",
+    "answer": "can",
+    "explanation": "询问对方能做什么，使用情态动词can。",
+    "id": "b1"
+   },
+   {
+    "prompt": "I _____ (不能) speak English.",
+    "answer": "can't",
+    "explanation": "不能是can not的缩写can't。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u054",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 4",
+  "unit": "语音：字母组合oo的发音辨析",
+  "point": "语音：字母组合oo的发音辨析",
+  "objective": "依据开源题库整理的“语音：字母组合oo的发音辨析”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "单词 'cook' 和 'cool' 中的 'oo' 发音相同。",
+    "错误",
+    "正确",
+    "cook 中的 oo 发短音 /ʊ/，cool 中的 oo 发长音 /uː/，两者不同。"
+   ],
+   [
+    "2",
+    "Which word has the same 'oo' sound as 'food'?",
+    "moon",
+    "good",
+    "cook",
+    "look",
+    "moon 中的 oo 发长音 /uː/，与 food 和 zoo 中的 oo 发音相同。"
+   ],
+   [
+    "3",
+    "判断正误：单词“zoo”中的“oo”发短音 /ʊ/。",
+    "错误",
+    "正确",
+    "“zoo”中的字母组合 oo 发长音 /uː/，不是短音 /ʊ/，所以判断为错误。"
+   ],
+   [
+    "4",
+    "'food' 中的 'oo' 发音和 'cool' 是一样的。",
+    "正确",
+    "错误",
+    "两个单词中的oo都发长音/u:/。"
+   ],
+   [
+    "5",
+    "Which word has a different sound for 'oo' than 'foot'?",
+    "cool",
+    "good",
+    "look",
+    "cook",
+    "foot, good, look, cook均发/ʊ/，而cool发/u:/。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "look 中的字母组合 oo 通常发____音。",
+    "answer": "/ʊ/",
+    "explanation": "look 中的 oo 发短音 /ʊ/，与 book、cook 中的 oo 发音相同。",
+    "id": "b1"
+   },
+   {
+    "prompt": "The opposite(反义词) of 'bad' is g_____.",
+    "answer": "good",
+    "explanation": "bad的反义词是good。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u055",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
+  "unit": "There be 句型的单复数运用",
+  "point": "There be 句型的单复数运用",
+  "objective": "依据开源题库整理的“There be 句型的单复数运用”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "句子 “There is a water bottle.” 语法是正确的。",
+    "正确",
+    "错误",
+    "a water bottle 是单数可数名词，因此用 There is。"
+   ],
+   [
+    "2",
+    "描述有很多书时，应说 “There is many books.”",
+    "错误",
+    "正确",
+    "books 是可数名词复数，应说 “There are many books.”"
+   ],
+   [
+    "3",
+    "There ______ a big bed and two photos in my room.",
+    "is",
+    "am",
+    "are",
+    "be",
+    "a big bed 是紧跟在 be 动词后的单数名词；并列名词通常遵循就近原则，因此用 is。"
+   ],
+   [
+    "4",
+    "There are some ______ in the water.",
+    "fish",
+    "bird",
+    "egg",
+    "apple",
+    "some 后可接可数名词复数。fish 的单复数形式通常相同，因此这里用 fish；句中的 are 也表明所指为多条鱼。"
+   ],
+   [
+    "5",
+    "Look! There ______ so many pictures on the wall.",
+    "are",
+    "is",
+    "be",
+    "am",
+    "pictures 是可数名词复数，因此用 are。"
+   ],
+   [
+    "6",
+    "There are some bikes in the park.",
+    "正确",
+    "错误",
+    "some bikes 为复数，使用 are 正确。"
+   ],
+   [
+    "7",
+    "'There are a bed and a chair.' 语法是正确的。",
+    "错误",
+    "正确",
+    "There be 就近原则，靠近 be 的是 a bed，应用 is。"
+   ],
+   [
+    "8",
+    "There ______ so many plants here.",
+    "are",
+    "am",
+    "is",
+    "be",
+    "plants 为复数，用 are。"
+   ],
+   [
+    "9",
+    "______ any students in the classroom?",
+    "Are there",
+    "Is there",
+    "There is",
+    "There are",
+    "任何句型变疑问，be 提前。students 是复数，用 Are there。"
+   ],
+   [
+    "10",
+    "- Is there a garden in the park? - ______.",
+    "Yes, there is",
+    "Yes, there are",
+    "No, there is",
+    "No, there are",
+    "Is there 的回答用 Yes, there is 或 No, there isn't。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "There ______ many plants in the garden.",
+    "answer": "are",
+    "explanation": "many plants 中 plants 是可数名词复数，所以填 are。",
+    "id": "b1"
+   },
+   {
+    "prompt": "连词成句：[a, big, There, bed, is]",
+    "answer": "There is a big bed.",
+    "explanation": "按 There + be 动词 + 名词的顺序排列。a big bed 是单数，因此用 is。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u056",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
+  "unit": "There be 句型的单复数运用",
+  "point": "There be 句型的单复数运用",
+  "objective": "依据开源题库整理的“There be 句型的单复数运用”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "There ______ a ruler and two pens on the desk.",
+    "answer": "is",
+    "explanation": "就近原则，ruler 是单数。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u057",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
   "unit": "家居用品词汇与方位介词",
   "point": "家居用品词汇与方位介词",
   "objective": "依据开源题库整理的“家居用品词汇与方位介词”专项练习。",
@@ -1006,11 +3414,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u012",
+  "id": "kb-cc-en-5f-u058",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
   "unit": "家居用品词汇与方位介词",
   "point": "家居用品词汇与方位介词",
   "objective": "依据开源题库整理的“家居用品词汇与方位介词”专项练习。",
@@ -1120,11 +3529,361 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u013",
+  "id": "kb-cc-en-5f-u059",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
+  "unit": "空间位置的综合描述",
+  "point": "空间位置的综合描述",
+  "objective": "依据开源题库整理的“空间位置的综合描述”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "The ball is ______ the dog and the cat.",
+    "between",
+    "on",
+    "above",
+    "in",
+    "表示球在狗和猫这两个参照物之间，用 between；结构为 between A and B。"
+   ],
+   [
+    "2",
+    "The schoolbag is ______ the chair.（书包在椅子后面。）",
+    "behind",
+    "between",
+    "above",
+    "in",
+    "behind 表示“在……后面”，句意为书包在椅子后面。"
+   ],
+   [
+    "3",
+    "The bike is ______ the house.（自行车在房子前面。）",
+    "in front of",
+    "beside",
+    "behind",
+    "between",
+    "in front of 表示“在……前面”，句意为自行车在房子前面。"
+   ],
+   [
+    "4",
+    "The computer is ______ the desk.",
+    "on",
+    "in",
+    "under",
+    "above",
+    "电脑放在桌子上，常用 on。"
+   ],
+   [
+    "5",
+    "There is a tree ______ the house.",
+    "in front of",
+    "on",
+    "between",
+    "under",
+    "逻辑上房前有树最合理。"
+   ],
+   [
+    "6",
+    "Match the furniture words.「clock」应连接哪一项？",
+    "钟",
+    "水瓶",
+    "自行车",
+    "植物",
+    "基本的家居/生活用品辨析。"
+   ],
+   [
+    "7",
+    "Match the furniture words.「plant」应连接哪一项？",
+    "植物",
+    "水瓶",
+    "自行车",
+    "钟",
+    "基本的家居/生活用品辨析。"
+   ],
+   [
+    "8",
+    "Match the furniture words.「water bottle」应连接哪一项？",
+    "水瓶",
+    "自行车",
+    "钟",
+    "植物",
+    "基本的家居/生活用品辨析。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "连词成句：[The, is, plant, beside, clock, the]",
+    "answer": "The plant is beside the clock.",
+    "explanation": "连词成句时按“物品 + is + 方位介词 + 参照物”的语序排列：The plant is beside the clock.",
+    "id": "b1"
+   },
+   {
+    "prompt": "连词成句：[the, cat, is, on, the, box]",
+    "answer": "The cat is on the box.",
+    "explanation": "表示猫在盒子上面，使用 on；句子按“物品 + is + 方位介词短语 + 参照物”组织。",
+    "id": "b2"
+   },
+   {
+    "prompt": "根据中文写句子：台灯在书桌上方。（lamp, above, desk）",
+    "answer": "The lamp is above the desk.",
+    "explanation": "above 表示“在……上方”，常用于描述物体位于另一物体上方但不强调接触。",
+    "id": "b3"
+   },
+   {
+    "prompt": "There are ______ (许多) books on the shelf.",
+    "answer": "many",
+    "explanation": "修饰复数 books 可用 many。",
+    "id": "b4"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u060",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
+  "unit": "空间位置的综合描述",
+  "point": "空间位置的综合描述",
+  "objective": "依据开源题库整理的“空间位置的综合描述”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Match the furniture words.「bike」应连接哪一项？",
+    "自行车",
+    "水瓶",
+    "钟",
+    "植物",
+    "基本的家居/生活用品辨析。"
+   ]
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u061",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 5",
+  "unit": "语音：字母组合ai和ay的发音",
+  "point": "语音：字母组合ai和ay的发音",
+  "objective": "依据开源题库整理的“语音：字母组合ai和ay的发音”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "单词 rainy 和 Monday 中的字母组合发音相同。",
+    "正确",
+    "错误",
+    "rainy 中的 ai 和 Monday 中的 ay 都发 /eɪ/。"
+   ],
+   [
+    "2",
+    "Which word has a different vowel sound?（哪个单词的元音发音不同？）",
+    "bad",
+    "rain",
+    "wait",
+    "day",
+    "rain、wait 和 day 中的 ai 或 ay 发 /eɪ/；bad 中的 a 发 /æ/。"
+   ],
+   [
+    "3",
+    "下列哪个单词中的字母组合 ay 位于单词末尾，并发 /eɪ/？",
+    "day",
+    "rain",
+    "wait",
+    "say",
+    "rain 和 wait 中的 ai、day 和 say 中的 ay 在这些常见单词里都发 /eɪ/。只有 day 的字母组合 ay 位于单词末尾，因此选 A。"
+   ],
+   [
+    "4",
+    "train 和 play 中的 ai 与 ay 都发 /eɪ/。",
+    "正确",
+    "错误",
+    "ai 常见于单词中间，例如 train；ay 常见于单词末尾，例如 play。两者在这些词中都发 /eɪ/。"
+   ],
+   [
+    "5",
+    "'play' 和 'paint' 中画线部分的发音是一样的。",
+    "正确",
+    "错误",
+    "ay 和 ai 都在这两个词中发 /eɪ/。"
+   ],
+   [
+    "6",
+    "It's a ______ day. Let's stay at home and ______.",
+    "rainy, play",
+    "rain, play",
+    "rainy, playing",
+    "raining, play",
+    "形容词 rainy 修饰 day，动词原形 play 跟在 let's 后。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "rain 中的字母组合 ai 通常发什么音？",
+    "answer": "/eɪ/",
+    "explanation": "在常见单词 rain 中，字母组合 ai 通常发 /eɪ/。",
+    "id": "b1"
+   },
+   {
+    "prompt": "填入字母组合：d___（天），使单词发音中包含 /eɪ/。",
+    "answer": "ay",
+    "explanation": "day 末尾的 ay 通常发 /eɪ/，如 day、say。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u062",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 6",
+  "unit": "There be 句型的一般疑问句",
+  "point": "There be 句型的一般疑问句",
+  "objective": "依据开源题库整理的“There be 句型的一般疑问句”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [
+   [
+    "1",
+    "Are there any rivers? 的否定回答可以是 No, there aren't.",
+    "正确",
+    "错误",
+    "Are there 开头的问句询问复数名词，否定回答为 No, there aren't."
+   ],
+   [
+    "2",
+    "—Is there a river in the park? —_____",
+    "Yes, there is.",
+    "Yes, there are.",
+    "No, there is.",
+    "No, it isn't.",
+    "问句以 Is there 开头，主语是单数 a river，因此肯定回答用 Yes, there is."
+   ],
+   [
+    "3",
+    "—Are there any people here? —No, _____.",
+    "there aren't",
+    "there is",
+    "there are",
+    "it isn't",
+    "问句中的 people 表示复数，否定回答用 No, there aren't."
+   ],
+   [
+    "4",
+    "_____ there an apple on the table?",
+    "Is",
+    "Am",
+    "Are",
+    "Be",
+    "a/an apple 是单数名词短语，因此一般疑问句用 Is there。"
+   ],
+   [
+    "5",
+    "Is there a forest? 的答语可以是 No, there is.",
+    "错误",
+    "正确",
+    "No后面应该接否定形式 isn't。"
+   ],
+   [
+    "6",
+    "Are there any hills? 问的是这里有没有一些小山。",
+    "正确",
+    "错误",
+    "Are there any...用于询问复数主语的存在性。"
+   ],
+   [
+    "7",
+    "—Are there any pandas in the mountains? —_____",
+    "Yes, there are.",
+    "Yes, they are.",
+    "No, there is.",
+    "No, they aren't.",
+    "Are there的答语中主语必须是there。"
+   ],
+   [
+    "8",
+    "—_____ there a restaurant in the nature park? —No, there isn't.",
+    "Is",
+    "Are",
+    "Am",
+    "Be",
+    "根据答语isn't确定问句用Is。"
+   ],
+   [
+    "9",
+    "—Are there any ducks on the lake? —Yes, _____.",
+    "there are",
+    "there is",
+    "they are",
+    "it is",
+    "复数肯定回答使用Yes, there are."
+   ],
+   [
+    "10",
+    "_____ there many trees in the forest?",
+    "Are",
+    "Is",
+    "Am",
+    "Be",
+    "trees是复数名词，用Are there。"
+   ]
+  ],
+  "fill": [
+   {
+    "prompt": "___ there a lake in the forest?",
+    "answer": "is",
+    "explanation": "a lake 是单数名词短语，一般疑问句用 Is there。",
+    "id": "b1"
+   },
+   {
+    "prompt": "将下列单词连成句子（注意大小写和标点）：",
+    "answer": "Is there a lake?",
+    "explanation": "把 Is 放在 there 前面，再接单数名词短语 a lake 和问号。",
+    "id": "b2"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u063",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 6",
+  "unit": "There be 句型的一般疑问句",
+  "point": "There be 句型的一般疑问句",
+  "objective": "依据开源题库整理的“There be 句型的一般疑问句”专项练习。",
+  "example": "完成本站题目并阅读解析即可继续前进。",
+  "source": "https://github.com/wuwangzhang1216/congcong-school",
+  "practice": [],
+  "fill": [
+   {
+    "prompt": "___ there a bird in the tree?",
+    "answer": "is",
+    "explanation": "单数一般疑问句。",
+    "id": "b1"
+   }
+  ]
+ },
+ {
+  "id": "kb-cc-en-5f-u064",
+  "grade": "五年级",
+  "subject": "英语",
+  "term": "上册",
+  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 6",
   "unit": "自然景观类词汇",
   "point": "自然景观类词汇",
   "objective": "依据开源题库整理的“自然景观类词汇”专项练习。",
@@ -1226,11 +3985,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u014",
+  "id": "kb-cc-en-5f-u065",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 6",
   "unit": "自然景观类词汇",
   "point": "自然景观类词汇",
   "objective": "依据开源题库整理的“自然景观类词汇”专项练习。",
@@ -1344,11 +4104,12 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u015",
+  "id": "kb-cc-en-5f-u066",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 6",
   "unit": "自然景观类词汇",
   "point": "自然景观类词汇",
   "objective": "依据开源题库整理的“自然景观类词汇”专项练习。",
@@ -1376,575 +4137,89 @@
   ]
  },
  {
-  "id": "kb-cc-en-5f-u016",
+  "id": "kb-cc-en-5f-u067",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
-  "unit": "味道形容词",
-  "point": "味道形容词",
-  "objective": "依据开源题库整理的“味道形容词”专项练习。",
+  "chapter": "人教PEP·Unit 6",
+  "unit": "语音：字母组合ou的发音规律",
+  "point": "语音：字母组合ou的发音规律",
+  "objective": "依据开源题库整理的“语音：字母组合ou的发音规律”专项练习。",
   "example": "完成本站题目并阅读解析即可继续前进。",
   "source": "https://github.com/wuwangzhang1216/congcong-school",
   "practice": [
    [
     "1",
-    "单词“sweet”的意思是“咸的”。",
-    "错误",
+    "单词 house 和 mouse 中字母组合 ou 的发音是一样的。",
     "正确",
-    "sweet 意为“甜的”，咸的通常说 salty。"
+    "错误",
+    "house 和 mouse 中的 ou 都发 /aʊ/。"
    ],
    [
     "2",
-    "This tea is _____. I don't like it.",
-    "hot",
-    "fresh",
-    "delicious",
-    "healthy",
-    "hot 可以表示“热的”。结合“I don't like it”可理解为茶太烫了。"
+    "Which word has the same sound as “sound”?",
+    "count",
+    "young",
+    "soup",
+    "touch",
+    "sound 和 count 中的 ou 都发 /aʊ/；young 和 touch 中发 /ʌ/，soup 中发 /uː/。"
    ],
    [
     "3",
-    "The cake tastes very _____. I want another piece.",
-    "delicious",
-    "sour",
-    "hot",
-    "fresh",
-    "delicious 意为“美味的”，用来描述食物很好吃。"
+    "Which word has the same sound as “house”?",
+    "mouse",
+    "young",
+    "soup",
+    "touch",
+    "mouse 中的 ou 发 /aʊ/，与 house 中的 ou 发音相同。"
    ],
    [
     "4",
-    "In “This chili is hot,” what does “hot” mean?",
-    "辣的",
-    "热的",
-    "甜的",
-    "新鲜的",
-    "hot 除了表示“热的”，也可以表示“辣的”。在句子中，chili 通常指辣椒，因此 hot 表示“辣的”。"
+    "单词 soup 和 house 中字母组合 ou 的发音相同。",
+    "错误",
+    "正确",
+    "soup 中的 ou 发 /uː/，而 house 中的 ou 发 /aʊ/，两者不同。"
    ],
    [
     "5",
-    "'hot' 既可以表示热的，也可以表示辣的。",
+    "'ground' 中字母组合 'ou' 的发音和 'mouth' 是一样的。",
     "正确",
     "错误",
-    "hot在食物语境下有这两个意思。"
+    "都发/aʊ/。"
    ],
    [
     "6",
-    "The peppers are too _____. I need some water.",
-    "hot",
-    "sweet",
-    "fresh",
-    "delicious",
-    "辣椒（peppers）的特征是辣（hot）。"
+    "Which word is DIFFERENT from the others in the sound of 'ou'?",
+    "soup",
+    "mouse",
+    "cloud",
+    "mountain",
+    "soup中ou发/uː/，其他发/aʊ/。"
    ]
   ],
   "fill": [
    {
-    "prompt": "The grapes are _____. They are not sweet.",
-    "answer": "sour",
-    "explanation": "sour 表示“酸的”。葡萄不甜时，可以用 sour 描述其味道。",
+    "prompt": "In the word “young”, ou is pronounced ______.",
+    "answer": "/ʌ/",
+    "explanation": "young 中的 ou 发 /ʌ/，例如 touch 中的 ou 也发这个音。",
     "id": "b1"
    },
    {
-    "prompt": "用 fresh 补全句子：The oranges are new and good to eat. _____",
-    "answer": "They are fresh.",
-    "explanation": "oranges 是复数名词，所以用 They are；fresh 表示“新鲜的”。",
+    "prompt": "单词 count 中的 ou 发什么音？",
+    "answer": "/aʊ/",
+    "explanation": "count 中的 ou 发 /aʊ/，与 sound、house 中的 ou 发音相同。",
     "id": "b2"
    }
   ]
  },
  {
-  "id": "kb-cc-en-5f-u017",
+  "id": "kb-cc-en-5f-u068",
   "grade": "五年级",
   "subject": "英语",
   "term": "上册",
   "edition": "自学知识点",
-  "unit": "乐器与球类运动的冠词规则",
-  "point": "乐器与球类运动的冠词规则",
-  "objective": "依据开源题库整理的“乐器与球类运动的冠词规则”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "玩足球应该说 'play the football'。",
-    "错误",
-    "正确",
-    "表示进行足球运动时，football 前不加 the，应说 play football。"
-   ],
-   [
-    "2",
-    "Chen Jie can play _____ pipa.",
-    "the",
-    "a",
-    "an",
-    "/",
-    "演奏乐器时，乐器名称前通常加 the，所以说 play the pipa。"
-   ],
-   [
-    "3",
-    "He can play _____ basketball and play _____ erhu.",
-    "/; the",
-    "the; /",
-    "the; the",
-    "/; /",
-    "basketball 表示球类运动，前面不加冠词；erhu 是乐器，前面通常加 the。"
-   ],
-   [
-    "4",
-    "弹钢琴是 'play piano'，打篮球是 'play basketball'。",
-    "错误",
-    "正确",
-    "乐器piano前面必须加the。"
-   ],
-   [
-    "5",
-    "I like music. I can play _____ piano, but I can't play _____ ping-pong.",
-    "the; /",
-    "/; the",
-    "the; the",
-    "/; /",
-    "乐器前有the，球类前无the。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "Sarah can play _____ piano.",
-    "answer": "the",
-    "explanation": "piano 是乐器，演奏乐器时通常在名称前加 the。",
-    "id": "b1"
-   },
-   {
-    "prompt": "We play _____ tennis after school.",
-    "answer": "/",
-    "explanation": "tennis 表示球类运动，play 后直接接运动名称，不加冠词。",
-    "id": "b2"
-   },
-   {
-    "prompt": "My brother can play _____ guitar.",
-    "answer": "the",
-    "explanation": "guitar 是乐器，表示演奏吉他时通常说 play the guitar。",
-    "id": "b3"
-   },
-   {
-    "prompt": "I often play _____ football with my friends.",
-    "answer": "play",
-    "explanation": "根据题干，这里缺动词play。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u018",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "确认特征的一般疑问句",
-  "point": "确认特征的一般疑问句",
-  "objective": "依据开源题库整理的“确认特征的一般疑问句”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "当回答“Is he polite?”时，可以用“Yes, he is.”",
-    "正确",
-    "错误",
-    "“Is he...?”的肯定回答是“Yes, he is.”，主语和 be 动词与问句保持一致。"
-   ],
-   [
-    "2",
-    "— Is she quiet? — ______",
-    "No, she isn't.",
-    "Yes, she isn't.",
-    "No, she is.",
-    "No, he isn't.",
-    "否定回答使用“No, 主语 + isn't.”；问句主语是 she，回答也要用 she。"
-   ],
-   [
-    "3",
-    "— Is your father strict? — Yes, ______ very strict.",
-    "he's",
-    "she's",
-    "it's",
-    "they're",
-    "your father 指男性，回答时用 he；“he is”可以缩写为“he's”。"
-   ],
-   [
-    "4",
-    "回答 'Is Mr Jones funny?' 只能用 'Yes, she is.'",
-    "错误",
-    "正确",
-    "Mr Jones 是男性，回答应该用 he。"
-   ],
-   [
-    "5",
-    "— Is Ms Wang funny? — No, ______. she is very strict.",
-    "she isn't",
-    "he is",
-    "he isn't",
-    "she is",
-    "Ms Wang 是女性，排除 he；后文说她严肃，说明前面是否定回答。"
-   ],
-   [
-    "6",
-    "— ______ they helpful? — Yes, they are.",
-    "Are",
-    "Is",
-    "Do",
-    "Am",
-    "主语是 they，be动词用 are。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "— Is he funny? — No, he ______.",
-    "answer": "isn't",
-    "explanation": "“No, he isn't.”是“Is he funny?”的否定回答。注意缩写中有撇号。",
-    "id": "b1"
-   },
-   {
-    "prompt": "连词成句：Is, kind, she, ?",
-    "answer": "Is she kind?",
-    "explanation": "确认特征的一般疑问句结构是“Be 动词 + 主语 + 形容词？”，因此排列为“Is she kind?”。",
-    "id": "b2"
-   },
-   {
-    "prompt": "补全对话：— Is your dog friendly? — Yes, ______.",
-    "answer": "Yes, it is.",
-    "explanation": "问句主语是单数名词“My dog”，回答时可用 it 代替，肯定回答为“Yes, it is.”。",
-    "id": "b3"
-   },
-   {
-    "prompt": "— ______ she polite? — Yes, she is.",
-    "answer": "is",
-    "explanation": "she 对应的 be 动词是 is。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u019",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音：字母组合ee和ea的发音",
-  "point": "语音：字母组合ee和ea的发音",
-  "objective": "依据开源题库整理的“语音：字母组合ee和ea的发音”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "单词 'beef' 和 'tea' 中划线部分发音相同。",
-    "正确",
-    "错误",
-    "beef 中的 ee 和 tea 中的 ea 都发长元音 /iː/。"
-   ],
-   [
-    "2",
-    "Which word has a different sound?",
-    "bread",
-    "feet",
-    "meet",
-    "tea",
-    "bread 中的 ea 发 /e/；feet、meet 和 tea 中划线部分都发 /iː/。"
-   ],
-   [
-    "3",
-    "单词 'bread' 中的 ea 发 /iː/。",
-    "错误",
-    "正确",
-    "bread 中的 ea 发 /e/，而不是 /iː/。"
-   ],
-   [
-    "4",
-    "Which word has the same vowel sound as 'eat'?",
-    "green",
-    "head",
-    "bread",
-    "ready",
-    "green 中的 ee 发 /iː/，与 eat 中的 ea 发音相同。"
-   ],
-   [
-    "5",
-    "单词 'head' 中 ea 的发音和 'read' 完全相同。",
-    "错误",
-    "正确",
-    "head 发 /e/，read 发 /i:/。"
-   ],
-   [
-    "6",
-    "Find the word with different sound for 'ea'.",
-    "healthy",
-    "eat",
-    "repeat",
-    "tea",
-    "healthy 中的 ea 发 /e/，其他发 /i:/。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "填入一个含有字母组合 ee，且 ee 发 /iː/ 的单词：I can ___ you.",
-    "answer": "see",
-    "explanation": "see 中的 ee 通常发长元音 /iː/。",
-    "id": "b1"
-   },
-   {
-    "prompt": "填入单词 tea：I like a cup of ___.",
-    "answer": "tea",
-    "explanation": "tea 中的 ea 发长元音 /iː/。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u020",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食意愿表达",
-  "point": "饮食意愿表达",
-  "objective": "依据开源题库整理的“饮食意愿表达”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "What would you like to eat? 是询问别人想喝什么。",
-    "错误",
-    "正确",
-    "eat 是“吃”，drink 是“喝”。What would you like to eat? 是询问对方想吃什么。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "补全句子：What would you like to eat? — ______",
-    "answer": "I'd like some apples.",
-    "explanation": "I'd like 是 I would like 的缩写，表示“我想要”；apples 是“苹果”。",
-    "id": "b1"
-   },
-   {
-    "prompt": "填空：What would you like to ______? — I'd like some juice.",
-    "answer": "drink",
-    "explanation": "juice 是果汁，是饮料；询问想喝什么要用 What would you like to drink?",
-    "id": "b2"
-   },
-   {
-    "prompt": "用英语写出“你想吃什么？”。",
-    "answer": "What would you like to eat?",
-    "explanation": "“你想吃什么？”可以表达为 What would you like to eat?。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u021",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音：字母组合oo的发音辨析",
-  "point": "语音：字母组合oo的发音辨析",
-  "objective": "依据开源题库整理的“语音：字母组合oo的发音辨析”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "单词 'cook' 和 'cool' 中的 'oo' 发音相同。",
-    "错误",
-    "正确",
-    "cook 中的 oo 发短音 /ʊ/，cool 中的 oo 发长音 /uː/，两者不同。"
-   ],
-   [
-    "2",
-    "Which word has the same 'oo' sound as 'food'?",
-    "moon",
-    "good",
-    "cook",
-    "look",
-    "moon 中的 oo 发长音 /uː/，与 food 和 zoo 中的 oo 发音相同。"
-   ],
-   [
-    "3",
-    "判断正误：单词“zoo”中的“oo”发短音 /ʊ/。",
-    "错误",
-    "正确",
-    "“zoo”中的字母组合 oo 发长音 /uː/，不是短音 /ʊ/，所以判断为错误。"
-   ],
-   [
-    "4",
-    "'food' 中的 'oo' 发音和 'cool' 是一样的。",
-    "正确",
-    "错误",
-    "两个单词中的oo都发长音/u:/。"
-   ],
-   [
-    "5",
-    "Which word has a different sound for 'oo' than 'foot'?",
-    "cool",
-    "good",
-    "look",
-    "cook",
-    "foot, good, look, cook均发/ʊ/，而cool发/u:/。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "look 中的字母组合 oo 通常发____音。",
-    "answer": "/ʊ/",
-    "explanation": "look 中的 oo 发短音 /ʊ/，与 book、cook 中的 oo 发音相同。",
-    "id": "b1"
-   },
-   {
-    "prompt": "The opposite(反义词) of 'bad' is g_____.",
-    "answer": "good",
-    "explanation": "bad的反义词是good。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u022",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "There be 句型的单复数运用",
-  "point": "There be 句型的单复数运用",
-  "objective": "依据开源题库整理的“There be 句型的单复数运用”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "句子 “There is a water bottle.” 语法是正确的。",
-    "正确",
-    "错误",
-    "a water bottle 是单数可数名词，因此用 There is。"
-   ],
-   [
-    "2",
-    "描述有很多书时，应说 “There is many books.”",
-    "错误",
-    "正确",
-    "books 是可数名词复数，应说 “There are many books.”"
-   ],
-   [
-    "3",
-    "There ______ a big bed and two photos in my room.",
-    "is",
-    "am",
-    "are",
-    "be",
-    "a big bed 是紧跟在 be 动词后的单数名词；并列名词通常遵循就近原则，因此用 is。"
-   ],
-   [
-    "4",
-    "There are some ______ in the water.",
-    "fish",
-    "bird",
-    "egg",
-    "apple",
-    "some 后可接可数名词复数。fish 的单复数形式通常相同，因此这里用 fish；句中的 are 也表明所指为多条鱼。"
-   ],
-   [
-    "5",
-    "Look! There ______ so many pictures on the wall.",
-    "are",
-    "is",
-    "be",
-    "am",
-    "pictures 是可数名词复数，因此用 are。"
-   ],
-   [
-    "6",
-    "There are some bikes in the park.",
-    "正确",
-    "错误",
-    "some bikes 为复数，使用 are 正确。"
-   ],
-   [
-    "7",
-    "'There are a bed and a chair.' 语法是正确的。",
-    "错误",
-    "正确",
-    "There be 就近原则，靠近 be 的是 a bed，应用 is。"
-   ],
-   [
-    "8",
-    "There ______ so many plants here.",
-    "are",
-    "am",
-    "is",
-    "be",
-    "plants 为复数，用 are。"
-   ],
-   [
-    "9",
-    "______ any students in the classroom?",
-    "Are there",
-    "Is there",
-    "There is",
-    "There are",
-    "任何句型变疑问，be 提前。students 是复数，用 Are there。"
-   ],
-   [
-    "10",
-    "- Is there a garden in the park? - ______.",
-    "Yes, there is",
-    "Yes, there are",
-    "No, there is",
-    "No, there are",
-    "Is there 的回答用 Yes, there is 或 No, there isn't。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "There ______ many plants in the garden.",
-    "answer": "are",
-    "explanation": "many plants 中 plants 是可数名词复数，所以填 are。",
-    "id": "b1"
-   },
-   {
-    "prompt": "连词成句：[a, big, There, bed, is]",
-    "answer": "There is a big bed.",
-    "explanation": "按 There + be 动词 + 名词的顺序排列。a big bed 是单数，因此用 is。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u023",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "There be 句型的单复数运用",
-  "point": "There be 句型的单复数运用",
-  "objective": "依据开源题库整理的“There be 句型的单复数运用”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "There ______ a ruler and two pens on the desk.",
-    "answer": "is",
-    "explanation": "就近原则，ruler 是单数。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u024",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
+  "chapter": "人教PEP·Unit 6",
   "unit": "限定词any在疑问句中的用法",
   "point": "限定词any在疑问句中的用法",
   "objective": "依据开源题库整理的“限定词any在疑问句中的用法”专项练习。",
@@ -2018,2213 +4293,6 @@
     "explanation": "复数疑问句中填any。",
     "id": "b4"
    }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u025",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音：字母y在词尾的发音",
-  "point": "语音：字母y在词尾的发音",
-  "objective": "依据开源题库整理的“语音：字母y在词尾的发音”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "单词 'baby' 和 'happy' 中字母 y 的发音是相同的。",
-    "正确",
-    "错误",
-    "baby 和 happy 的词尾 y 都发 /i/。"
-   ],
-   [
-    "2",
-    "Which word has the same 'y' sound as 'sunny'?",
-    "candy",
-    "my",
-    "fly",
-    "sky",
-    "sunny 和 candy 中的词尾 y 都发 /i/；my、fly 和 sky 中的 y 发 /aɪ/。"
-   ],
-   [
-    "3",
-    "Which word has a final 'y' pronounced /i/?",
-    "A. happy",
-    "B. my",
-    "C. fly",
-    "D. sky",
-    "happy 的词尾 y 发 /i/；其余三个单词中的 y 发 /aɪ/。"
-   ],
-   [
-    "4",
-    "Which word has the same final 'y' sound as 'try'?",
-    "B. fly",
-    "A. baby",
-    "C. sunny",
-    "D. candy",
-    "fly 的词尾 y 发 /aɪ/，与 try 中的 y 发音相同。"
-   ],
-   [
-    "5",
-    "单词 'my' 和 'baby' 中的词尾 y 发音相同。",
-    "正确",
-    "错误",
-    "my 的词尾 y 发 /aɪ/，而 baby 的词尾 y 发 /i/，两者不同。"
-   ],
-   [
-    "6",
-    "单词 'sunny', 'windy' 结尾的 y 都发 /i/。",
-    "正确",
-    "错误",
-    "在多音节单词词尾，y 常发短音 /i/。"
-   ],
-   [
-    "7",
-    "Which word has a different 'y' sound?",
-    "shy",
-    "funny",
-    "candy",
-    "baby",
-    "shy 发 /ai/，其他三个发 /i/。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "Fill in the blank: The final 'y' in 'funny' sounds like /____/.",
-    "answer": "i",
-    "explanation": "funny 的词尾 y 发 /i/，与 happy 的词尾 y 发音相同。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u026",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "询问及描述课程安排",
-  "point": "询问及描述课程安排",
-  "objective": "依据开源题库整理的“询问及描述课程安排”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "在句子 “What do you have on Mondays?” 中，Monday 用复数形式表示每周的周一。",
-    "正确",
-    "错误",
-    "on Mondays 通常表示每逢周一，Monday 用复数形式表示每周重复出现的周一。"
-   ],
-   [
-    "2",
-    "What ______ you have on Tuesdays?",
-    "do",
-    "does",
-    "is",
-    "are",
-    "主语是 you，询问日常安排时用助动词 do。"
-   ],
-   [
-    "3",
-    "What do you do on ______?",
-    "Saturdays",
-    "saturdays",
-    "Saturday",
-    "the Saturday",
-    "星期名称首字母要大写；表示每逢周六时通常使用复数形式 Saturdays。"
-   ],
-   [
-    "4",
-    "— Do you often read books here? — ______",
-    "No, I don't.",
-    "Yes, I am.",
-    "Yes, I do often.",
-    "No, I'm not.",
-    "Do 引导的一般疑问句，否定简短回答用 No, I don't。"
-   ],
-   [
-    "5",
-    "Who is your music teacher? — ______",
-    "Mr. Li.",
-    "He is kind.",
-    "I have music.",
-    "It's Wednesday.",
-    "Who 询问的是人，因此应回答老师的姓名或称呼。"
-   ],
-   [
-    "6",
-    "你想询问同学每周一有什么课，应该怎么说？",
-    "What do you have on Mondays?",
-    "What does you have on Mondays?",
-    "What do you have in Mondays?",
-    "Who do you have on Mondays?",
-    "询问每周一的课程安排，可以说“What do you have on Mondays?”主语是 you，因此用 do；星期名称 Monday 首字母大写，表示每周一时可用 Mondays。"
-   ],
-   [
-    "7",
-    "'What do you have on Mondays?' 只能回答学科，不能回答活动。",
-    "正确",
-    "错误",
-    "have 通常接课程/学科，问活动常用 What do you do。"
-   ],
-   [
-    "8",
-    "We have ______ on Mondays.",
-    "Chinese",
-    "a Chinese",
-    "Chineses",
-    "a Chinese classs",
-    "学科名词前不加冠词，Chinese 作为学科是不可数名词。"
-   ],
-   [
-    "9",
-    "— Is it Friday today? — ______",
-    "Yes, it is.",
-    "No, it is Wednesday.",
-    "It's Friday.",
-    "Yes, it's.",
-    "Is it 开头的一般疑问句，肯定回答用 Yes, it is.（不可缩写）"
-   ],
-   [
-    "10",
-    "What ______ you do on the weekend?",
-    "do",
-    "does",
-    "are",
-    "is",
-    "助动词 do 用于第二人称。"
-   ],
-   [
-    "11",
-    "I have English, maths and art. ______ you?",
-    "What about",
-    "How are",
-    "How about is",
-    "What",
-    "What about you? 用于反问对方同样的问题。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "What ______ you have on Fridays?",
-    "answer": "do",
-    "explanation": "主语是 you，特殊疑问句 What do you have ...? 中使用 do。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u027",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "询问及描述课程安排",
-  "point": "询问及描述课程安排",
-  "objective": "依据开源题库整理的“询问及描述课程安排”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "What do you ______ on Saturdays?",
-    "answer": "do",
-    "explanation": "询问活动用 do。",
-    "id": "b1"
-   },
-   {
-    "prompt": "I have ______ and music. I like numbers.",
-    "answer": "maths",
-    "explanation": "numbers 表明是数学课。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u028",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食偏好表达",
-  "point": "饮食偏好表达",
-  "objective": "依据开源题库整理的“饮食偏好表达”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "My favourite food is onions. 这句话表达的是我最喜欢的食物是洋葱。",
-    "正确",
-    "错误",
-    "favourite 意为“最喜欢的”，所以这句话表示“我最喜欢的食物是洋葱”。"
-   ],
-   [
-    "2",
-    "—What's your favourite drink? —_____.",
-    "Milk",
-    "Bread",
-    "Cakes",
-    "Apples",
-    "问题询问最喜欢的饮料，Milk（牛奶）是饮料；其他选项都是食物。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "—What's your _____ food? —Carrots.",
-    "answer": "favourite",
-    "explanation": "询问最喜欢的食物用“What’s your favourite food?”",
-    "id": "b1"
-   },
-   {
-    "prompt": "根据答句补全问句：—__________? —My favourite food is noodles.",
-    "answer": "What’s your favourite food?",
-    "explanation": "询问对方最喜欢的食物，可以说“What’s your favourite food?”",
-    "id": "b2"
-   },
-   {
-    "prompt": "用 juice 补全句子：My favourite drink is _____.",
-    "answer": "My favourite drink is juice.",
-    "explanation": "回答最喜欢的饮料，可以用“My favourite drink is …”句型。",
-    "id": "b3"
-   },
-   {
-    "prompt": "把“我喜欢苹果。”翻译成英语。",
-    "answer": "I like apples.",
-    "explanation": "“I like …”可以表达“我喜欢……”，apples 是苹果。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u029",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "情态动词can的肯否定用法",
-  "point": "情态动词can的肯否定用法",
-  "objective": "依据开源题库整理的“情态动词can的肯否定用法”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "句子 'I can sing, but I can't dance.' 表达了能力的转折。",
-    "正确",
-    "错误",
-    "but连接两个分句，表示我会唱歌但是不会跳舞。"
-   ],
-   [
-    "2",
-    "-Can you swim? -______.",
-    "Yes, I can",
-    "Yes, I can't",
-    "No, I can",
-    "No, I do",
-    "Can you引导的一般疑问句，肯定回答用Yes, I can."
-   ],
-   [
-    "3",
-    "I can't play ping-pong, _____ I can play football.",
-    "but",
-    "and",
-    "too",
-    "or",
-    "前后属于转折关系，使用but连接。"
-   ],
-   [
-    "4",
-    "Can you speak Chinese? 意思是你不能说汉语吗？",
-    "错误",
-    "正确",
-    "这是一个肯定形式的一般疑问句，意思是‘你会说汉语吗？’。"
-   ],
-   [
-    "5",
-    "He can plays the pipa.",
-    "错误",
-    "正确",
-    "不管主语是否为第三人称单数，can后面的动词都必须用原形。"
-   ],
-   [
-    "6",
-    "Oliver can't play football, _____ he can do some kung fu.",
-    "but",
-    "and",
-    "so",
-    "or",
-    "表示转折关系用but。"
-   ],
-   [
-    "7",
-    "-What can you do?  -_____.",
-    "I can dance",
-    "I am helpful",
-    "You can dance",
-    "I like dancing",
-    "针对What can you do的回答，应使用I can..."
-   ],
-   [
-    "8",
-    "-Can you do any kung fu? -_____.",
-    "No, I can't",
-    "Yes, I do",
-    "No, I can",
-    "Yes, I can't",
-    "否定回答用No, I can't."
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "What _____ you do for the party?",
-    "answer": "can",
-    "explanation": "询问对方能做什么，使用情态动词can。",
-    "id": "b1"
-   },
-   {
-    "prompt": "I _____ (不能) speak English.",
-    "answer": "can't",
-    "explanation": "不能是can not的缩写can't。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u030",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音：字母组合ai和ay的发音",
-  "point": "语音：字母组合ai和ay的发音",
-  "objective": "依据开源题库整理的“语音：字母组合ai和ay的发音”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "单词 rainy 和 Monday 中的字母组合发音相同。",
-    "正确",
-    "错误",
-    "rainy 中的 ai 和 Monday 中的 ay 都发 /eɪ/。"
-   ],
-   [
-    "2",
-    "Which word has a different vowel sound?（哪个单词的元音发音不同？）",
-    "bad",
-    "rain",
-    "wait",
-    "day",
-    "rain、wait 和 day 中的 ai 或 ay 发 /eɪ/；bad 中的 a 发 /æ/。"
-   ],
-   [
-    "3",
-    "下列哪个单词中的字母组合 ay 位于单词末尾，并发 /eɪ/？",
-    "day",
-    "rain",
-    "wait",
-    "say",
-    "rain 和 wait 中的 ai、day 和 say 中的 ay 在这些常见单词里都发 /eɪ/。只有 day 的字母组合 ay 位于单词末尾，因此选 A。"
-   ],
-   [
-    "4",
-    "train 和 play 中的 ai 与 ay 都发 /eɪ/。",
-    "正确",
-    "错误",
-    "ai 常见于单词中间，例如 train；ay 常见于单词末尾，例如 play。两者在这些词中都发 /eɪ/。"
-   ],
-   [
-    "5",
-    "'play' 和 'paint' 中画线部分的发音是一样的。",
-    "正确",
-    "错误",
-    "ay 和 ai 都在这两个词中发 /eɪ/。"
-   ],
-   [
-    "6",
-    "It's a ______ day. Let's stay at home and ______.",
-    "rainy, play",
-    "rain, play",
-    "rainy, playing",
-    "raining, play",
-    "形容词 rainy 修饰 day，动词原形 play 跟在 let's 后。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "rain 中的字母组合 ai 通常发什么音？",
-    "answer": "/eɪ/",
-    "explanation": "在常见单词 rain 中，字母组合 ai 通常发 /eɪ/。",
-    "id": "b1"
-   },
-   {
-    "prompt": "填入字母组合：d___（天），使单词发音中包含 /eɪ/。",
-    "answer": "ay",
-    "explanation": "day 末尾的 ay 通常发 /eɪ/，如 day、say。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u031",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "There be 句型的一般疑问句",
-  "point": "There be 句型的一般疑问句",
-  "objective": "依据开源题库整理的“There be 句型的一般疑问句”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Are there any rivers? 的否定回答可以是 No, there aren't.",
-    "正确",
-    "错误",
-    "Are there 开头的问句询问复数名词，否定回答为 No, there aren't."
-   ],
-   [
-    "2",
-    "—Is there a river in the park? —_____",
-    "Yes, there is.",
-    "Yes, there are.",
-    "No, there is.",
-    "No, it isn't.",
-    "问句以 Is there 开头，主语是单数 a river，因此肯定回答用 Yes, there is."
-   ],
-   [
-    "3",
-    "—Are there any people here? —No, _____.",
-    "there aren't",
-    "there is",
-    "there are",
-    "it isn't",
-    "问句中的 people 表示复数，否定回答用 No, there aren't."
-   ],
-   [
-    "4",
-    "_____ there an apple on the table?",
-    "Is",
-    "Am",
-    "Are",
-    "Be",
-    "a/an apple 是单数名词短语，因此一般疑问句用 Is there。"
-   ],
-   [
-    "5",
-    "Is there a forest? 的答语可以是 No, there is.",
-    "错误",
-    "正确",
-    "No后面应该接否定形式 isn't。"
-   ],
-   [
-    "6",
-    "Are there any hills? 问的是这里有没有一些小山。",
-    "正确",
-    "错误",
-    "Are there any...用于询问复数主语的存在性。"
-   ],
-   [
-    "7",
-    "—Are there any pandas in the mountains? —_____",
-    "Yes, there are.",
-    "Yes, they are.",
-    "No, there is.",
-    "No, they aren't.",
-    "Are there的答语中主语必须是there。"
-   ],
-   [
-    "8",
-    "—_____ there a restaurant in the nature park? —No, there isn't.",
-    "Is",
-    "Are",
-    "Am",
-    "Be",
-    "根据答语isn't确定问句用Is。"
-   ],
-   [
-    "9",
-    "—Are there any ducks on the lake? —Yes, _____.",
-    "there are",
-    "there is",
-    "they are",
-    "it is",
-    "复数肯定回答使用Yes, there are."
-   ],
-   [
-    "10",
-    "_____ there many trees in the forest?",
-    "Are",
-    "Is",
-    "Am",
-    "Be",
-    "trees是复数名词，用Are there。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "___ there a lake in the forest?",
-    "answer": "is",
-    "explanation": "a lake 是单数名词短语，一般疑问句用 Is there。",
-    "id": "b1"
-   },
-   {
-    "prompt": "将下列单词连成句子（注意大小写和标点）：",
-    "answer": "Is there a lake?",
-    "explanation": "把 Is 放在 there 前面，再接单数名词短语 a lake 和问号。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u032",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "There be 句型的一般疑问句",
-  "point": "There be 句型的一般疑问句",
-  "objective": "依据开源题库整理的“There be 句型的一般疑问句”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "___ there a bird in the tree?",
-    "answer": "is",
-    "explanation": "单数一般疑问句。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u033",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音规律",
-  "point": "语音规律",
-  "objective": "依据开源题库整理的“语音规律”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "单词 'cow' 和 'now' 中 'ow' 的发音相同。",
-    "正确",
-    "错误",
-    "cow 和 now 中的 ow 都发 /aʊ/，所以这句话正确。"
-   ],
-   [
-    "2",
-    "单词 'snow' 和 'cow' 中 'ow' 的发音相同。",
-    "错误",
-    "正确",
-    "字母组合 ow 在 snow 中通常发 /oʊ/，而在 cow 中发 /aʊ/，所以发音不相同。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "补全单词：在 ship、shop、____ 中，字母组合 sh 都发 /ʃ/。可选单词：fish、sit。",
-    "answer": "fish",
-    "explanation": "ship 中的 sh 通常发 /ʃ/，fish 末尾的 sh 也发 /ʃ/。",
-    "id": "b1"
-   },
-   {
-    "prompt": "根据 eat 和 sea 中 ea 的发音，写一个 ea 发音相同的单词：____。",
-    "answer": "tea",
-    "explanation": "tea 中的 ea 发 /iː/，与 eat、sea 中 ea 的发音相同。",
-    "id": "b2"
-   },
-   {
-    "prompt": "读出单词 'bike' 和 'like'，其中字母 i 发 /aɪ/ 的次数是多少？",
-    "answer": "14",
-    "explanation": "bike 的 i 发长音 /aɪ/，如 five；like 的 i 也发 /aɪ/。因此两处都发 /aɪ/，共 2 处，不是 14；本题答案应为“2”。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u034",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音：字母组合ou的发音规律",
-  "point": "语音：字母组合ou的发音规律",
-  "objective": "依据开源题库整理的“语音：字母组合ou的发音规律”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "单词 house 和 mouse 中字母组合 ou 的发音是一样的。",
-    "正确",
-    "错误",
-    "house 和 mouse 中的 ou 都发 /aʊ/。"
-   ],
-   [
-    "2",
-    "Which word has the same sound as “sound”?",
-    "count",
-    "young",
-    "soup",
-    "touch",
-    "sound 和 count 中的 ou 都发 /aʊ/；young 和 touch 中发 /ʌ/，soup 中发 /uː/。"
-   ],
-   [
-    "3",
-    "Which word has the same sound as “house”?",
-    "mouse",
-    "young",
-    "soup",
-    "touch",
-    "mouse 中的 ou 发 /aʊ/，与 house 中的 ou 发音相同。"
-   ],
-   [
-    "4",
-    "单词 soup 和 house 中字母组合 ou 的发音相同。",
-    "错误",
-    "正确",
-    "soup 中的 ou 发 /uː/，而 house 中的 ou 发 /aʊ/，两者不同。"
-   ],
-   [
-    "5",
-    "'ground' 中字母组合 'ou' 的发音和 'mouth' 是一样的。",
-    "正确",
-    "错误",
-    "都发/aʊ/。"
-   ],
-   [
-    "6",
-    "Which word is DIFFERENT from the others in the sound of 'ou'?",
-    "soup",
-    "mouse",
-    "cloud",
-    "mountain",
-    "soup中ou发/uː/，其他发/aʊ/。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "In the word “young”, ou is pronounced ______.",
-    "answer": "/ʌ/",
-    "explanation": "young 中的 ou 发 /ʌ/，例如 touch 中的 ou 也发这个音。",
-    "id": "b1"
-   },
-   {
-    "prompt": "单词 count 中的 ou 发什么音？",
-    "answer": "/aʊ/",
-    "explanation": "count 中的 ou 发 /aʊ/，与 sound、house 中的 ou 发音相同。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u035",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "询问人物特征的特殊疑问句",
-  "point": "询问人物特征的特殊疑问句",
-  "objective": "依据开源题库整理的“询问人物特征的特殊疑问句”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "— ______ is your music teacher? — Mr Young.",
-    "Who",
-    "What",
-    "Where",
-    "How",
-    "回答是人名，询问人物身份或“谁”用 Who。"
-   ],
-   [
-    "2",
-    "— What's she like? — ______",
-    "She is very kind.",
-    "She is 10.",
-    "She is a doctor.",
-    "She likes cats.",
-    "What is she like? 询问她的性格或外貌特征；very kind 描述性格。"
-   ],
-   [
-    "3",
-    "— ______ — He is tall and strong.",
-    "What's he like?",
-    "Who is he?",
-    "How is he?",
-    "Is he friendly?",
-    "tall and strong 描述外貌和身材，因此用 What's he like? 提问。"
-   ],
-   [
-    "4",
-    "你想知道一位男老师的性格或外貌特征，应该怎样提问？",
-    "What is he like?",
-    "Who is he?",
-    "What does he like?",
-    "Who he is?",
-    "想询问一个人的性格或外貌特征，用“What + be 动词 + 主语 + like?”。句子“What is he like?”意为“他是什么样的人？”"
-   ],
-   [
-    "5",
-    "'What's he like?' 是问他的长相或性格。",
-    "正确",
-    "错误",
-    "like 在此句中作为介词，询问某人处于什么品质或状态。"
-   ],
-   [
-    "6",
-    "— Who's your PE teacher? — ______",
-    "Mr Wu.",
-    "He is tall.",
-    "He is funny.",
-    "He likes music.",
-    "Who 引导的疑问句回答特定的某人。"
-   ],
-   [
-    "7",
-    "— ______ is your head teacher? — He is kind.",
-    "What",
-    "Who",
-    "How",
-    "What's",
-    "What is ... like? 省略了 like 时，常问的是身份或概括。但标准课本中 What's ... like? 完整问性格。"
-   ],
-   [
-    "8",
-    "— Who is your music teacher? — ______",
-    "She's Miss Wang.",
-    "She's funny.",
-    "She's tall.",
-    "She's quiet.",
-    "询问谁是老师，回答身份/姓名。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "______ is your English teacher? Mr Smith is.",
-    "answer": "Who",
-    "explanation": "询问谁是英语老师，用 Who；句首首字母大写。",
-    "id": "b1"
-   },
-   {
-    "prompt": "连词成句：your, sister, like, What, is, ?",
-    "answer": "What is your sister like?",
-    "explanation": "询问你姐姐的性格或外貌特征，用“What + is + 人物 + like?”。",
-    "id": "b2"
-   },
-   {
-    "prompt": "What's your friend ______? He is quiet.",
-    "answer": "like",
-    "explanation": "问性格特征固定句型 What is ... like?",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u036",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "频度副词often的用法",
-  "point": "频度副词often的用法",
-  "objective": "依据开源题库整理的“频度副词often的用法”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "I ______ play football on the weekend.",
-    "often",
-    "do",
-    "is",
-    "am",
-    "often 表示“经常”，放在实义动词 play 前面。"
-   ],
-   [
-    "2",
-    "选出 often 位置正确的句子。",
-    "She is often happy.",
-    "She often is happy.",
-    "Often she happy is.",
-    "She happy often is.",
-    "句中谓语是 be 动词 is，often 应放在 be 动词后面。"
-   ],
-   [
-    "3",
-    "句子 'I often watch TV' 中 often 的位置是正确的。",
-    "正确",
-    "错误",
-    "often 位于实义动词 watch 之前。"
-   ],
-   [
-    "4",
-    "Do you ______ wash your clothes?",
-    "often",
-    "is",
-    "be",
-    "am",
-    "放在动词前的频度副词。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "I ______ watch TV on Saturdays.",
-    "answer": "often",
-    "explanation": "often 表示“经常”，放在实义动词 watch 前面。",
-    "id": "b1"
-   },
-   {
-    "prompt": "We ______ go to the park after school.",
-    "answer": "often",
-    "explanation": "often 表示“经常”，放在实义动词 go 前面。",
-    "id": "b2"
-   },
-   {
-    "prompt": "My brother ______ helps me with my homework.",
-    "answer": "often",
-    "explanation": "often 表示“经常”，放在实义动词 help 前面。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u037",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语法：would like",
-  "point": "语法：would like",
-  "objective": "依据开源题库整理的“语法：would like”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "What _____ you like to drink?",
-    "would",
-    "do",
-    "are",
-    "is",
-    "询问“你想喝什么？”常用句型 What would you like to drink?"
-   ],
-   [
-    "2",
-    "判断正误：I would like some juice. 可以表示“我想要一些果汁。”",
-    "正确",
-    "错误",
-    "would like 表示“想要”，后接名词时不需要加 to。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "I would like _____ play football after school.",
-    "answer": "to",
-    "explanation": "表示“想做某事”时，would like 后接 to + 动词原形，因此填 to。",
-    "id": "b1"
-   },
-   {
-    "prompt": "I’m hungry. I’d like _____ (一些苹果).",
-    "answer": "some apples",
-    "explanation": "would like 后可以直接接名词。some apples 表示“一些苹果”，符合句意。",
-    "id": "b2"
-   },
-   {
-    "prompt": "连词成句：like / you / some milk / would / ?",
-    "answer": "Would you like some milk?",
-    "explanation": "“你想要一些牛奶吗？”用 Would you like + 名词?；some milk 表示“一些牛奶”。",
-    "id": "b3"
-   },
-   {
-    "prompt": "用 would like 改写句子：She wants to read a book.",
-    "answer": "She would like to read a book.",
-    "explanation": "“想做某事”用 would like to + 动词原形；主语是 She 时，would 不变，read 用原形。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u038",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "名词复数",
-  "point": "名词复数",
-  "objective": "依据开源题库整理的“名词复数”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "I often eat some _____ for lunch.",
-    "potatoes",
-    "potatos",
-    "potato",
-    "a potato",
-    "potato 的复数形式是 potatoes，词尾加 es。some 后面可以接可数名词复数。"
-   ],
-   [
-    "2",
-    "There are three _____ on the desk.",
-    "books",
-    "book",
-    "bookes",
-    "a books",
-    "book 是一般情况，复数形式在词尾加 s，变为 books。"
-   ],
-   [
-    "3",
-    "The two _____ are sleeping.",
-    "babies",
-    "babys",
-    "babyes",
-    "baby",
-    "baby 以辅音字母加 y 结尾，变 y 为 i，再加 es，构成 babies。"
-   ],
-   [
-    "4",
-    "Many _____ stop near our school.",
-    "buses",
-    "buss",
-    "busses",
-    "bus",
-    "bus 以 s 结尾，复数形式加 es，变为 buses。"
-   ],
-   [
-    "5",
-    "The _____ are playing in the garden.",
-    "children",
-    "childs",
-    "childes",
-    "child",
-    "child 的复数形式是不规则变化 children，不能写成 childs。"
-   ],
-   [
-    "6",
-    "We saw two _____ on the farm.",
-    "sheep",
-    "sheeps",
-    "sheepes",
-    "a sheep",
-    "sheep 的单数和复数形式相同。句中的 two 表示两只，因此仍用 sheep。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u039",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "形容词词义",
-  "point": "形容词词义",
-  "objective": "依据开源题库整理的“形容词词义”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Ice cream is very _____. Children like it.",
-    "sweet",
-    "hot",
-    "salty",
-    "fresh",
-    "冰淇淋常见的味道是甜的，sweet 意为“甜的”。"
-   ],
-   [
-    "2",
-    "It is winter. The weather is very _____.",
-    "cold",
-    "warm",
-    "sweet",
-    "tall",
-    "冬天常常很冷，cold 意为“冷的”。"
-   ],
-   [
-    "3",
-    "Tom is taller than his little brother. Tom is _____.",
-    "tall",
-    "short",
-    "hungry",
-    "clean",
-    "句子说这名男孩比他的弟弟高，tall 意为“高的”。"
-   ],
-   [
-    "4",
-    "We walked for a long time. We want some water. We are _____.",
-    "thirsty",
-    "sleepy",
-    "angry",
-    "cold",
-    "走了很长时间后，人物感到口渴；thirsty 意为“口渴的”。"
-   ],
-   [
-    "5",
-    "Mum cleaned the room. Now it is _____.",
-    "clean",
-    "dirty",
-    "noisy",
-    "slow",
-    "打扫房间后，房间没有灰尘，说明它很干净；clean 意为“干净的”。"
-   ],
-   [
-    "6",
-    "There are many lovely flowers in the garden. It is _____.",
-    "beautiful",
-    "hungry",
-    "late",
-    "strong",
-    "句子说花园里的花很好看，beautiful 意为“美丽的”。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u040",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "特定名词形式",
-  "point": "特定名词形式",
-  "objective": "依据开源题库整理的“特定名词形式”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "He would like some _____ to drink.",
-    "water",
-    "waters",
-    "a water",
-    "some waters",
-    "water 表示水，是不可数名词；some 可修饰不可数名词，因此用 water，不加 -s，也不加 a。"
-   ],
-   [
-    "2",
-    "There is some _____ on the table.",
-    "bread",
-    "a bread",
-    "breads",
-    "a breads",
-    "bread 表示面包时通常是不可数名词，不能直接说 a bread。表示一块面包可说 a piece of bread。"
-   ],
-   [
-    "3",
-    "There are two _____ under the desk.",
-    "boxes",
-    "box",
-    "boxs",
-    "a box",
-    "box 是可数名词，变复数时通常在词尾加 -es，因此 two boxes 正确。"
-   ],
-   [
-    "4",
-    "We had _____ for dinner.",
-    "some chicken",
-    "a chicken",
-    "chickens",
-    "a chickens",
-    "句中表示晚餐吃的“鸡肉”，chicken 是不可数名词，因此用 some chicken。表示一只鸡时才说 a chicken。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "I have a _____ of trousers.",
-    "answer": "pair",
-    "explanation": "trousers 通常以复数形式出现，表示一条裤子时要用 a pair of trousers。",
-    "id": "b1"
-   },
-   {
-    "prompt": "The teacher gave us two _____ of information.",
-    "answer": "piece",
-    "explanation": "information 是不可数名词，不能直接说 two informations。表示两条信息时，可说 two pieces of information。",
-    "id": "b2"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u041",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语法：favourite",
-  "point": "语法：favourite",
-  "objective": "依据开源题库整理的“语法：favourite”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Beef is _____ favourite food.",
-    "my",
-    "me",
-    "I",
-    "mine",
-    "这里需要形容词性物主代词 my 来修饰名词 food。"
-   ],
-   [
-    "2",
-    "选出询问“你最喜欢什么颜色？”的正确句子。",
-    "What’s your favourite colour?",
-    "What favourite is your colour?",
-    "What your colour favourite?",
-    "What’s colour your favourite?",
-    "询问对方最喜欢的颜色，可以用“What’s your favourite colour?”"
-   ],
-   [
-    "3",
-    "选出正确表达“她最喜欢的动物是熊猫”的句子。",
-    "Her favourite animal is the panda.",
-    "She favourite animal are the panda.",
-    "Her favourite is animal the panda.",
-    "Hers favourite animal is the panda.",
-    "favourite 放在名词 animal 前；主语 Her favourite animal 是单数，所以用 is。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "English is my _____ subject.（最喜欢的）",
-    "answer": "favourite",
-    "explanation": "favourite 意为“最喜欢的”，可以放在名词 subject 前。",
-    "id": "b1"
-   },
-   {
-    "prompt": "My favourite food is rice. What’s _____?（你的最喜欢的食物）",
-    "answer": "mine",
-    "explanation": "空格后没有名词，应用名词性物主代词 mine。若后面有 food，则应说 my favourite food。",
-    "id": "b2"
-   },
-   {
-    "prompt": "用 favourite 补全句子：_____ _____ _____ is football.（我最喜欢的运动是足球。）",
-    "answer": "My favourite sport is football.",
-    "explanation": "用“My favourite + 名词 + is + 喜欢的事物”回答；favourite sport 是单数，因此用 is。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u042",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "空间位置的综合描述",
-  "point": "空间位置的综合描述",
-  "objective": "依据开源题库整理的“空间位置的综合描述”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "The ball is ______ the dog and the cat.",
-    "between",
-    "on",
-    "above",
-    "in",
-    "表示球在狗和猫这两个参照物之间，用 between；结构为 between A and B。"
-   ],
-   [
-    "2",
-    "The schoolbag is ______ the chair.（书包在椅子后面。）",
-    "behind",
-    "between",
-    "above",
-    "in",
-    "behind 表示“在……后面”，句意为书包在椅子后面。"
-   ],
-   [
-    "3",
-    "The bike is ______ the house.（自行车在房子前面。）",
-    "in front of",
-    "beside",
-    "behind",
-    "between",
-    "in front of 表示“在……前面”，句意为自行车在房子前面。"
-   ],
-   [
-    "4",
-    "The computer is ______ the desk.",
-    "on",
-    "in",
-    "under",
-    "above",
-    "电脑放在桌子上，常用 on。"
-   ],
-   [
-    "5",
-    "There is a tree ______ the house.",
-    "in front of",
-    "on",
-    "between",
-    "under",
-    "逻辑上房前有树最合理。"
-   ],
-   [
-    "6",
-    "Match the furniture words.「clock」应连接哪一项？",
-    "钟",
-    "水瓶",
-    "自行车",
-    "植物",
-    "基本的家居/生活用品辨析。"
-   ],
-   [
-    "7",
-    "Match the furniture words.「plant」应连接哪一项？",
-    "植物",
-    "水瓶",
-    "自行车",
-    "钟",
-    "基本的家居/生活用品辨析。"
-   ],
-   [
-    "8",
-    "Match the furniture words.「water bottle」应连接哪一项？",
-    "水瓶",
-    "自行车",
-    "钟",
-    "植物",
-    "基本的家居/生活用品辨析。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "连词成句：[The, is, plant, beside, clock, the]",
-    "answer": "The plant is beside the clock.",
-    "explanation": "连词成句时按“物品 + is + 方位介词 + 参照物”的语序排列：The plant is beside the clock.",
-    "id": "b1"
-   },
-   {
-    "prompt": "连词成句：[the, cat, is, on, the, box]",
-    "answer": "The cat is on the box.",
-    "explanation": "表示猫在盒子上面，使用 on；句子按“物品 + is + 方位介词短语 + 参照物”组织。",
-    "id": "b2"
-   },
-   {
-    "prompt": "根据中文写句子：台灯在书桌上方。（lamp, above, desk）",
-    "answer": "The lamp is above the desk.",
-    "explanation": "above 表示“在……上方”，常用于描述物体位于另一物体上方但不强调接触。",
-    "id": "b3"
-   },
-   {
-    "prompt": "There are ______ (许多) books on the shelf.",
-    "answer": "many",
-    "explanation": "修饰复数 books 可用 many。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u043",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "空间位置的综合描述",
-  "point": "空间位置的综合描述",
-  "objective": "依据开源题库整理的“空间位置的综合描述”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Match the furniture words.「bike」应连接哪一项？",
-    "自行车",
-    "水瓶",
-    "钟",
-    "植物",
-    "基本的家居/生活用品辨析。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u044",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音辨析",
-  "point": "语音辨析",
-  "objective": "依据开源题库整理的“语音辨析”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Which word has a different sound for 'ow'?",
-    "snow",
-    "flower",
-    "down",
-    "how",
-    "snow中的ow读/əʊ/，flower、down和how中的ow读/aʊ/，所以snow的发音不同。"
-   ],
-   [
-    "2",
-    "Which word has a different sound for the letter 'a'?",
-    "cake",
-    "cat",
-    "map",
-    "bag",
-    "cake中的a读/eɪ/；cat、map和bag中的a读/æ/。"
-   ],
-   [
-    "3",
-    "Which word has a different vowel sound?",
-    "sheep",
-    "bread",
-    "head",
-    "ready",
-    "sheep中的ee读长音/iː/；bread、head和ready中的ea读/e/。"
-   ],
-   [
-    "4",
-    "Which word has a different sound for 'th'?",
-    "three",
-    "this",
-    "that",
-    "there",
-    "three中的th读清辅音/θ/；this、that和there中的th读浊辅音/ð/。"
-   ],
-   [
-    "5",
-    "Which word has a different sound for 'oo'?",
-    "book",
-    "moon",
-    "food",
-    "school",
-    "book中的oo读/ʊ/；moon、food和school中的oo读/uː/。"
-   ],
-   [
-    "6",
-    "True or false: The letters “gh” are silent in the word “night”. Answer: True.",
-    "正确",
-    "错误",
-    "night 中的 gh 通常不发音，单词读作 /naɪt/，所以该判断正确。"
-   ],
-   [
-    "7",
-    "'slow' 和 'yellow' 中 'ow' 的读音相同。",
-    "正确",
-    "错误",
-    "都发 /əʊ/。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u045",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "句意理解",
-  "point": "句意理解",
-  "objective": "依据开源题库整理的“句意理解”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "The fish is too _____. Please give me some water.",
-    "salty",
-    "sweet",
-    "fresh",
-    "delicious",
-    "句子说鱼太咸了，所以需要水。salty 意为“咸的”。"
-   ],
-   [
-    "2",
-    "Lily gets up at half past six. This means Lily wakes up at 6:30 in the morning.",
-    "错误",
-    "正确",
-    "句子说莉莉六点半起床，意思是她早晨起床的时间是六点半。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "Tom likes dogs _____ they are friendly.（汤姆喜欢狗，因为它们很友好。）",
-    "answer": "because",
-    "explanation": "后半句说明了汤姆喜欢狗的原因，因此用 because（因为）连接。",
-    "id": "b1"
-   },
-   {
-    "prompt": "请写出句子的意思：The window is open.",
-    "answer": "窗户是开着的。",
-    "explanation": "The window 是“窗户”，is open 是“是开着的”。整句话描述窗户当前的状态。",
-    "id": "b2"
-   },
-   {
-    "prompt": "Where is her bag? Her bag is under the desk. 请用中文回答。",
-    "answer": "她的书包在桌子下面。",
-    "explanation": "Her bag 表示“她的书包”，under the desk 表示“在桌子下面”。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u046",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食名词",
-  "point": "饮食名词",
-  "objective": "依据开源题库整理的“饮食名词”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "判断正误：We can say “a rice” to mean “一碗米饭”。",
-    "错误",
-    "正确",
-    "rice 通常作不可数名词，不能直接说 a rice。可以说 some rice 或 a bowl of rice。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "I'd like a chicken _____ for lunch.",
-    "answer": "sandwich",
-    "explanation": "chicken sandwich 表示“鸡肉三明治”，sandwich 是饮食名词。",
-    "id": "b1"
-   },
-   {
-    "prompt": "I'd like some _____ for breakfast.",
-    "answer": "bread",
-    "explanation": "bread 意为“面包”，句意是“早餐我想吃一些面包”。表示一些面包可用 some bread。",
-    "id": "b2"
-   },
-   {
-    "prompt": "I drink a glass of _____ every morning.",
-    "answer": "milk",
-    "explanation": "milk 意为“牛奶”，通常作不可数名词，可以说 some milk。",
-    "id": "b3"
-   },
-   {
-    "prompt": "There are two _____ on the plate. (egg)",
-    "answer": "eggs",
-    "explanation": "egg 是可数名词；句中 two 表示两个，因此要用复数 eggs。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u047",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食意愿",
-  "point": "饮食意愿",
-  "objective": "依据开源题库整理的“饮食意愿”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "I'd like... 是 I would like... 的缩写形式。",
-    "正确",
-    "错误",
-    "这是标准的缩写规则。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "What _____ you like to eat?",
-    "answer": "would",
-    "explanation": "询问对方想吃什么的常用句型是“What would you like to eat?”",
-    "id": "b1"
-   },
-   {
-    "prompt": "—What would you like to eat? —_____ some noodles, please.",
-    "answer": "I’d like",
-    "explanation": "表示“我想要……”可用“I’d like…”，I’d是I would的缩写。",
-    "id": "b2"
-   },
-   {
-    "prompt": "_____ you like some bread?",
-    "answer": "Would",
-    "explanation": "询问对方是否想要某种食物，用“Would you like…?”；句首首字母大写。",
-    "id": "b3"
-   },
-   {
-    "prompt": "“Would you like some milk?”“_____” （接受牛奶）",
-    "answer": "Yes, please.",
-    "explanation": "接受对方提供的食物时，可以礼貌地回答“Yes, please.”",
-    "id": "b4"
-   },
-   {
-    "prompt": "“Would you like some cake?”“_____” （礼貌拒绝）",
-    "answer": "No, thank you.",
-    "explanation": "礼貌地拒绝食物时，可以说“No, thank you.”",
-    "id": "b5"
-   },
-   {
-    "prompt": "根据答句补全问句：—_____? —I’d like some rice.",
-    "answer": "What would you like to eat?",
-    "explanation": "询问对方想吃什么，可用“What would you like to eat?”",
-    "id": "b6"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u048",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "核心词汇匹配",
-  "point": "核心词汇匹配",
-  "objective": "依据开源题库整理的“核心词汇匹配”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "healthy 的意思是什么？",
-    "健康的",
-    "美味的",
-    "新鲜的",
-    "渴的",
-    "Healthy 的意思是“健康的”，不是“新鲜的”。"
-   ],
-   [
-    "2",
-    "单词 chicken 的意思是什么？",
-    "鸡肉",
-    "牛肉",
-    "葡萄",
-    "洋葱",
-    "Chicken 的意思是“鸡肉”，不是牛肉、葡萄或洋葱。"
-   ],
-   [
-    "3",
-    "单词 carrots 的意思是什么？",
-    "胡萝卜",
-    "鱼肉",
-    "甜的",
-    "咸的",
-    "Carrots 的意思是“胡萝卜”，其他选项分别是“鱼肉”“甜的”和“咸的”。"
-   ],
-   [
-    "4",
-    "单词 milk 的意思是什么？",
-    "牛奶",
-    "西红柿",
-    "酸的",
-    "辣的",
-    "milk 的意思是“牛奶”。tomatoes 是“西红柿”，sour 是“酸的”，hot 描述食物时可以表示“辣的”。"
-   ],
-   [
-    "5",
-    "“hungry”是什么意思？",
-    "饿的",
-    "土豆",
-    "果汁",
-    "卷心菜",
-    "hungry 的意思是“饿的”，不是“土豆”或“果汁”。"
-   ],
-   [
-    "6",
-    "rice 的中文意思是什么？",
-    "米饭",
-    "茶",
-    "面包",
-    "面条",
-    "Rice 的意思是“米饭”，不是“面包”。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u049",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "常用句型",
-  "point": "常用句型",
-  "objective": "依据开源题库整理的“常用句型”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "连词成句，并补上标点：",
-    "answer": "What,would,you,like",
-    "explanation": "这是询问对方想要什么的常用句型：What would you like? 疑问词 What 放句首，后接 would you like。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u050",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食名词与味道形容词",
-  "point": "饮食名词与味道形容词",
-  "objective": "依据开源题库整理的“饮食名词与味道形容词”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Which word is a food noun?",
-    "A. apple",
-    "B. sweet",
-    "C. sour",
-    "D. salty",
-    "Apple表示“苹果”，是饮食名词；sweet表示“甜的”，是味道形容词。"
-   ],
-   [
-    "2",
-    "“Sweet” means “甜的”.",
-    "正确",
-    "错误",
-    "Sweet意为“甜的”，可以用来描述蛋糕的味道。"
-   ],
-   [
-    "3",
-    "The soup ______ salty.（汤尝起来是咸的。）",
-    "B. salty",
-    "A. sweet",
-    "C. sour",
-    "D. bitter",
-    "Salty意为“咸的”。句子主语The soup是单数，taste需要加-s，组成tastes salty。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "A lemon tastes ______.（柠檬尝起来是酸的。）",
-    "answer": "sour",
-    "explanation": "Lemon通常味道很酸，sour意为“酸的”。",
-    "id": "b1"
-   },
-   {
-    "prompt": "连词成句：sweet / apples / taste / The",
-    "answer": "The apples taste sweet.",
-    "explanation": "可用“The + 食物 + taste + 形容词”描述味道。Apples是复数，所以用taste，不加-s。",
-    "id": "b2"
-   },
-   {
-    "prompt": "填入合适的味道形容词：The milk tastes ______.（这牛奶尝起来是苦的。）",
-    "answer": "bitter",
-    "explanation": "Bitter意为“苦的”。Milk（牛奶）和bitter搭配，表示牛奶尝起来是苦的。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u051",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "表达饮食意愿与偏好",
-  "point": "表达饮食意愿与偏好",
-  "objective": "依据开源题库整理的“表达饮食意愿与偏好”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "判断正误：问句“Do you like fish?”的否定回答可以是“No, I’m not.”",
-    "错误",
-    "正确",
-    "Do you like...? 的否定回答是 No, I don’t.，不是 No, I’m not.。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "根据中文写句子：我想要一些牛奶。",
-    "answer": "I’d like some milk.",
-    "explanation": "表达“我想要……”可以用 I’d like + 名词。milk 是不可数名词，前面可用 some。",
-    "id": "b1"
-   },
-   {
-    "prompt": "填入合适的词：I’d like ___ (eat) an apple.",
-    "answer": "to eat",
-    "explanation": "would like 后接动作时，要用 would like to + 动词原形，因此填 to eat。",
-    "id": "b2"
-   },
-   {
-    "prompt": "根据中文写句子：我喜欢苹果。",
-    "answer": "I like apples.",
-    "explanation": "表达喜欢某种食物可用 I like + 食物名称。表示一般喜好时，食物名称常用复数形式 apples。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u052",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "名词复数的变化规则",
-  "point": "名词复数的变化规则",
-  "objective": "依据开源题库整理的“名词复数的变化规则”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "选择child的正确复数形式。",
-    "children",
-    "childs",
-    "childes",
-    "childrens",
-    "child的复数是不规则变化，正确形式是children。"
-   ],
-   [
-    "2",
-    "判断正误：以-s、-x、-ch或-sh结尾的名词，变复数时通常加-es。",
-    "正确",
-    "错误",
-    "以-s、-x、-ch或-sh结尾的名词，变复数时通常加-es。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "将单词book变为复数：two ____.",
-    "answer": "books",
-    "explanation": "book不是特殊结尾的名词，变复数时通常直接加-s：book—books。",
-    "id": "b1"
-   },
-   {
-    "prompt": "将单词box变为复数：three ____.",
-    "answer": "boxes",
-    "explanation": "box以字母x结尾，变复数时通常加-es：box—boxes。",
-    "id": "b2"
-   },
-   {
-    "prompt": "将单词baby变为复数：two ____.",
-    "answer": "babies",
-    "explanation": "baby以辅音字母b加y结尾，变复数时去掉y，再加-ies：baby—babies。",
-    "id": "b3"
-   },
-   {
-    "prompt": "将单词toy变为复数：many ____.",
-    "answer": "toys",
-    "explanation": "toy中的y前面是元音字母o，因此直接加-s：toy—toys。",
-    "id": "b4"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u053",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语音：字母组合ow的发音规律",
-  "point": "语音：字母组合ow的发音规律",
-  "objective": "依据开源题库整理的“语音：字母组合ow的发音规律”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "判断：how和snow中的ow发音不同。",
-    "正确",
-    "错误",
-    "how中的ow通常发/aʊ/，snow中的ow通常发/əʊ/（美式英语常读/oʊ/），两者发音不同。"
-   ]
-  ],
-  "fill": [
-   {
-    "prompt": "填空：brown中的字母组合ow通常发音为______。",
-    "answer": "/aʊ/",
-    "explanation": "brown中的ow发/aʊ/，与cow、down中的ow发音相同。",
-    "id": "b1"
-   },
-   {
-    "prompt": "从下面的单词中找出ow发/əʊ/（美式英语常读/oʊ/）的单词：how、snow、town、cow。",
-    "answer": "snow",
-    "explanation": "snow中的ow发/əʊ/（美式英语常读/oʊ/）；how、town和cow中的ow发/aʊ/。",
-    "id": "b2"
-   },
-   {
-    "prompt": "写出下列单词中ow的常见读音：1. now；2. window。",
-    "answer": "1. /aʊ/；2. /əʊ/（美式英语常读/oʊ/）",
-    "explanation": "now中的ow发/aʊ/，而window中的ow发/əʊ/（美式英语常读/oʊ/）。",
-    "id": "b3"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u054",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食名单",
-  "point": "饮食名单",
-  "objective": "依据开源题库整理的“饮食名单”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Tomatoes 翻译成中文是 '土豆'。",
-    "错误",
-    "正确",
-    "Tomatoes是西红柿，土豆是potatoes。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u055",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语法规则",
-  "point": "语法规则",
-  "objective": "依据开源题库整理的“语法规则”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "在句子 'He would like some soup.' 中，soup不能加s。",
-    "正确",
-    "错误",
-    "soup通常作为不可数名词使用。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u056",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "饮食词汇",
-  "point": "饮食词汇",
-  "objective": "依据开源题库整理的“饮食词汇”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Today is Monday. We have _____ on Mondays.",
-    "beef",
-    "hot dogs",
-    "sweet",
-    "fresh",
-    "名词作宾语，beef最合适。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u057",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "语法：would like to",
-  "point": "语法：would like to",
-  "objective": "依据开源题库整理的“语法：would like to”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "I'd like _____ some noodles.",
-    "to eat",
-    "eat",
-    "eating",
-    "eats",
-    "would like to do sth 固定结构。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u058",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "名词辨析",
-  "point": "名词辨析",
-  "objective": "依据开源题库整理的“名词辨析”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "My father likes _____. They are healthy.",
-    "vegetables",
-    "hamburger",
-    "ice cream",
-    "cake",
-    "vegetables被公认为健康的。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u059",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "情景对话",
-  "point": "情景对话",
-  "objective": "依据开源题库整理的“情景对话”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "—What would you like to drink? —_____.",
-    "Apple juice, please.",
-    "I'd like some rice.",
-    "I like apples.",
-    "I'm hungry.",
-    "针对drink的询问回答具体的饮料。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u060",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "物主代词",
-  "point": "物主代词",
-  "objective": "依据开源题库整理的“物主代词”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "They are _____ favourite food.",
-    "your",
-    "you",
-    "him",
-    "she",
-    "修饰名词用形容词性物主代词。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u061",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "形容词位置",
-  "point": "形容词位置",
-  "objective": "依据开源题库整理的“形容词位置”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "The milk is _____.",
-    "sweet",
-    "thirsty",
-    "dry",
-    "hungry",
-    "形容牛奶味道甜。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u062",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "拼写检查",
-  "point": "拼写检查",
-  "objective": "依据开源题库整理的“拼写检查”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Which one is spelled correctly?",
-    "sandwiches",
-    "sandwichs",
-    "sandwicheses",
-    "sandwhichs",
-    "sandwich复数的正确形式。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u063",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "词义理解",
-  "point": "词义理解",
-  "objective": "依据开源题库整理的“词义理解”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "Don't eat too much _____. It's not healthy.",
-    "ice cream",
-    "salad",
-    "fruit",
-    "water",
-    "在选项中，ice cream多吃被视为不健康的（糖分高）。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u064",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "指示代词",
-  "point": "指示代词",
-  "objective": "依据开源题库整理的“指示代词”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "I love _____. They are delicious.",
-    "carrots",
-    "carrot",
-    "tomato",
-    "an apple",
-    "they 指代复数名词。"
-   ]
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u065",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "日常表达",
-  "point": "日常表达",
-  "objective": "依据开源题库整理的“日常表达”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "I am _____. I'd like some water.",
-    "answer": "thirsty",
-    "explanation": "想喝水是因为渴（thirsty）。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u066",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "名词变复数",
-  "point": "名词变复数",
-  "objective": "依据开源题库整理的“名词变复数”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "Sarah likes _____. She eats two every day.",
-    "answer": "apples",
-    "explanation": "eats two 指示后面接名词复数。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u067",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "形容词",
-  "point": "形容词",
-  "objective": "依据开源题库整理的“形容词”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [],
-  "fill": [
-   {
-    "prompt": "The vegetables are very _____. Just from the farm.",
-    "answer": "fresh",
-    "explanation": "刚从农场采摘形容为fresh。",
-    "id": "b1"
-   }
-  ]
- },
- {
-  "id": "kb-cc-en-5f-u068",
-  "grade": "五年级",
-  "subject": "英语",
-  "term": "上册",
-  "edition": "自学知识点",
-  "unit": "描述词匹配",
-  "point": "描述词匹配",
-  "objective": "依据开源题库整理的“描述词匹配”专项练习。",
-  "example": "完成本站题目并阅读解析即可继续前进。",
-  "source": "https://github.com/wuwangzhang1216/congcong-school",
-  "practice": [
-   [
-    "1",
-    "将形容词与其描述的对象连线。「hungry」应连接哪一项？",
-    "饥饿的",
-    "美味的",
-    "洋葱",
-    "三明治",
-    "形容词与名词的合理对应。"
-   ],
-   [
-    "2",
-    "将形容词与其描述的对象连线。「sandwich」应连接哪一项？",
-    "三明治",
-    "美味的",
-    "洋葱",
-    "饥饿的",
-    "形容词与名词的合理对应。"
-   ],
-   [
-    "3",
-    "将形容词与其描述的对象连线。「delicious」应连接哪一项？",
-    "美味的",
-    "洋葱",
-    "饥饿的",
-    "三明治",
-    "形容词与名词的合理对应。"
-   ],
-   [
-    "4",
-    "将形容词与其描述的对象连线。「onions」应连接哪一项？",
-    "洋葱",
-    "美味的",
-    "饥饿的",
-    "三明治",
-    "形容词与名词的合理对应。"
-   ]
   ]
  }
 ]

@@ -18,6 +18,7 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
+from textbook_toc import chapter_label
 
 SRC_DIR = "/tmp/cs_quizzes"
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "knowledge")
@@ -146,6 +147,16 @@ def main():
     buckets = defaultdict(list)   # (subject, grade, term) -> [(point, payload, order, unit_no)]
     seen = set()
     stats = Counter()
+    # 第一遍:由 unit_test 建立 知识点→出现过的教材单元集合,供综合卷归属。
+    kp_units = defaultdict(lambda: defaultdict(set))
+    for path in files:
+        subject, grade, term, unit_no = parse_meta(path)
+        data = json.load(open(path))
+        for q in data.get("unit_test", {}).get("questions", []):
+            kp = (q.get("knowledge_point") or "").strip()
+            if kp:
+                kp_units[(subject, grade, term)][kp].add(unit_no)
+    chapter_load = Counter()   # (subject,grade,term,unit_no) -> 已归入题数,用于均衡
     for path in files:
         subject, grade, term, unit_no = parse_meta(path)
         data = json.load(open(path))
@@ -159,6 +170,19 @@ def main():
                     stats["dup_prompt"] += 1
                     continue
                 seen.add(key)
+                if section == "exam":
+                    # 综合卷题目按知识点归属到其出现过的单元,选题量最少的以均衡;
+                    # 知识点未在本册单元卷出现的,分给本册题量最少的单元,保证留在本教材内。
+                    homes = kp_units[(subject, grade, term)].get(
+                        (q.get("knowledge_point") or "").strip())
+                    if homes:
+                        unit_no = min(homes, key=lambda u: chapter_load[(subject, grade, term, u)])
+                    else:
+                        unit_no = min(chapter_load and [u for (su, gr, te, u) in chapter_load
+                                                        if (su, gr, te) == (subject, grade, term)] or [1],
+                                      key=lambda u: chapter_load[(subject, grade, term, u)])
+                        stats["exam_fallback"] += 1
+                chapter_load[(subject, grade, term, unit_no)] += 1
                 kind = q.get("type")
                 point = (q.get("knowledge_point") or data.get("unit") or "综合").strip() or "综合"
                 payload = None
@@ -188,20 +212,20 @@ def main():
     grand = 0
     per_grade = Counter()
     for (subject, grade, term), items in sorted(buckets.items()):
+        # 按 (教材章, 知识点) 分组:知识点在多章出现时按章拆开,各自挂真实章号。
         groups = defaultdict(list)
         for point, payload, order, unit_no in items:
-            groups[point].append((payload, order, unit_no))
+            groups[(unit_no, point)].append(payload)
         units = []
-        for point in sorted(groups, key=lambda p: min(i[1] for i in groups[p])):
-            chunk, ref_unit = [], None
-            for payload, order, unit_no in sorted(groups[point], key=lambda i: i[1]):
+        for unit_no, point in sorted(groups):
+            chunk = []
+            for payload in groups[(unit_no, point)]:
                 chunk.append(payload)
-                ref_unit = ref_unit or unit_no
                 if len(chunk) >= MAX_PER_UNIT:
-                    units.append((point, ref_unit, chunk))
-                    chunk, ref_unit = [], None
+                    units.append((point, unit_no, chunk))
+                    chunk = []
             if chunk:
-                units.append((point, items[0][3], chunk))
+                units.append((point, unit_no, chunk))
         out = []
         for idx, (point, unit_no, chunk) in enumerate(units, 1):
             rows, fills = [], []
@@ -217,6 +241,8 @@ def main():
                 "id": "kb-cc-%s-%s%s-u%03d" % (PREFIX[subject], GRADE_CODE[grade], TERM_CODE[term], idx),
                 "grade": grade, "subject": subject, "term": term,
                 "edition": "自学知识点",
+                "chapter": (f"人教PEP·Unit {unit_no}" if subject == "英语"
+                            else chapter_label(subject, grade, term, unit_no)),
                 "unit": point[:24],
                 "point": point[:24],
                 "objective": "依据开源题库整理的“%s”专项练习。" % point[:20],

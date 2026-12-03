@@ -44,7 +44,11 @@ fun Main.play() {
     if (budget.exhausted()) return rest()
     val run = JSONObject(data.getString("run",null) ?: return home())
     val key = run.getString("key")
-    val level = levels.firstOrNull { it.getString("id") == key } ?: run { message("原关卡暂不可用，进度已保留"); return map() }
+    val level = levels.firstOrNull { it.getString("id") == key } ?: run {
+        data.edit().remove("run").commit()
+        message("题库已更新，上次闯关进度已重置")
+        return map()
+    }
     val items = run.getJSONArray("items")
     val index = run.getInt("index")
     val qid = items.getString(index)
