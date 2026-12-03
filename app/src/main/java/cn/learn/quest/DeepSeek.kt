@@ -30,9 +30,39 @@ internal object DeepSeek {
         } finally { connection.disconnect() }
     }.getOrNull()
 
-    /** 生成给小学生的中文短故事；失败返回 null，由调用方回退内置故事。 */
-    fun story(prompt: String): String? =
-        chat(JSONArray().put(JSONObject().put("role", "user").put("content", prompt)), 384, 1.0)
+    /** 流式生成给小学生的中文短故事:每段文本经 onDelta 回调(IO 线程),返回全文;失败返回 null。 */
+    fun storyStream(prompt: String, onDelta: (String) -> Unit): String? = runCatching {
+        if (!ready()) return null
+        val connection = URL("https://api.deepseek.com/chat/completions").openConnection() as HttpsURLConnection
+        try {
+            connection.requestMethod = "POST"
+            connection.connectTimeout = 8000
+            connection.readTimeout = 30000
+            connection.doOutput = true
+            connection.setRequestProperty("Authorization", "Bearer ${BuildConfig.DEEPSEEK_KEY}")
+            connection.setRequestProperty("Content-Type", "application/json")
+            val payload = JSONObject().put("model", BuildConfig.DEEPSEEK_MODEL).put("max_tokens", 384)
+                .put("stream", true)
+                .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", prompt)))
+            connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+            if (connection.responseCode !in 200..299) return@runCatching null
+            val full = StringBuilder()
+            java.io.BufferedReader(java.io.InputStreamReader(connection.inputStream, Charsets.UTF_8)).use { reader ->
+                while (true) {
+                    val line = reader.readLine() ?: break
+                    if (!line.startsWith("data:")) continue
+                    val data = line.removePrefix("data:").trim()
+                    if (data == "[DONE]") break
+                    val delta = runCatching {
+                        JSONObject(data).getJSONArray("choices").getJSONObject(0)
+                            .getJSONObject("delta").optString("content")
+                    }.getOrNull() ?: continue
+                    if (delta.isNotEmpty()) { full.append(delta); onDelta(delta) }
+                }
+            }
+            full.toString().ifEmpty { null }
+        } finally { connection.disconnect() }
+    }.getOrNull()
 
     /**
      * 判断填空作答与标准答案是否语义等价（如“三十二点四”对“32.4”）。

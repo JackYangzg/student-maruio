@@ -99,7 +99,12 @@ internal fun Main.storyLetter(run:JSONObject) {
         }
         if(run.has("storyText") || !DeepSeek.ready()) show(run.optString("storyText",scene.local))
         else Thread {
-            val story=DeepSeek.story(storyPrompt(scene,limit)) ?: scene.local
+            // 流式展现:生成一段写一段,信纸像被逐字写出来。
+            val streamed = StringBuilder()
+            val story = DeepSeek.storyStream(storyPrompt(scene,limit)) { delta ->
+                streamed.append(delta)
+                runOnUiThread { if(root.isAttachedToWindow && page=="story") body.text = streamed.toString() }
+            } ?: scene.local
             runOnUiThread { if(root.isAttachedToWindow && page=="story") show(story) }
         }.start()
     }
