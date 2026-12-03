@@ -50,6 +50,7 @@ fun Main.begin(level: JSONObject, review: Boolean) {
     if (data.contains("run")) confirm("用本次练习替换未完成的关卡？",start) else start()
 }
 fun Main.play() {
+    if (budget.exhausted()) return rest()
     val run = JSONObject(data.getString("run",null) ?: return home())
     val key = run.getString("key")
     val level = pack.objects().first { it.getString("id") == key }
@@ -66,7 +67,8 @@ fun Main.play() {
                 val ok = option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
-                data.edit().putString("run",run.toString())
+                val known = data.getStringSet("known:$key",emptySet()).orEmpty()
+                data.edit().putString("run",run.toString()).putStringSet("known:$key",if (ok) known + qid else known - qid)
                     .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
                 play()
             }
@@ -95,6 +97,9 @@ fun Main.settle(run: JSONObject) {
         edit.putInt("best:$key",best).putInt("latest:$key",score)
             .putInt("stars:$key",if (best == 6) 3 else if (best >= 3) 2 else 1)
     } else edit.putInt("reviews:$key",data.getInt("reviews:$key",0)+1)
+    val today = java.time.LocalDate.now().toString()
+    val days = data.getStringSet("days",emptySet()).orEmpty()
+    edit.putStringSet("days",days + today)
     edit.putInt("coins",data.getInt("coins",0)+score)
         .putInt("finishes:$key",data.getInt("finishes:$key",0)+1).commit()
     screen("result","抵达终点！")

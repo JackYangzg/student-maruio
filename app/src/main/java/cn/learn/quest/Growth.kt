@@ -1,0 +1,54 @@
+package cn.learn.quest
+
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import java.time.LocalDate
+
+class StudyClock(private val app: Main) {
+    private val handler = Handler(Looper.getMainLooper())
+    private var start: Long? = null
+    private var owner = ""
+    private var date = ""
+    private val tick = object : Runnable {
+        override fun run() {
+            leave()
+            if (exhausted()) app.rest() else enter()
+        }
+    }
+    private fun today() = LocalDate.now().toString()
+    fun exhausted() = app.data.getLong("usage:" + today(),0) >= app.data.getInt("limit",20) * 60000L
+    fun enter() {
+        if (start != null) return
+        start = SystemClock.elapsedRealtime()
+        owner = app.id
+        date = today()
+        handler.postDelayed(tick,1000)
+    }
+    fun leave() {
+        handler.removeCallbacks(tick)
+        val since = start ?: return
+        start = null
+        if (owner != app.id) return
+        val key = "usage:$date"
+        app.data.edit().putLong(key,app.data.getLong(key,0) + SystemClock.elapsedRealtime() - since).commit()
+    }
+}
+fun Main.growth() {
+    screen("growth","我的成长册")
+    val days = data.getStringSet("days",emptySet()).orEmpty().size
+    label("学习 $days 天 · 金币 " + data.getInt("coins",0))
+    pack.objects().forEach { level ->
+        val key = level.getString("id")
+        val stars = data.getInt("stars:$key",0)
+        val reviews = data.getInt("reviews:$key",0)
+        val known = data.getStringSet("known:$key",emptySet()).orEmpty().size
+        label(level.getString("subject") + " · " + level.getString("point"),22)
+        label("★".repeat(stars) + "☆".repeat(3-stars) + "   最佳 " + data.getInt("best:$key",0) +
+            "/6 · 最近 " + data.getInt("latest:$key",0) + "/6\n当前掌握 $known/6 道 · 已复练 $reviews 次")
+        if (stars > 0) label("徽章 · 探险先锋")
+        if (reviews > 0) label("徽章 · 温故知新")
+        if (stars == 3) label("里程碑 · 完整掌握本体验单元")
+    }
+    button("返回探险岛") { home() }
+}

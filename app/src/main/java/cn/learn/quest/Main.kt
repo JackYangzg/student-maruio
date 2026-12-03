@@ -29,7 +29,9 @@ class Main : Activity() {
     }
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     fun screen(key: String, title: String) {
+        budget.leave()
         page = key
+        if (key == "game") budget.enter()
         val scroll = ScrollView(this)
         panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -112,6 +114,11 @@ class Main : Activity() {
     fun parent() {
         screen("parent","家长中心")
         if (id.isNotEmpty()) {
+            label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")
+            button("调整每日时长") {
+                val limits = listOf(10,20,30,45,60)
+                AlertDialog.Builder(this).setItems(limits.map { "$it 分钟" }.toTypedArray()) { _, i -> data.edit().putInt("limit",limits[i]).commit(); parent() }.show()
+            }
             label(data.getString("name","")!!)
             button("删除此档案及学习记录") { confirm("删除此档案？") {
                 global.edit().putStringSet("ids",(profiles - id).toSet()).commit()
@@ -139,11 +146,20 @@ class Main : Activity() {
     }
     fun home() {
         screen("home",data.getString("name","")!! + "的探险岛")
+        button("我的成长册") { growth() }
         button("课程地图") { map() }
         if (data.contains("run")) button("继续上次闯关") { play() }
         button("家长中心") { gate() }
         button("切换档案") { chooser() }
     }
+    val budget by lazy { StudyClock(this) }
+    fun rest() {
+        screen("rest","休息一下吧")
+        label("今天已达到家长设定的闯关时长。进度已保存，明天可以继续。")
+        button("返回探险岛") { home() }
+    }
+    override fun onPause() { budget.leave(); super.onPause() }
+    override fun onResume() { super.onResume(); if (page == "game") budget.enter() }
     @Deprecated("Platform back navigation")
     override fun onBackPressed() {
         when (page) {
