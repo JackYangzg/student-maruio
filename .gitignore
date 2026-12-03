@@ -29,3 +29,7 @@ misc.xml
 deploymentTargetDropDown.xml
 .DS_Store
 *.log
+
+# Python bytecode
+__pycache__/
+*.py[cod]
