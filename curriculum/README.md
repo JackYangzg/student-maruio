@@ -25,6 +25,6 @@
 }
 ```
 
-开放前，关卡与题目的 copyright 均须为“已授权”。每题需要唯一 id、prompt、options、answer、explanation、source、type、tag、review 和 reviewers。review 为“已双审”，reviewers 记录两位实际审校人。打包校验核对字段，教研与版权负责人留存签核证据。当前答题界面支持带选项的题型。
+开放前，关卡与题目的 copyright 均须为“已授权”。每题需要唯一 id、prompt、answer、explanation、source、type、tag、review 和 reviewers。review 为“已双审”，reviewers 记录两位实际审校人。打包校验核对字段，教研与版权负责人留存签核证据。选择题配置 options；填空题设置 type 为“填空”，提供 answer 和可选的 aliases 字符串数组，允许省略 options。
 
 已发布 ID 对应固定的知识点与题意。实质改版时分配新关卡和题目 ID。回滚时恢复上一版本源 JSON，重新生成资源并构建新版 APK。

@@ -37,7 +37,7 @@ class StudyClock(private val app: Main) {
 fun Main.growth() {
     screen("growth","我的成长册")
     val days = data.getStringSet("days",emptySet()).orEmpty().size
-    label("学习 $days 天 · 金币 " + data.getInt("coins",0))
+    label("学习 $days 天 · 金币 " + data.getInt("coins",0) + " · 经验 " + data.getInt("xp",0))
     for (book in library.books) {
         val entries = book.getJSONArray("levels").objects().filter { it in levels }
         if (entries.isEmpty()) continue
@@ -62,6 +62,7 @@ private fun Main.chapterGrowth(title: String, entries: List<org.json.JSONObject>
             label(level.getString("subject") + " · " + level.getString("point"),22)
             label("★".repeat(stars) + "☆".repeat(3-stars) + "   最佳 " + data.getInt("best:$key",0) +
                 "/$count · 最近 " + data.getInt("latest:$key",0) + "/$count\n当前掌握 $known/$count 道 · 已复练 $reviews 次")
+            if (data.contains("arcade:$key")) label("最近闯关积分 " + data.getInt("arcade:$key",0))
             if (stars > 0) label("徽章 · 探险先锋")
             if (data.getBoolean("improved:$key",false)) label("徽章 · 刷新个人纪录")
             if (reviews > 0) label("徽章 · 温故知新")

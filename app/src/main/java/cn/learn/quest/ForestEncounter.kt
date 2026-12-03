@@ -12,7 +12,8 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     private val src = Rect()
     private val dest = RectF()
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private var time = 0f
+    private var time = run.optDouble("patrolTime",0.0).toFloat()
+    fun savePatrol() { run.put("patrolTime",time.toDouble()) }
     private var cooldown = 0f
     private data class Shot(var x: Float,val y: Float,val dir: Int,var life: Float = 1.15f)
     private val shots = mutableListOf<Shot>()
@@ -87,7 +88,14 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
                 val bottom = ground-blockBottom(i)*h
                 dest.set(sx(centers[i])-h*.088f,bottom-h*.09f,sx(centers[i])+h*.088f,bottom)
                 ink.color = Color.WHITE
-                c.drawBitmap(gold,null,dest,ink)
+                if (fill && !answered) {
+                    ink.color=0xfff9df9b.toInt()
+                    c.drawRoundRect(dest,h*.012f,h*.012f,ink)
+                    ink.color=0xffa56a37.toInt()
+                    c.drawRoundRect(dest.left-h*.006f,dest.top,dest.right+h*.006f,dest.top+h*.012f,h*.006f,h*.006f,ink)
+                    c.drawRoundRect(dest.left-h*.006f,dest.bottom-h*.012f,dest.right+h*.006f,dest.bottom,h*.006f,h*.006f,ink)
+                    for (j in 1..3) c.drawRect(dest.left+h*.025f,dest.top+j*h*.019f,dest.right-h*.025f,dest.top+j*h*.019f+h*.004f,ink)
+                } else c.drawBitmap(gold,null,dest,ink)
             }
         }
         for (shot in shots) {

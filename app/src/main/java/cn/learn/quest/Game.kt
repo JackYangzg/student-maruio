@@ -52,7 +52,7 @@ fun Main.play() {
     screen("game",level.getString("point"))
     val fill = q.optString("type") == "填空"
     run.put("fillStation",fill)
-    val options = if (fill) listOf("答题卷轴") else q.getJSONArray("options").strings()
+    val options = if (fill) listOf("顶卷轴 · 填空") else q.getJSONArray("options").strings()
         val select: (String) -> Unit = select@{ option ->
                 if ((page != "game" && page != "writing") || run.has("correct") || budget.exhausted()) return@select
                 val ok = if (fill) {
@@ -84,7 +84,7 @@ fun Main.play() {
         }
     }
     val respond: (String) -> Unit = { answer ->
-        if (fill) writeAnswer(q,select) else select(answer)
+        if (fill) writeAnswer(q,level.getString("subject"),select) else select(answer)
     }
     stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,respond) {
             if (index+1 < items.length()) {
@@ -103,6 +103,7 @@ fun Main.pauseGame() {
     saveWorld?.invoke()
     val voice = pauseVoice
     screen("pause","游戏暂停")
+    label("方向键移动，↑ 跳跃上台阶，✦ 发射能量弹。跳顶卷轴填写答案，金块可顶出道具。")
     button("继续游戏") { play() }
     voice?.invoke()
     button("保存并返回地图") { map() }
@@ -111,11 +112,13 @@ fun Main.settle(run: JSONObject) {
     val key = run.getString("key")
     val score = run.getInt("score")
     val review = run.getBoolean("review")
-    val edit = data.edit().remove("run")
+    val edit = data.edit().remove("run").putInt("arcade:$key",run.optInt("points"))
     if (!review) {
         val best = maxOf(score,data.getInt("best:$key",0))
+        val count = run.getJSONArray("items").length()
+        val stars = if (score == count) 3 else if (score * 2 >= count) 2 else 1
         edit.putInt("best:$key",best).putInt("latest:$key",score)
-            .putInt("stars:$key",if (best == run.getJSONArray("items").length()) 3 else if (best * 2 >= run.getJSONArray("items").length()) 2 else 1)
+            .putInt("stars:$key",maxOf(stars,data.getInt("stars:$key",0)))
         if (data.contains("best:$key") && score > data.getInt("best:$key",0)) edit.putBoolean("improved:$key",true)
     } else edit.putInt("reviews:$key",data.getInt("reviews:$key",0)+1)
     val today = java.time.LocalDate.now().toString()
@@ -135,7 +138,7 @@ fun Main.resumeLevel(run: JSONObject) = activate(run,false)
 private fun normalizeAnswer(text: String) = java.text.Normalizer.normalize(text,java.text.Normalizer.Form.NFKC)
     .trim().trimEnd('。','.', '！','!','？','?').trim().lowercase(java.util.Locale.ROOT)
 
-private fun Main.writeAnswer(q: JSONObject, submit: (String) -> Unit) {
+private fun Main.writeAnswer(q: JSONObject, subject: String, submit: (String) -> Unit) {
     saveWorld?.invoke()
     screen("writing","填空 · 游戏已暂停")
     label(q.getString("prompt"))
@@ -155,7 +158,7 @@ private fun Main.writeAnswer(q: JSONObject, submit: (String) -> Unit) {
     }
     button("提交答案") { finish() }
     if (data.getBoolean("voice",false)) {
-        val english = q.getString("id").contains("-en-")
+        val english = subject == "英语"
         speech.dictation(if (english) "en-US" else "zh-CN") { field.setText(it); field.setSelection(it.length) }
     }
     button("返回关卡") { play() }

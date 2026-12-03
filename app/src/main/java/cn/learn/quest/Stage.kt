@@ -26,11 +26,15 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val end = centers.last()+.35f
     private var target: Float? = null
     private var savedAt = 0L
-    fun save() { persist(x) }
+    fun save() {
+        encounter.savePatrol()
+        encounter.run.put("heroHeight",lift.toDouble()).put("verticalSpeed",velocity.toDouble())
+        persist(x)
+    }
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
-    private var lift = Terraces.height(initialX)
+    private var lift = maxOf(Terraces.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
     private val grounded get() = lift <= Terraces.height(x)+.001f
-    private var velocity = 0f
+    private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val hero = (app.getDrawable(R.drawable.explorer) as android.graphics.drawable.BitmapDrawable).bitmap
@@ -58,6 +62,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     override fun onWindowFocusChanged(focused: Boolean) {
         super.onWindowFocusChanged(focused)
         if (!focused) { horizontalSpeed = 0f; direction = 0; target = null; last = 0 }
+        else postInvalidateOnAnimation()
     }
     override fun onDraw(c: Canvas) {
         val now = SystemClock.uptimeMillis()
@@ -116,6 +121,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val hit = shot ?: block
         if (!resolved && hit != null && (!encounter.answered || (hit==encounter.selected && !encounter.run.optBoolean("released")))) {
             resolved = true
+            if (block!=null) velocity = min(velocity,0f)
             save()
             post { if (isAttachedToWindow) onHit(hit,block!=null) }
         }
@@ -165,7 +171,8 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val signs = mutableListOf<TextView>()
     runner.scrollObjects = { camera ->
         signs.forEachIndexed { index,sign ->
-            sign.translationX = (encounter.animalX(index)-camera)*world.width-sign.layoutParams.width/2f
+            val signX = if (encounter.fill) centers[index] else encounter.animalX(index)
+            sign.translationX = (signX-camera)*world.width-sign.layoutParams.width/2f
         }
     }
     if (!feedback) {
