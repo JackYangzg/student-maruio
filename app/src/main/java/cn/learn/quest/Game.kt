@@ -56,8 +56,10 @@ fun Main.play() {
                 val ok = option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
+                run.put("points",run.optInt("points")+if(ok) 10 else -5)
                 val known = data.getStringSet("known:$key",emptySet()).orEmpty()
                 data.edit().putString("run",run.toString()).putStringSet("known:$key",if (ok) known + qid else known - qid)
+                    .putInt("xp",data.getInt("xp",0)+if(ok) 3 else 0)
                     .putInt("attempts",data.getInt("attempts",0)+1)
                     .putInt("right",data.getInt("right",0)+if (ok) 1 else 0)
                     .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
@@ -75,9 +77,9 @@ fun Main.play() {
             data.edit().putString("run",run.toString()).commit()
         }
     }
-    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,feedback,select) {
+    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,select) {
             if (index+1 < items.length()) {
-                run.remove("correct")
+                for (field in listOf("correct","chosen","released","collected","dropAge")) run.remove(field)
                 run.put("index",index+1)
                 data.edit().putString("run",run.toString()).commit()
                 play()
@@ -113,6 +115,7 @@ fun Main.settle(run: JSONObject) {
     edit.putInt("coins",data.getInt("coins",0)+score)
         .putInt("finishes:$key",data.getInt("finishes:$key",0)+1).commit()
     screen("result","抵达终点！")
+    label("本关积分 ${run.optInt("points")} · 档案经验 ${data.getInt("xp",0)} XP")
     label("本次答对 $score / " + run.getJSONArray("items").length() + " 题，获得 $score 枚金币。")
     button("查看课程地图") { map() }
     button("返回探险岛") { home() }

@@ -1,0 +1,101 @@
+package cn.learn.quest
+
+import android.content.Context
+import android.graphics.*
+import android.graphics.drawable.BitmapDrawable
+import org.json.JSONObject
+import kotlin.math.*
+
+internal class ForestEncounter(context: Context, val centers: List<Float>, val run: JSONObject) {
+    private val atlas = (context.getDrawable(R.drawable.forest_items) as BitmapDrawable).bitmap
+    private val gold = (context.getDrawable(R.drawable.ingot) as BitmapDrawable).bitmap
+    private val src = Rect()
+    private val dest = RectF()
+    private val ink = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private var time = 0f
+    private var cooldown = 0f
+    private data class Shot(var x: Float,val y: Float,val dir: Int,var life: Float = 1.15f)
+    private val shots = mutableListOf<Shot>()
+    val answered get() = run.has("correct")
+    val fill get() = run.optBoolean("fillStation")
+    val grown get() = run.optBoolean("grown")
+    val selected get() = run.optInt("chosen",0).coerceIn(centers.indices)
+    fun animalX(i: Int) = centers[i]+sin(time*1.8f+i)*.034f
+    fun blockBottom(i: Int) = Terraces.height(centers[i])+.31f
+    fun fire(x: Float,y: Float,dir: Int) {
+        if (answered || fill || cooldown>0f) return
+        shots.add(Shot(x,y+.075f,dir))
+        cooldown = if (run.optBoolean("flower")) .15f else .38f
+    }
+    fun hitShot(dt: Float): Int? {
+        time += dt
+        cooldown = (cooldown-dt).coerceAtLeast(0f)
+        val iter = shots.iterator()
+        while (iter.hasNext()) {
+            val shot = iter.next()
+            val old = shot.x
+            shot.x += shot.dir*dt*.9f
+            shot.life -= dt
+            if (shot.life<=0 || shot.y<Terraces.height(shot.x)) { iter.remove();continue }
+            for (i in centers.indices) {
+                val ax = animalX(i)
+                if (ax in min(old,shot.x)-.042f..max(old,shot.x)+.042f &&
+                    shot.y in Terraces.height(ax)..Terraces.height(ax)+.15f) {
+                    iter.remove()
+                    return i
+                }
+            }
+        }
+        return null
+    }
+
+    private val age get() = run.optDouble("dropAge",0.0).toFloat()
+    private fun dropX() = centers[selected]+.065f*sin(age*1.9f)
+    private fun dropY(): Float {
+        val t = age
+        val floor = Terraces.height(dropX())
+        return max(floor,blockBottom(selected)+.095f+.5f*t-1.05f*t*t)
+    }
+    val kind get() = if(run.optBoolean("correct")) {
+        if(run.optInt("index")%2==0) 3 else 2
+    } else if(run.optInt("index")%2==0) 4 else 5
+
+    fun updateDrop(dt: Float,x: Float,y: Float,body: Float): Boolean {
+        if (!run.optBoolean("released") || run.optBoolean("collected")) return false
+        run.put("dropAge",(age+dt).toDouble())
+        return age>.25f && abs(dropX()-x)<.046f && y<dropY()+.083f && y+body>dropY()
+    }
+
+    private fun sprite(c: Canvas,i: Int,x: Float,feet: Float,size: Float,flip: Boolean=false) {
+        val cell = atlas.width/3
+        src.set(i%3*cell,i/3*cell,(i%3+1)*cell,(i/3+1)*cell)
+        dest.set(x-size/2,feet-size,x+size/2,feet)
+        c.save()
+        if(flip) c.scale(-1f,1f,x,feet)
+        ink.color=Color.WHITE
+        c.drawBitmap(atlas,src,dest,ink)
+        c.restore()
+    }
+    fun draw(c: Canvas,camera: Float,w: Float,h: Float,ground: Float) {
+        fun sx(x:Float)=(x-camera)*w
+        for (i in centers.indices) {
+            if (answered && i!=selected) continue
+            val ax = animalX(i)
+            val foot = ground-Terraces.height(ax)*h
+            if (!answered && !fill) sprite(c,i%2,sx(ax),foot-abs(sin(time*5+i))*h*.009f,h*.17f,cos(time*1.8f+i)<0)
+            if (!run.optBoolean("released")) {
+                val bottom = ground-blockBottom(i)*h
+                dest.set(sx(centers[i])-h*.088f,bottom-h*.09f,sx(centers[i])+h*.088f,bottom)
+                ink.color = Color.WHITE
+                c.drawBitmap(gold,null,dest,ink)
+            }
+        }
+        for (shot in shots) {
+            val px = sx(shot.x);val py = ground-shot.y*h
+            ink.color=0x9070e7ff.toInt();c.drawCircle(px,py,h*.023f,ink)
+            ink.color=0xffffed9a.toInt();c.drawCircle(px,py,h*.013f,ink)
+        }
+        if (run.optBoolean("released") && !run.optBoolean("collected"))
+            sprite(c,kind,sx(dropX()),ground-dropY()*h,h*.115f)
+    }
+}

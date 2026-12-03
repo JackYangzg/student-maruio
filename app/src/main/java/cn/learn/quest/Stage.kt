@@ -16,7 +16,8 @@ import kotlin.math.min
 /** Coordinates use fractions of the arena to keep movement consistent across screen sizes. */
 private class Runner(private val app: Main, private val centers: List<Float>,
                      private val scenery: Trail, initialX: Float, private val persist: (Float) -> Unit,
-                     private val onHit: (Int) -> Unit) : View(app) {
+                     private val encounter: ForestEncounter, private val onPickup: () -> Unit,
+                     private val onHit: (Int,Boolean) -> Unit) : View(app) {
     val halfWidths = FloatArray(centers.size)
     var direction = 0
     private var x = initialX
@@ -45,6 +46,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         target = next
         invalidate()
     }
+    fun fire() { encounter.fire(x,lift,facing); invalidate() }
     fun jump() {
         if (grounded && !resolved) { velocity = 1.48f; postInvalidateOnAnimation() }
     }
@@ -88,7 +90,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val ground = h*scenery.ground
         paint.color = android.graphics.Color.WHITE
         Terraces.draw(c,stone,camera,w,h,ground,paint)
-        val heroHeight = h*.205f
+        val heroHeight = h*(if(encounter.grown) .26f else .185f)
+        encounter.draw(c,camera,w,h,ground)
         val top = ground-lift*h-heroHeight
         val xx = (x-camera)*w
         val halfWidth = heroHeight*hero.width/hero.height*.5f
@@ -104,16 +107,21 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.drawBitmap(walk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
         } else c.drawBitmap(hero,null,bounds,paint)
         c.restore()
-        val underside = h*.49f
-        if (!resolved && before<lift && top<=underside && ground-before*h-heroHeight>=underside) {
-            val index = centers.indices.firstOrNull { abs(x-centers[it]) <= halfWidths[it] }
-            if (index != null) {
-                save()
-                resolved = true
-                post { if (isAttachedToWindow) onHit(index) }
-            }
+        val shot = encounter.hitShot(dt)
+        val block = centers.indices.firstOrNull { i ->
+            val underside = ground-encounter.blockBottom(i)*h
+            before<lift && top<=underside && ground-before*h-heroHeight>=underside &&
+                abs(x-centers[i])*w < h*.10f
         }
-        if (hasWindowFocus() && (horizontalSpeed != 0f || direction != 0 || target != null || velocity != 0f || !grounded)) postInvalidateOnAnimation()
+        val hit = shot ?: block
+        if (!resolved && hit != null && (!encounter.answered || (hit==encounter.selected && !encounter.run.optBoolean("released")))) {
+            resolved = true
+            save()
+            post { if (isAttachedToWindow) onHit(hit,block!=null) }
+        }
+        if (encounter.updateDrop(dt,x,lift,heroHeight/h)) onPickup()
+        if (hasWindowFocus()) postInvalidateOnAnimation()
+
     }
 }
 
@@ -122,18 +130,42 @@ private fun face(color: Int, border: Int, app: Main) = GradientDrawable().apply 
 }
 
 fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, station: Int,
-               initialX: Float, persist: (Float) -> Unit,
+               initialX: Float, persist: (Float) -> Unit, run: org.json.JSONObject, commit: () -> Unit,
                feedback: Boolean, select: (String) -> Unit, advance: () -> Unit) {
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed)
     val centers = options.indices.map { station*1.15f+.32f+(it+.5f)/options.size }
-    val runner = Runner(this,centers,scenery,initialX,persist) { i -> if (!feedback) select(options[i]) }
+    val encounter = ForestEncounter(this,centers,run)
+    val stats = TextView(this)
+    fun updateStats() { stats.text = "积分 ${run.optInt("points")}   ✦ XP ${data.getInt("xp",0)}" }
+    val runner = Runner(this,centers,scenery,initialX,persist,encounter,{
+        val kind = encounter.kind
+        val delta = listOf(0,0,5,5,-8,-4)[kind]
+        run.put("collected",true).put("points",run.optInt("points")+delta)
+        when(kind) {
+            2 -> run.put("flower",true)
+            3 -> run.put("grown",true)
+            4 -> run.put("grown",false)
+        }
+        commit()
+        updateStats()
+        message(listOf("","","能量花 +5，射速提升","成长蘑菇 +5，角色变大","炸弹 −8","刺果 −4")[kind])
+    }) { i,block ->
+        if (feedback) {
+            run.put("released",true)
+            commit()
+            play()
+        } else {
+            run.put("chosen",i).put("released",block)
+            select(options[i])
+        }
+    }
     world.addView(runner,-1,-1)
     saveWorld = runner::save
     val signs = mutableListOf<TextView>()
     runner.scrollObjects = { camera ->
         signs.forEachIndexed { index,sign ->
-            sign.translationX = (centers[index]-camera)*world.width-sign.layoutParams.width/2f
+            sign.translationX = (encounter.animalX(index)-camera)*world.width-sign.layoutParams.width/2f
         }
     }
     if (!feedback) {
@@ -143,7 +175,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                 setTextColor(0xff423140.toInt()); setTypeface(Typeface.DEFAULT_BOLD)
                 setAutoSizeTextTypeUniformWithConfiguration(10,20,1,android.util.TypedValue.COMPLEX_UNIT_SP)
                 setPadding(dp(12),dp(3),dp(12),0)
-                background = getDrawable(R.drawable.ingot)
+                background = face(0xe8fff3c8.toInt(),0xff916735.toInt(),this@stage)
             }
             signs.add(sign)
             world.addView(sign)
@@ -152,11 +184,11 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                 val textWidth = android.text.TextPaint().apply { textSize = dp(19).toFloat() }.measureText(answer)
                 val bw = min((cell*.86f).toInt(),(textWidth+dp(38)).toInt().coerceAtLeast(dp(110)))
                 runner.halfWidths[i] = bw/(2f*(r-l))
-                val bh = min(((b-t)*.27f).toInt(),dp(78))
+                val bh = min(((b-t)*.27f).toInt(),dp(40))
                 if (sign.layoutParams.width != bw || sign.layoutParams.height != bh)
                     sign.layoutParams = FrameLayout.LayoutParams(bw,bh)
                 sign.translationX = (centers[i]-runner.camera)*(r-l)-bw/2f
-                sign.translationY = (b-t)*.49f-bh
+                sign.translationY = (b-t)*(scenery.ground-Terraces.height(centers[i])-.135f)-bh
             }
         }
     }
@@ -167,8 +199,15 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         setPadding(dp(12),dp(6),dp(12),dp(6))
     }
     world.addView(hud,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.START).apply {
-        setMargins(dp(12),dp(8),dp(74),0)
+        setMargins(dp(12),dp(8),dp(212),0)
     })
+    stats.apply {
+        setTextColor(0xffffeb96.toInt()); textSize=15f; setTypeface(Typeface.DEFAULT_BOLD)
+        background=face(0xc9223943.toInt(),0x80ffdb90.toInt(),this@stage)
+        setPadding(dp(7),dp(5),dp(7),dp(5))
+    }
+    updateStats()
+    world.addView(stats,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.RIGHT).apply { setMargins(0,dp(8),dp(68),0) })
     fun control(caption: String, description: String, gravity: Int, inset: Int, size: Int, click: () -> Unit): Button {
         return Button(this).apply {
             text = caption; contentDescription = description
@@ -201,9 +240,9 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             true
         }
     }
-    control(if(feedback) "➜" else "↑",if(feedback) "前往下一站" else "跳跃",Gravity.BOTTOM or Gravity.RIGHT,16,68) {
-        if (feedback) advance() else runner.jump()
-    }
+    control("↑","跳跃",Gravity.BOTTOM or Gravity.RIGHT,16,64) { runner.jump() }
+    if (feedback) control("➜","前往下一站",Gravity.BOTTOM or Gravity.RIGHT,90,54) { advance() }
+    else control("✦","发射能量弹",Gravity.BOTTOM or Gravity.RIGHT,90,54) { runner.fire() }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
     setContentView(world)
 
