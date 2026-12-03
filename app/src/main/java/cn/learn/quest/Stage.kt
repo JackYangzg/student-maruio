@@ -26,7 +26,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var target: Float? = null
     private var savedAt = 0L
     fun save() { persist(x) }
-    private var lift = 0f
+    private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
+    private var lift = Terraces.height(initialX)
+    private val grounded get() = lift <= Terraces.height(x)+.001f
     private var velocity = 0f
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -44,7 +46,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         invalidate()
     }
     fun jump() {
-        if (lift == 0f && !resolved) { velocity = 1.48f; postInvalidateOnAnimation() }
+        if (grounded && !resolved) { velocity = 1.48f; postInvalidateOnAnimation() }
     }
     fun move(sign: Int) {
         if (sign != 0) { facing = sign; target = null } else save()
@@ -68,29 +70,35 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         if (auto != null && (auto-x)*(auto-oldX)<=0f) {
             x = auto; target = null; horizontalSpeed = 0f; save()
         }
+        if (Terraces.height(x)>lift+.002f) {
+            x = oldX
+            horizontalSpeed = 0f
+        }
         stride += abs(x-oldX)*23f
         if ((direction != 0 || target != null) && now-savedAt>850) { save(); savedAt = now }
         scenery.drawPanorama(c,width,height,camera)
         scrollObjects(camera)
         val before = lift
-        if (velocity != 0f || lift > 0f) {
-            lift = (lift + velocity*dt).coerceAtLeast(0f)
-            velocity = if (lift == 0f) 0f else velocity-3.7f*dt
+        if (velocity != 0f || !grounded) {
+            lift = (lift + velocity*dt).coerceAtLeast(Terraces.height(x))
+            velocity = if (grounded) 0f else velocity-3.7f*dt
         }
         val h = height.toFloat()
         val w = width.toFloat()
         val ground = h*scenery.ground
+        paint.color = android.graphics.Color.WHITE
+        Terraces.draw(c,stone,camera,w,h,ground,paint)
         val heroHeight = h*.205f
         val top = ground-lift*h-heroHeight
         val xx = (x-camera)*w
         val halfWidth = heroHeight*hero.width/hero.height*.5f
         paint.color = 0x502e301b
-        c.drawOval(xx-halfWidth*.65f,ground-h*.009f,xx+halfWidth*.65f,ground+h*.01f,paint)
+        c.drawOval(xx-halfWidth*.65f,ground-Terraces.height(x)*h-h*.009f,xx+halfWidth*.65f,ground-Terraces.height(x)*h+h*.01f,paint)
         paint.color = android.graphics.Color.WHITE
         bounds.set(xx-halfWidth,top,xx+halfWidth,top+heroHeight)
         c.save()
         c.scale(facing.toFloat(),1f,xx,ground-lift*h)
-        if (abs(horizontalSpeed)>.015f && lift==0f) {
+        if (abs(horizontalSpeed)>.015f && grounded) {
             val frame = stride.toInt()%4
             val cell = walk.width/4
             c.drawBitmap(walk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
@@ -105,7 +113,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 post { if (isAttachedToWindow) onHit(index) }
             }
         }
-        if (hasWindowFocus() && (horizontalSpeed != 0f || direction != 0 || target != null || velocity != 0f || lift > 0f)) postInvalidateOnAnimation()
+        if (hasWindowFocus() && (horizontalSpeed != 0f || direction != 0 || target != null || velocity != 0f || !grounded)) postInvalidateOnAnimation()
     }
 }
 
