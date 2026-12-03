@@ -1,0 +1,290 @@
+[
+  {
+    "id": "kb-en-where",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "学校生活",
+    "point": "询问物品位置",
+    "objective": "Where 问地点。用 in、on、under 等介词说明相对位置。",
+    "example": "Where is my bag? It is under the desk. 书包在桌子下方。",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "practice": [
+      [
+        "1",
+        "My pencil is in the box. 铅笔在哪里？",
+        "在盒子里面",
+        "在盒子旁边",
+        "in 表示在内部。"
+      ],
+      [
+        "2",
+        "The map is on the wall. 哪件物品在墙上？",
+        "地图",
+        "书桌",
+        "map 是地图，on the wall 表示在墙上。"
+      ],
+      [
+        "3",
+        "Where is the ball? 哪个回答合适？",
+        "It is under the chair.",
+        "It is red.",
+        "Where 询问位置，under the chair 回答在椅子下。"
+      ],
+      [
+        "4",
+        "The ruler is next to my book. 尺子相对书的位置是？",
+        "在旁边",
+        "在下面",
+        "next to 表示紧邻。"
+      ],
+      [
+        "5",
+        "The kite is between two bags. 风筝在哪里？",
+        "两个包之间",
+        "一个包里面",
+        "between 表示在两者之间。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-weather",
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "自然与生活",
+    "point": "读懂天气信息",
+    "objective": "从天气词和活动线索理解该做什么准备。",
+    "example": "It is rainy. Take an umbrella. 下雨时出门带伞。",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "practice": [
+      [
+        "1",
+        "It is cold outside. Put on your coat. 出门应怎样准备？",
+        "穿上外套",
+        "只戴泳镜",
+        "cold 表示冷，put on your coat 是穿上外套。"
+      ],
+      [
+        "2",
+        "It is windy. Let’s fly a kite. 哪种天气适合这里的活动？",
+        "有风",
+        "有雾",
+        "windy 指有风，风能帮助放风筝。"
+      ],
+      [
+        "3",
+        "It is sunny today. 哪张图最适合这句话？",
+        "太阳高照",
+        "大雪纷飞",
+        "sunny 描述晴朗的天气。"
+      ],
+      [
+        "4",
+        "It is snowing. We can make a snowman. 孩子们打算做什么？",
+        "堆雪人",
+        "划船",
+        "make a snowman 是堆雪人。"
+      ],
+      [
+        "5",
+        "Is it raining now? 哪个回答直接回应天气？",
+        "Yes, take your umbrella.",
+        "Yes, I like apples.",
+        "umbrella 与下雨时的准备有关。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-routine",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "时间与日常",
+    "point": "读懂作息安排",
+    "objective": "注意时间、动作以及 before 和 after 的先后关系。",
+    "example": "I read after dinner. 表示先吃晚饭，再阅读。",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "practice": [
+      [
+        "1",
+        "I have breakfast at seven. 七点做什么？",
+        "吃早饭",
+        "吃晚饭",
+        "breakfast 指早餐。"
+      ],
+      [
+        "2",
+        "I brush my teeth before bed. 哪件事在先？",
+        "刷牙",
+        "睡下",
+        "before bed 表示在睡觉之前。"
+      ],
+      [
+        "3",
+        "Class starts at half past eight. 几点开始上课？",
+        "8:30",
+        "8:15",
+        "half past eight 是八点半。"
+      ],
+      [
+        "4",
+        "Mia walks to school every Monday. 哪个信息可以确定？",
+        "她每周一走路上学",
+        "她每天坐车上学",
+        "walks to school 指步行上学，every Monday 限定了日期。"
+      ],
+      [
+        "5",
+        "After lunch Ben reads for ten minutes. 阅读持续多久？",
+        "十分钟",
+        "一小时",
+        "for ten minutes 表示持续十分钟。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-actions",
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "观察与描述",
+    "point": "描述正在进行的动作",
+    "objective": "be 动词与动词的 -ing 形式搭配，描述此刻正在发生的事。",
+    "example": "Look! The ducks are swimming. 指眼前的鸭子正在游泳。",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "practice": [
+      [
+        "1",
+        "Look! The cat ___ sleeping. 选合适的词。",
+        "is",
+        "are",
+        "主语 the cat 是单数，与 is 搭配。"
+      ],
+      [
+        "2",
+        "We are drawing a tree now. 此刻我们在做什么？",
+        "画树",
+        "种树",
+        "are drawing 表示正在画。"
+      ],
+      [
+        "3",
+        "Listen! The children ___ singing. 选合适的词。",
+        "are",
+        "is",
+        "children 表示多个孩子，用 are。"
+      ],
+      [
+        "4",
+        "Is he reading now? 哪个回答匹配？",
+        "Yes, he is.",
+        "Yes, they are.",
+        "用 he 和 is 回应 Is he 开头的提问。"
+      ],
+      [
+        "5",
+        "I am washing my hands. 哪个场景符合？",
+        "我正在洗手",
+        "我明天去洗车",
+        "am washing 描述当前动作，my hands 指我的双手。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-directions",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "unit": "社区出行",
+    "point": "根据指令辨认路线",
+    "objective": "把 turn、go past、stop 等动作和 left、right、at 等位置线索组合起来。",
+    "example": "Turn right at the bank. 表示走到银行时右转。",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "practice": [
+      [
+        "1",
+        "Go straight, then turn left. 第一个动作是？",
+        "直走",
+        "左转",
+        "then 后面的动作在后面执行。"
+      ],
+      [
+        "2",
+        "Stop at the red gate. 在哪里停？",
+        "红色大门处",
+        "蓝色大门处",
+        "at the red gate 指定停下的位置。"
+      ],
+      [
+        "3",
+        "Walk past the park. 应该怎么走？",
+        "经过公园",
+        "停在公园内",
+        "walk past 表示从旁边经过。"
+      ],
+      [
+        "4",
+        "Turn right at the second crossing. 应在哪个路口转？",
+        "第二个",
+        "第一个",
+        "second 是序数词，表示第二。"
+      ],
+      [
+        "5",
+        "The clinic is opposite the school. 从学校看诊所在哪里？",
+        "在对面",
+        "在楼上",
+        "opposite 表示在对面。"
+      ]
+    ]
+  },
+  {
+    "id": "kb-en-past",
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "unit": "生活纪事",
+    "point": "读懂过去的活动",
+    "objective": "结合过去的时间线索和动词形式，读出谁在何时做了什么。",
+    "example": "Last night I wrote a card. 昨晚我写了一张卡片，wrote 是 write 的过去式。",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "practice": [
+      [
+        "1",
+        "Yesterday Lin visited a farm. 参观发生在什么时候？",
+        "昨天",
+        "明天",
+        "yesterday 和 visited 都提示过去。"
+      ],
+      [
+        "2",
+        "We went to the lake last Sunday. 周日去了哪里？",
+        "湖边",
+        "车站",
+        "went to the lake 表示去了湖边。"
+      ],
+      [
+        "3",
+        "Sam did not play football yesterday. 哪句符合原文？",
+        "山姆昨天没踢足球",
+        "山姆昨天踢了足球",
+        "did not 否定了过去的动作。"
+      ],
+      [
+        "4",
+        "Did you make the kite last week? 哪个回答合适？",
+        "Yes, I did.",
+        "Yes, I am.",
+        "Did 开头的一般疑问句可用 Yes, I did 回答。"
+      ],
+      [
+        "5",
+        "First we picked pears. Then we made juice. 榨汁前做了什么？",
+        "摘梨",
+        "洗杯子",
+        "first 标明先发生的动作，picked pears 表示摘梨。"
+      ]
+    ]
+  }
+]

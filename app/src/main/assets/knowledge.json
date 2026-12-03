@@ -625,6 +625,630 @@
   },
   {
     "grade": "四年级",
+    "subject": "英语",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-en-where",
+        "grade": "四年级",
+        "subject": "英语",
+        "term": "上册",
+        "unit": "学校生活",
+        "point": "询问物品位置",
+        "objective": "Where 问地点。用 in、on、under 等介词说明相对位置。",
+        "example": "Where is my bag? It is under the desk. 书包在桌子下方。",
+        "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-en-where-1",
+            "prompt": "My pencil is in the box. 铅笔在哪里？",
+            "options": [
+              "在盒子旁边",
+              "在盒子里面"
+            ],
+            "answer": "在盒子里面",
+            "explanation": "in 表示在内部。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "询问物品位置"
+          },
+          {
+            "id": "kb-en-where-2",
+            "prompt": "The map is on the wall. 哪件物品在墙上？",
+            "options": [
+              "地图",
+              "书桌"
+            ],
+            "answer": "地图",
+            "explanation": "map 是地图，on the wall 表示在墙上。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "询问物品位置"
+          },
+          {
+            "id": "kb-en-where-3",
+            "prompt": "Where is the ball? 哪个回答合适？",
+            "options": [
+              "It is red.",
+              "It is under the chair."
+            ],
+            "answer": "It is under the chair.",
+            "explanation": "Where 询问位置，under the chair 回答在椅子下。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "询问物品位置"
+          },
+          {
+            "id": "kb-en-where-4",
+            "prompt": "The ruler is next to my book. 尺子相对书的位置是？",
+            "options": [
+              "在旁边",
+              "在下面"
+            ],
+            "answer": "在旁边",
+            "explanation": "next to 表示紧邻。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "询问物品位置"
+          },
+          {
+            "id": "kb-en-where-5",
+            "prompt": "The kite is between two bags. 风筝在哪里？",
+            "options": [
+              "一个包里面",
+              "两个包之间"
+            ],
+            "answer": "两个包之间",
+            "explanation": "between 表示在两者之间。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "询问物品位置"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
+    "subject": "英语",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-en-weather",
+        "grade": "四年级",
+        "subject": "英语",
+        "term": "下册",
+        "unit": "自然与生活",
+        "point": "读懂天气信息",
+        "objective": "从天气词和活动线索理解该做什么准备。",
+        "example": "It is rainy. Take an umbrella. 下雨时出门带伞。",
+        "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-en-weather-1",
+            "prompt": "It is cold outside. Put on your coat. 出门应怎样准备？",
+            "options": [
+              "只戴泳镜",
+              "穿上外套"
+            ],
+            "answer": "穿上外套",
+            "explanation": "cold 表示冷，put on your coat 是穿上外套。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂天气信息"
+          },
+          {
+            "id": "kb-en-weather-2",
+            "prompt": "It is windy. Let’s fly a kite. 哪种天气适合这里的活动？",
+            "options": [
+              "有风",
+              "有雾"
+            ],
+            "answer": "有风",
+            "explanation": "windy 指有风，风能帮助放风筝。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂天气信息"
+          },
+          {
+            "id": "kb-en-weather-3",
+            "prompt": "It is sunny today. 哪张图最适合这句话？",
+            "options": [
+              "大雪纷飞",
+              "太阳高照"
+            ],
+            "answer": "太阳高照",
+            "explanation": "sunny 描述晴朗的天气。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂天气信息"
+          },
+          {
+            "id": "kb-en-weather-4",
+            "prompt": "It is snowing. We can make a snowman. 孩子们打算做什么？",
+            "options": [
+              "堆雪人",
+              "划船"
+            ],
+            "answer": "堆雪人",
+            "explanation": "make a snowman 是堆雪人。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂天气信息"
+          },
+          {
+            "id": "kb-en-weather-5",
+            "prompt": "Is it raining now? 哪个回答直接回应天气？",
+            "options": [
+              "Yes, I like apples.",
+              "Yes, take your umbrella."
+            ],
+            "answer": "Yes, take your umbrella.",
+            "explanation": "umbrella 与下雨时的准备有关。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂天气信息"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-en-routine",
+        "grade": "五年级",
+        "subject": "英语",
+        "term": "上册",
+        "unit": "时间与日常",
+        "point": "读懂作息安排",
+        "objective": "注意时间、动作以及 before 和 after 的先后关系。",
+        "example": "I read after dinner. 表示先吃晚饭，再阅读。",
+        "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-en-routine-1",
+            "prompt": "I have breakfast at seven. 七点做什么？",
+            "options": [
+              "吃晚饭",
+              "吃早饭"
+            ],
+            "answer": "吃早饭",
+            "explanation": "breakfast 指早餐。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂作息安排"
+          },
+          {
+            "id": "kb-en-routine-2",
+            "prompt": "I brush my teeth before bed. 哪件事在先？",
+            "options": [
+              "刷牙",
+              "睡下"
+            ],
+            "answer": "刷牙",
+            "explanation": "before bed 表示在睡觉之前。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂作息安排"
+          },
+          {
+            "id": "kb-en-routine-3",
+            "prompt": "Class starts at half past eight. 几点开始上课？",
+            "options": [
+              "8:15",
+              "8:30"
+            ],
+            "answer": "8:30",
+            "explanation": "half past eight 是八点半。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂作息安排"
+          },
+          {
+            "id": "kb-en-routine-4",
+            "prompt": "Mia walks to school every Monday. 哪个信息可以确定？",
+            "options": [
+              "她每周一走路上学",
+              "她每天坐车上学"
+            ],
+            "answer": "她每周一走路上学",
+            "explanation": "walks to school 指步行上学，every Monday 限定了日期。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂作息安排"
+          },
+          {
+            "id": "kb-en-routine-5",
+            "prompt": "After lunch Ben reads for ten minutes. 阅读持续多久？",
+            "options": [
+              "一小时",
+              "十分钟"
+            ],
+            "answer": "十分钟",
+            "explanation": "for ten minutes 表示持续十分钟。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂作息安排"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "五年级",
+    "subject": "英语",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-en-actions",
+        "grade": "五年级",
+        "subject": "英语",
+        "term": "下册",
+        "unit": "观察与描述",
+        "point": "描述正在进行的动作",
+        "objective": "be 动词与动词的 -ing 形式搭配，描述此刻正在发生的事。",
+        "example": "Look! The ducks are swimming. 指眼前的鸭子正在游泳。",
+        "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-en-actions-1",
+            "prompt": "Look! The cat ___ sleeping. 选合适的词。",
+            "options": [
+              "are",
+              "is"
+            ],
+            "answer": "is",
+            "explanation": "主语 the cat 是单数，与 is 搭配。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "描述正在进行的动作"
+          },
+          {
+            "id": "kb-en-actions-2",
+            "prompt": "We are drawing a tree now. 此刻我们在做什么？",
+            "options": [
+              "画树",
+              "种树"
+            ],
+            "answer": "画树",
+            "explanation": "are drawing 表示正在画。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "描述正在进行的动作"
+          },
+          {
+            "id": "kb-en-actions-3",
+            "prompt": "Listen! The children ___ singing. 选合适的词。",
+            "options": [
+              "is",
+              "are"
+            ],
+            "answer": "are",
+            "explanation": "children 表示多个孩子，用 are。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "描述正在进行的动作"
+          },
+          {
+            "id": "kb-en-actions-4",
+            "prompt": "Is he reading now? 哪个回答匹配？",
+            "options": [
+              "Yes, he is.",
+              "Yes, they are."
+            ],
+            "answer": "Yes, he is.",
+            "explanation": "用 he 和 is 回应 Is he 开头的提问。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "描述正在进行的动作"
+          },
+          {
+            "id": "kb-en-actions-5",
+            "prompt": "I am washing my hands. 哪个场景符合？",
+            "options": [
+              "我明天去洗车",
+              "我正在洗手"
+            ],
+            "answer": "我正在洗手",
+            "explanation": "am washing 描述当前动作，my hands 指我的双手。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "描述正在进行的动作"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "上册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-en-directions",
+        "grade": "六年级",
+        "subject": "英语",
+        "term": "上册",
+        "unit": "社区出行",
+        "point": "根据指令辨认路线",
+        "objective": "把 turn、go past、stop 等动作和 left、right、at 等位置线索组合起来。",
+        "example": "Turn right at the bank. 表示走到银行时右转。",
+        "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-en-directions-1",
+            "prompt": "Go straight, then turn left. 第一个动作是？",
+            "options": [
+              "左转",
+              "直走"
+            ],
+            "answer": "直走",
+            "explanation": "then 后面的动作在后面执行。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据指令辨认路线"
+          },
+          {
+            "id": "kb-en-directions-2",
+            "prompt": "Stop at the red gate. 在哪里停？",
+            "options": [
+              "红色大门处",
+              "蓝色大门处"
+            ],
+            "answer": "红色大门处",
+            "explanation": "at the red gate 指定停下的位置。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据指令辨认路线"
+          },
+          {
+            "id": "kb-en-directions-3",
+            "prompt": "Walk past the park. 应该怎么走？",
+            "options": [
+              "停在公园内",
+              "经过公园"
+            ],
+            "answer": "经过公园",
+            "explanation": "walk past 表示从旁边经过。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据指令辨认路线"
+          },
+          {
+            "id": "kb-en-directions-4",
+            "prompt": "Turn right at the second crossing. 应在哪个路口转？",
+            "options": [
+              "第二个",
+              "第一个"
+            ],
+            "answer": "第二个",
+            "explanation": "second 是序数词，表示第二。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据指令辨认路线"
+          },
+          {
+            "id": "kb-en-directions-5",
+            "prompt": "The clinic is opposite the school. 从学校看诊所在哪里？",
+            "options": [
+              "在楼上",
+              "在对面"
+            ],
+            "answer": "在对面",
+            "explanation": "opposite 表示在对面。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "根据指令辨认路线"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "六年级",
+    "subject": "英语",
+    "term": "下册",
+    "edition": "知识点自学",
+    "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+    "version": 1,
+    "levels": [
+      {
+        "id": "kb-en-past",
+        "grade": "六年级",
+        "subject": "英语",
+        "term": "下册",
+        "unit": "生活纪事",
+        "point": "读懂过去的活动",
+        "objective": "结合过去的时间线索和动词形式，读出谁在何时做了什么。",
+        "example": "Last night I wrote a card. 昨晚我写了一张卡片，wrote 是 write 的过去式。",
+        "source": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-en-past-1",
+            "prompt": "Yesterday Lin visited a farm. 参观发生在什么时候？",
+            "options": [
+              "明天",
+              "昨天"
+            ],
+            "answer": "昨天",
+            "explanation": "yesterday 和 visited 都提示过去。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂过去的活动"
+          },
+          {
+            "id": "kb-en-past-2",
+            "prompt": "We went to the lake last Sunday. 周日去了哪里？",
+            "options": [
+              "湖边",
+              "车站"
+            ],
+            "answer": "湖边",
+            "explanation": "went to the lake 表示去了湖边。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂过去的活动"
+          },
+          {
+            "id": "kb-en-past-3",
+            "prompt": "Sam did not play football yesterday. 哪句符合原文？",
+            "options": [
+              "山姆昨天踢了足球",
+              "山姆昨天没踢足球"
+            ],
+            "answer": "山姆昨天没踢足球",
+            "explanation": "did not 否定了过去的动作。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂过去的活动"
+          },
+          {
+            "id": "kb-en-past-4",
+            "prompt": "Did you make the kite last week? 哪个回答合适？",
+            "options": [
+              "Yes, I did.",
+              "Yes, I am."
+            ],
+            "answer": "Yes, I did.",
+            "explanation": "Did 开头的一般疑问句可用 Yes, I did 回答。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂过去的活动"
+          },
+          {
+            "id": "kb-en-past-5",
+            "prompt": "First we picked pears. Then we made juice. 榨汁前做了什么？",
+            "options": [
+              "洗杯子",
+              "摘梨"
+            ],
+            "answer": "摘梨",
+            "explanation": "first 标明先发生的动作，picked pears 表示摘梨。",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "读懂过去的活动"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": "四年级",
     "subject": "数学",
     "term": "上册",
     "edition": "知识点自学",
