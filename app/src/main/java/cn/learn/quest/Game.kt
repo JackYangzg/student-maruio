@@ -1,0 +1,104 @@
+package cn.learn.quest
+
+import android.app.AlertDialog
+import org.json.JSONArray
+import org.json.JSONObject
+
+fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
+fun JSONArray.strings() = (0 until length()).map { getString(it) }
+fun Main.pick(key: String, options: List<String>, current: String) {
+    button(current + " ▾") {
+        AlertDialog.Builder(this).setItems(options.toTypedArray()) { _, i ->
+            data.edit().putString(key,options[i]).commit()
+            map()
+        }.show()
+    }
+}
+fun Main.map() {
+    screen("map","课程地图")
+    val grade = data.getString("grade","四年级")!!
+    val edition = data.getString("edition","学校教材（待确认）")!!
+    val subject = data.getString("subject","数学")!!
+    pick("grade",listOf("四年级","五年级","六年级"),grade)
+    pick("subject",listOf("语文","数学","英语"),subject)
+    pick("edition",listOf("学校教材（待确认）","原创体验"),edition)
+    if (edition.startsWith("学校")) {
+        listOf("上册","下册").forEach { label("$grade · $subject · $it\n制作中｜校本版本和单元目录待确认，已审校题 0 道") }
+        button("进入原创体验") { data.edit().putString("edition","原创体验").commit(); map() }
+    } else {
+        val level = pack.objects().first { it.getString("subject") == subject }
+        val key = level.getString("id")
+        label("跨年级原创练习 · 待双审")
+        label(level.getString("point") + " · 6 题\n最佳 " + data.getInt("best:$key",0) + "/6")
+        button("开始闯关") { begin(level,false) }
+        if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
+            button("复练本关错题") { begin(level,true) }
+    }
+    if (data.contains("run")) button("继续已保存的关卡") { play() }
+    button("返回探险岛") { home() }
+}
+fun Main.begin(level: JSONObject, review: Boolean) {
+    val key = level.getString("id")
+    val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
+    val items = level.getJSONArray("questions").objects().map { it.getString("id") }.filter { !review || it in missed }
+    val start = {
+        val run = JSONObject().put("key",key).put("items",JSONArray(items)).put("index",0)
+            .put("score",0).put("review",review)
+        data.edit().putString("run",run.toString()).commit()
+        play()
+    }
+    if (data.contains("run")) confirm("用本次练习替换未完成的关卡？",start) else start()
+}
+fun Main.play() {
+    val run = JSONObject(data.getString("run",null) ?: return home())
+    val key = run.getString("key")
+    val level = pack.objects().first { it.getString("id") == key }
+    val items = run.getJSONArray("items")
+    val index = run.getInt("index")
+    val qid = items.getString(index)
+    val q = level.getJSONArray("questions").objects().first { it.getString("id") == qid }
+    screen("game",level.getString("point"))
+    label("第 ${index+1} / ${items.length()} 站")
+    label(q.getString("prompt"),24)
+    if (!run.has("correct")) {
+        q.getJSONArray("options").strings().forEach { option ->
+            button(option) {
+                val ok = option == q.getString("answer")
+                val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
+                run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
+                data.edit().putString("run",run.toString())
+                    .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
+                play()
+            }
+        }
+    } else {
+        label(if (run.getBoolean("correct")) "答对了！" else "一起看看解题思路")
+        label(q.getString("explanation"))
+        button(if (index+1 < items.length()) "前往下一站" else "领取通关成就") {
+            if (index+1 < items.length()) {
+                run.remove("correct")
+                run.put("index",index+1)
+                data.edit().putString("run",run.toString()).commit()
+                play()
+            } else settle(run)
+        }
+    }
+    button("保存并退出") { home() }
+}
+fun Main.settle(run: JSONObject) {
+    val key = run.getString("key")
+    val score = run.getInt("score")
+    val review = run.getBoolean("review")
+    val edit = data.edit().remove("run")
+    if (!review) {
+        val best = maxOf(score,data.getInt("best:$key",0))
+        edit.putInt("best:$key",best).putInt("latest:$key",score)
+            .putInt("stars:$key",if (best == 6) 3 else if (best >= 3) 2 else 1)
+    } else edit.putInt("reviews:$key",data.getInt("reviews:$key",0)+1)
+    edit.putInt("coins",data.getInt("coins",0)+score)
+        .putInt("finishes:$key",data.getInt("finishes:$key",0)+1).commit()
+    screen("result","抵达终点！")
+    label("本次答对 $score / " + run.getJSONArray("items").length() + " 题，获得 $score 枚金币。")
+    button("查看课程地图") { map() }
+    button("返回探险岛") { home() }
+}

@@ -131,8 +131,16 @@ class Main : Activity() {
         AlertDialog.Builder(this).setMessage(prompt).setNegativeButton("取消",null)
             .setPositiveButton("确认") { _,_ -> yes() }.show()
     }
+    val pack by lazy {
+        val bytes = assets.open("practice.json").use { it.readBytes() }
+        val digest = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        check(digest == assets.open("practice.sha256").bufferedReader().use { it.readText().trim() })
+        JSONArray(String(bytes, Charsets.UTF_8))
+    }
     fun home() {
         screen("home",data.getString("name","")!! + "的探险岛")
+        button("课程地图") { map() }
+        if (data.contains("run")) button("继续上次闯关") { play() }
         button("家长中心") { gate() }
         button("切换档案") { chooser() }
     }
