@@ -1,0 +1,23 @@
+name: Android verification
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan working tree and commit history
+        run: python3 tools/scan.py --history
+      - name: Validate offline content and generated packages
+        run: |
+          python3 tools/content.py
+          python3 tools/catalog.py
+          git diff --exit-code -- app/src/main/assets
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - run: ./gradlew assembleDebug

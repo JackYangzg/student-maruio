@@ -12,3 +12,10 @@ for name in set(paths('--cached', '--others', '--exclude-standard')):
     for data in [staged.stdout, path.read_bytes() if path.is_file() else b'']:
         if pattern.search(data):
             raise SystemExit('Possible secret in ' + name)
+if '--history' in __import__('sys').argv:
+    revisions = subprocess.check_output(['git','rev-list','--objects','--all']).splitlines()
+    for line in revisions:
+        oid = line.split(maxsplit=1)[0]
+        if subprocess.check_output(['git','cat-file','-t',oid]).strip() == b'blob':
+            if pattern.search(subprocess.check_output(['git','cat-file','blob',oid])):
+                raise SystemExit('Possible secret in historical blob ' + oid.decode())
