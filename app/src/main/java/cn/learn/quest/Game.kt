@@ -6,55 +6,24 @@ import org.json.JSONObject
 
 fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
 fun JSONArray.strings() = (0 until length()).map { getString(it) }
-fun Main.pick(key: String, options: List<String>, current: String) {
-    button(current + " ▾") {
-        AlertDialog.Builder(this).setItems(options.toTypedArray()) { _, i ->
-            data.edit().putString(key,options[i]).commit()
-            map()
-        }.show()
+private fun Main.activate(run: JSONObject, fresh: Boolean) {
+    val key = run.getString("key")
+    val edit = data.edit().remove("paused:$key")
+    data.getString("run",null)?.let { previous ->
+        val oldKey = JSONObject(previous).getString("key")
+        if (oldKey != key) edit.putString("paused:$oldKey",previous)
     }
+    if (fresh) edit.putInt("starts",data.getInt("starts",0)+1)
+    edit.putString("run",run.toString()).commit()
+    play()
 }
-fun Main.map() {
-    screen("map","课程地图")
-    val grade = data.getString("grade","四年级")!!
-    val edition = data.getString("edition","知识点自学")!!
-    val subject = data.getString("subject","数学")!!
-    pick("grade",listOf("四年级","五年级","六年级"),grade)
-    pick("subject",listOf("语文","数学","英语"),subject)
-    val books = library.books.filter { it.getString("subject") == subject && it.getString("grade") == grade }
-    val editions = books.map { it.getString("edition") }.distinct() + "原创体验"
-    val selected = edition.takeIf { it in editions } ?: editions.first()
-    pick("edition",editions,selected)
-    if (selected != "原创体验") {
-        books.filter { it.getString("edition") == selected }.forEach { book ->
-            label(book.getString("term"),22)
-            val entries = book.getJSONArray("levels").objects()
-            if (entries.isEmpty()) label("制作中｜校本版本和单元目录待确认，已审校题 0 道")
-            entries.forEach { level ->
-                val key = level.getString("id")
-                label(level.getString("unit") + " · " + level.getString("point") + " · " + level.getString("status"))
-                if (level in library.levels) {
-                    label(level.getString("objective") + "\n" + level.getString("example"))
-                    button("开始练习") { begin(level,false) }
-                    if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
-                        button("复练错题") { begin(level,true) }
-                }
-            }
-        }
-        button("进入原创体验") { data.edit().putString("edition","原创体验").commit(); map() }
-    } else {
-        val level = library.demo.firstOrNull { it.getString("subject") == subject }
-        if (level == null) { label("体验题包暂不可用"); button("返回探险岛") { home() }; return }
-        val key = level.getString("id")
-        label("跨年级原创练习 · 待双审")
-        label(level.getString("point") + " · 6 题\n最佳 " + data.getInt("best:$key",0) + "/6")
-        button("开始闯关") { begin(level,false) }
-        if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
-            button("复练本关错题") { begin(level,true) }
-    }
-    if (data.contains("run")) button("继续已保存的关卡") { play() }
-    button("返回探险岛") { home() }
+
+fun Main.checkpoint(key: String): JSONObject? {
+    val current = data.getString("run",null)?.let { JSONObject(it) }
+    if (current?.getString("key") == key) return current
+    return data.getString("paused:$key",null)?.let { JSONObject(it) }
 }
+
 fun Main.begin(level: JSONObject, review: Boolean) {
     val key = level.getString("id")
     val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
@@ -62,10 +31,9 @@ fun Main.begin(level: JSONObject, review: Boolean) {
     val start = {
         val run = JSONObject().put("key",key).put("items",JSONArray(items)).put("index",0)
             .put("score",0).put("review",review)
-        data.edit().putString("run",run.toString()).putInt("starts",data.getInt("starts",0)+1).commit()
-        play()
+        activate(run,true)
     }
-    if (data.contains("run")) confirm("用本次练习替换未完成的关卡？",start) else start()
+    if (checkpoint(key) != null) confirm("重新开始本关？本关上一次未完成的练习将被替换。",start) else start()
 }
 fun Main.play() {
     if (budget.exhausted()) return rest()
@@ -138,3 +106,5 @@ fun Main.settle(run: JSONObject) {
     button("查看课程地图") { map() }
     button("返回探险岛") { home() }
 }
+
+fun Main.resumeLevel(run: JSONObject) = activate(run,false)

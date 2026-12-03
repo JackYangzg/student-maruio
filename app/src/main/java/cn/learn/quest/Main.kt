@@ -166,6 +166,7 @@ class Main : Activity() {
         when (page) {
             "consent","chooser" -> finish()
             "home" -> chooser()
+            "chapter" -> map()
             else -> if (id.isEmpty()) chooser() else home()
         }
     }
