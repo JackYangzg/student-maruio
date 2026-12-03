@@ -115,6 +115,9 @@ class Main : Activity() {
     fun parent() {
         screen("parent","家长中心")
         if (id.isNotEmpty()) {
+            val finishes = levels.sumOf { data.getInt("finishes:" + it.getString("id"),0) }
+            label("已完成 " + finishes + " / " + data.getInt("starts",0) + " 次闯关")
+            label("累计答对 " + data.getInt("right",0) + " / " + data.getInt("attempts",0) + " 题")
             val voice = data.getBoolean("voice",false)
             button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")

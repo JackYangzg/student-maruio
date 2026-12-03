@@ -61,7 +61,7 @@ fun Main.begin(level: JSONObject, review: Boolean) {
     val start = {
         val run = JSONObject().put("key",key).put("items",JSONArray(items)).put("index",0)
             .put("score",0).put("review",review)
-        data.edit().putString("run",run.toString()).commit()
+        data.edit().putString("run",run.toString()).putInt("starts",data.getInt("starts",0)+1).commit()
         play()
     }
     if (data.contains("run")) confirm("用本次练习替换未完成的关卡？",start) else start()
@@ -74,18 +74,30 @@ fun Main.play() {
     val items = run.getJSONArray("items")
     val index = run.getInt("index")
     val qid = items.getString(index)
-    val q = level.getJSONArray("questions").objects().first { it.getString("id") == qid }
+    val q = level.getJSONArray("questions").objects().firstOrNull { it.getString("id") == qid }
+    if (q == null) {
+        data.edit().remove("run").commit()
+        message("题包已更新，请重新选择关卡")
+        return map()
+    }
     screen("game",level.getString("point"))
+    panel.addView(android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply {
+        max = items.length(); progress = index + if (run.has("correct")) 1 else 0
+        contentDescription = "闯关进度"
+    })
     label("第 ${index+1} / ${items.length()} 站")
     label(q.getString("prompt"),24)
     if (!run.has("correct")) {
         val options = q.getJSONArray("options").strings()
-        val select: (String) -> Unit = { option ->
+        val select: (String) -> Unit = select@{ option ->
+                if (page != "game" || run.has("correct") || budget.exhausted()) return@select
                 val ok = option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
                 val known = data.getStringSet("known:$key",emptySet()).orEmpty()
                 data.edit().putString("run",run.toString()).putStringSet("known:$key",if (ok) known + qid else known - qid)
+                    .putInt("attempts",data.getInt("attempts",0)+1)
+                    .putInt("right",data.getInt("right",0)+if (ok) 1 else 0)
                     .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
                 play()
         }
@@ -114,6 +126,7 @@ fun Main.settle(run: JSONObject) {
         val best = maxOf(score,data.getInt("best:$key",0))
         edit.putInt("best:$key",best).putInt("latest:$key",score)
             .putInt("stars:$key",if (best == run.getJSONArray("items").length()) 3 else if (best * 2 >= run.getJSONArray("items").length()) 2 else 1)
+        if (data.contains("best:$key") && score > data.getInt("best:$key",0)) edit.putBoolean("improved:$key",true)
     } else edit.putInt("reviews:$key",data.getInt("reviews:$key",0)+1)
     val today = java.time.LocalDate.now().toString()
     val days = data.getStringSet("days",emptySet()).orEmpty()

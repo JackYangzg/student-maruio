@@ -48,6 +48,7 @@ fun Main.growth() {
         label("★".repeat(stars) + "☆".repeat(3-stars) + "   最佳 " + data.getInt("best:$key",0) +
             "/$count · 最近 " + data.getInt("latest:$key",0) + "/$count\n当前掌握 $known/$count 道 · 已复练 $reviews 次")
         if (stars > 0) label("徽章 · 探险先锋")
+        if (data.getBoolean("improved:$key",false)) label("徽章 · 刷新个人纪录")
         if (reviews > 0) label("徽章 · 温故知新")
         if (stars == 3) label("里程碑 · 完整掌握本关")
     }
