@@ -21,12 +21,29 @@ fun Main.map() {
     val subject = data.getString("subject","数学")!!
     pick("grade",listOf("四年级","五年级","六年级"),grade)
     pick("subject",listOf("语文","数学","英语"),subject)
-    pick("edition",listOf("学校教材（待确认）","原创体验"),edition)
-    if (edition.startsWith("学校")) {
-        listOf("上册","下册").forEach { label("$grade · $subject · $it\n制作中｜校本版本和单元目录待确认，已审校题 0 道") }
+    val books = catalog.filter { it.getString("subject") == subject && it.getString("grade") == grade }
+    val editions = books.map { it.getString("edition") }.distinct() + "原创体验"
+    val selected = edition.takeIf { it in editions } ?: editions.first()
+    pick("edition",editions,selected)
+    if (selected != "原创体验") {
+        books.filter { it.getString("edition") == selected }.forEach { book ->
+            label(book.getString("term"),22)
+            val entries = book.getJSONArray("levels").objects()
+            if (entries.isEmpty()) label("制作中｜校本版本和单元目录待确认，已审校题 0 道")
+            entries.forEach { level ->
+                val key = level.getString("id")
+                label(level.getString("unit") + " · " + level.getString("point") + " · " + level.getString("status"))
+                if (level.getString("status") == "已开放") {
+                    label(level.getString("objective") + "\n" + level.getString("example"))
+                    button("开始练习") { begin(level,false) }
+                    if (data.getStringSet("miss:$key",emptySet()).orEmpty().isNotEmpty())
+                        button("复练错题") { begin(level,true) }
+                }
+            }
+        }
         button("进入原创体验") { data.edit().putString("edition","原创体验").commit(); map() }
     } else {
-        val level = pack.objects().first { it.getString("subject") == subject }
+        val level = demo.first { it.getString("subject") == subject }
         val key = level.getString("id")
         label("跨年级原创练习 · 待双审")
         label(level.getString("point") + " · 6 题\n最佳 " + data.getInt("best:$key",0) + "/6")
@@ -53,7 +70,7 @@ fun Main.play() {
     if (budget.exhausted()) return rest()
     val run = JSONObject(data.getString("run",null) ?: return home())
     val key = run.getString("key")
-    val level = pack.objects().first { it.getString("id") == key }
+    val level = levels.firstOrNull { it.getString("id") == key } ?: run { data.edit().remove("run").commit(); message("课程已更新，请重新选关"); return map() }
     val items = run.getJSONArray("items")
     val index = run.getInt("index")
     val qid = items.getString(index)
@@ -96,7 +113,7 @@ fun Main.settle(run: JSONObject) {
     if (!review) {
         val best = maxOf(score,data.getInt("best:$key",0))
         edit.putInt("best:$key",best).putInt("latest:$key",score)
-            .putInt("stars:$key",if (best == 6) 3 else if (best >= 3) 2 else 1)
+            .putInt("stars:$key",if (best == run.getJSONArray("items").length()) 3 else if (best * 2 >= run.getJSONArray("items").length()) 2 else 1)
     } else edit.putInt("reviews:$key",data.getInt("reviews:$key",0)+1)
     val today = java.time.LocalDate.now().toString()
     val days = data.getStringSet("days",emptySet()).orEmpty()
