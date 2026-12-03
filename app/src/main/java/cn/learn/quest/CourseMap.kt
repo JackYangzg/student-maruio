@@ -58,9 +58,39 @@ fun Main.map() {
         button("返回课程地图") { map() }
     }
     if (entries.isEmpty()) label("本册暂无可学习的章节，可切换版本或学科。")
+    chapters.keys.toList().chunked(4).forEachIndexed { page,names -> chapterScene(names,page*4,::openChapter) }
     chapters.entries.forEachIndexed { index, (name, items) ->
         val done = items.count { data.contains("stars:" + it.getString("id")) }
         button("第 ${index+1} 章 · $name　$done/${items.size} 关") { openChapter(name) }
     }
     button("返回探险岛") { home() }
+}
+
+private fun Main.chapterScene(names: List<String>, first: Int, open: (String) -> Unit) {
+    val frame = android.widget.FrameLayout(this)
+    val trail = Trail(this,-1,names.size)
+    frame.addView(trail,-1,-1)
+    val height = dp(170)
+    names.forEachIndexed { i,name ->
+        val marker = Button(this).apply {
+            text = (first+i+1).toString()
+            contentDescription = "进入第 ${first+i+1} 章 · $name"
+            minimumWidth = 0
+            minWidth = 0
+            setPadding(0,0,0,0)
+            setTextColor(android.graphics.Color.WHITE)
+            setTypeface(android.graphics.Typeface.MONOSPACE,android.graphics.Typeface.BOLD)
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xff214f59.toInt()); setStroke(dp(2),0xffffdc80.toInt()); cornerRadius = dp(3).toFloat()
+            }
+            setOnClickListener { open(name) }
+        }
+        val size = dp(48)
+        frame.addView(marker,android.widget.FrameLayout.LayoutParams(size,size))
+        frame.addOnLayoutChangeListener { _, l, _, r, _, _, _, _, _ ->
+            marker.translationX = (r-l)*(i+.5f)/names.size-size/2f
+            marker.translationY = height*trail.markerHeight(i)-size
+        }
+    }
+    panel.addView(frame,-1,height)
 }
