@@ -184,7 +184,6 @@ class Main : Activity() {
                     parent()
                 }
             }
-            button("故事大模型设置") { storySettings() }
             val voice = data.getBoolean("voice",false)
             button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")

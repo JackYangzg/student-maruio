@@ -141,7 +141,7 @@ fun Main.play() {
     val heading = "第 ${index+1}/${items.length()} 站"
     val prompt = if (feedback) {
         if (run.getBoolean("correct")) "答对了！向右前进 →" else "看完解析，点下一步继续练习"
-    } else q.getString("prompt") + if (multi) "\n靠近背信包的小动物勾选，选齐再提交。" else "　靠近背信包的小动物读信。"
+    } else q.getString("prompt")
     if (!run.has("layoutSeed")) {
         val oldX = run.optDouble("worldX",index*1.15+.16)
         run.put("worldX",index*Terraces.LENGTH+(oldX-index*1.15).coerceIn(.04,1.15))

@@ -50,6 +50,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var stride = 0f
     private var horizontalSpeed = 0f
     private var facing = 1
+    private var bumpMark = 0f
+    private var bumpX = 0f
+    private var bumpY = 0f
 
     val heroLayer = object : View(app) {
         override fun onDraw(c: Canvas) {
@@ -149,7 +152,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val oldX = x
         val boundary=if (encounter.run.optBoolean("correct")) end else centers.last()+.16f
         x = (x+horizontalSpeed*dt).coerceIn(start,boundary)
-        if (encounter.terrain.height(x)>lift+.002f) {
+        // 人物与浮台互斥：身体高度与浮台板身重叠时，横向不能再穿入，像墙一样挡住。
+        val deckWall=encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && lift<it.top && lift+body>it.bottom+.015f }
+        if (encounter.terrain.height(x)>lift+.002f || deckWall) {
             x = oldX
             horizontalSpeed = 0f
         }
@@ -161,6 +166,17 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         if (velocity != 0f || !grounded) {
             lift = (lift + velocity*dt).coerceAtLeast(encounter.terrain.height(x))
             if (velocity<0f) lift=encounter.terrain.landing(x,radius,before,lift)
+            else if (velocity>0f) {
+                // 头顶撞到浮台底面：弹开并停止上升，必须从有空间的层间空隙或平台边缘起跳。
+                val bump=encounter.terrain.decksAt(x).firstOrNull {
+                    it.overlaps(x,radius) && before+body<=it.bottom && lift+body>it.bottom }
+                if (bump!=null) {
+                    lift=bump.bottom-body
+                    velocity=-.45f
+                    bumpMark=.25f; bumpX=x; bumpY=bump.bottom
+                    app.gameAudio.play(R.raw.toy_flutter)
+                }
+            }
             velocity = if (grounded) 0f else velocity-3.7f*dt
         }
         val h = height.toFloat()
@@ -182,6 +198,15 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
         paint.color = android.graphics.Color.WHITE
         encounter.terrain.draw(c,stone,camera,w,h,ground,paint)
+        if (bumpMark>0f) {
+            // 撞击反馈：浮台底面碰到头顶时冒出短暂星光并逐帧淡出
+            bumpMark-=dt
+            paint.color=android.graphics.Color.WHITE
+            paint.textSize=h*.05f
+            paint.alpha=((bumpMark/.25f)*255).toInt()
+            c.drawText("💫",(bumpX-camera)*w,ground-bumpY*h,paint)
+            paint.alpha=255
+        }
         val heroHeight = h*.185f*(.5f+.25f*encounter.sizeTier)
         if (encounter.takeGun(x,lift)) { save(); onGun() }
         if (encounter.run.optBoolean("correct")) {

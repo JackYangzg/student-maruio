@@ -15,7 +15,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     private var time = run.optDouble("patrolTime",0.0).toFloat()
     fun savePatrol() { run.put("patrolTime",time.toDouble()) }
     private var cooldown = 0f
-    private data class Shot(var x: Float,val y: Float,val dir: Int,var life: Float = 1.15f)
+    private data class Shot(var x: Float,var y: Float,val dir: Int,var vy: Float,var life: Float = 1.15f)
     private val shots = mutableListOf<Shot>()
     val answered get() = run.has("correct")
     val fill get() = run.optBoolean("fillStation")
@@ -31,7 +31,8 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     fun blockBottom(i: Int) = surface(centers[i])+.24f
     fun fire(x: Float,y: Float,dir: Int): Boolean {
         if (!run.optBoolean("gun") || !run.optBoolean("correct") || cooldown>0f) return false
-        shots.add(Shot(x,y+.075f,dir))
+        // 出膛带初速上抛，随后受重力下坠成抛物线：站得越高，落点越远。
+        shots.add(Shot(x,y+.075f,dir,.7f))
         cooldown = if (run.optBoolean("flower")) .15f else .38f
         return true
     }
@@ -61,7 +62,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     fun advance(dt:Float) {
         time+=dt
         cooldown=(cooldown-dt).coerceAtLeast(0f)
-        for (shot in shots) { shot.x+=shot.dir*dt*.9f; shot.life-=dt }
+        for (shot in shots) { shot.x+=shot.dir*dt*.9f; shot.vy-=3.7f*dt; shot.y+=shot.vy*dt; shot.life-=dt }
         shots.removeAll { it.life<=0 || it.y<terrain.height(it.x) }
     }
 

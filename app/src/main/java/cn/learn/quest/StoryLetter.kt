@@ -12,23 +12,6 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import kotlin.random.Random
 
-internal fun Main.storySettings() {
-    screen("storySettings","故事大模型设置")
-    label("使用火山方舟生成中文短故事。仅发送随机的动物、地点和小物件。未配置时可读本机故事。",15)
-    val model=input("模型或推理接入点 ID")
-    model.setText(global.getString("storyModel",""))
-    val key=input("方舟 API Key（留空保留现有密钥）")
-    key.inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-    button("保存") {
-        val edit=global.edit().putString("storyModel",model.text.toString().trim())
-        if(key.text.isNotBlank()) edit.putString("storyKey",key.text.toString().trim())
-        edit.commit(); parent()
-    }
-    button("关闭联网故事并清除密钥") {
-        global.edit().remove("storyKey").remove("storyModel").commit(); parent()
-    }
-}
-
 private data class StoryIdea(val hero:String,val place:String,val objectName:String,val local:String)
 private fun idea(seed:Int):StoryIdea {
     val r=Random(seed)
@@ -43,7 +26,8 @@ private fun idea(seed:Int):StoryIdea {
 }
 
 private fun generateStory(key:String,model:String,idea:StoryIdea,limit:Int):String {
-    val connection=URL("https://ark.cn-beijing.volces.com/api/v3/chat/completions").openConnection() as HttpsURLConnection
+    // 密钥经构建时从 .env.local 注入 BuildConfig，应用内无配置入口。
+    val connection=URL("https://api.deepseek.com/chat/completions").openConnection() as HttpsURLConnection
     try {
         connection.requestMethod="POST"
         connection.instanceFollowRedirects=false
@@ -132,9 +116,9 @@ internal fun Main.storyLetter(run:JSONObject) {
             run.put("storyText",story)
             data.edit().putString("run",run.toString()).commit()
         }
-        val key=global.getString("storyKey","").orEmpty()
-        val model=global.getString("storyModel","").orEmpty()
-        if(run.has("storyText") || key.isBlank() || model.isBlank()) show(run.optString("storyText",scene.local))
+        val key=BuildConfig.DEEPSEEK_KEY
+        val model=BuildConfig.DEEPSEEK_MODEL
+        if(run.has("storyText") || key.isBlank()) show(run.optString("storyText",scene.local))
         else Thread {
             val story=runCatching { generateStory(key,model,scene,limit) }.getOrDefault(scene.local)
             runOnUiThread { if(root.isAttachedToWindow && page=="story") show(story) }

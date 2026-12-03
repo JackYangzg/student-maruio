@@ -11,26 +11,29 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
     private val kind:String, private val anchor:Float, key:String) {
     companion object {
         private val landingKinds=setOf("drum","beast","seesaw","portal","flight")
+        private val bumpKinds=setOf("brick","bells","story","egg","apple")
+        // 踩踏与顶碰都依赖完整的跳跃空间：低浮台会接住下落、底面也会挡住上跳，必须刷在开阔地面。
+        private val clearKinds=landingKinds+bumpKinds
         private val attackerKinds=listOf("wolf","boar","bat")
         private val rewardKinds=setOf("brick","beast","bells","firefly","apple","seesaw","drum","wheel","bubbles")
 
-        /** 低浮台会在下落时接住角色：需要踩踏的道具放在浮台正下方就永远踩不到。 */
+        /** 低浮台会在下落时接住角色、其底面也会挡住上跳：需要跳跃互动的道具必须避开浮台正下方。 */
         private fun openForLanding(x:Float,terrain:Terraces):Boolean =
             terrain.decksAt(x).none { it.top<.30f && x+.07f>it.left && x-.07f<it.right }
 
-        /** 在站点可走范围内为道具找一个空位；需要踩踏的还必须避开浮台正下方。 */
+        /** 在站点可走范围内为道具找一个空位；需要跳跃互动的还必须避开浮台正下方。 */
         private fun spot(x:Float,base:Float,occupied:List<Float>,needsOpenGround:Boolean,terrain:Terraces):Float {
-            // 第一轮与其它道具保持 .26 间距；第二轮至少 .10，避免两个道具叠在同一坐标同时触发。
-            fun free(pos:Float,spaced:Boolean)= pos>=base+1.42f && pos<=base+2.9f &&
-                occupied.all { abs(it-pos)>= if(spaced) .26f else .10f } &&
+            // 间距三级递降：先与其它道具保持 .26，退而求其次 .13（不重叠触发窗口），最后只求合法落位。
+            fun free(pos:Float,gap:Float)= pos>=base+1.42f && pos<=base+2.9f &&
+                occupied.all { abs(it-pos)>=gap } &&
                 (!needsOpenGround || openForLanding(pos,terrain))
-            for (spaced in listOf(true,false)) {
-                if(free(x,spaced)) return x
+            for (gap in listOf(.26f,.13f,.001f)) {
+                if(free(x,gap)) return x
                 for(n in 1..80) {
                     val right=x+n*.02f
-                    if(free(right,spaced)) return right
+                    if(free(right,gap)) return right
                     val left=x-n*.02f
-                    if(free(left,spaced)) return left
+                    if(free(left,gap)) return left
                 }
             }
             return x
@@ -89,7 +92,7 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
             for(i in kinds.indices) {
                 val legacy= kinds[i]==primary && run.optBoolean("legacyAnchor$station")
                 val nominal= if(legacy) originalAnchor else base+1.55f+i*(1.29f/(total-1))
-                anchors.add(spot(nominal,base,anchors,kinds[i] in landingKinds,terrain))
+                anchors.add(spot(nominal,base,anchors,kinds[i] in clearKinds,terrain))
             }
             // 得分道具与主动攻击的野兽同场出现：拿互动分要冒被撞一下的风险。
             val rewardSlots=kinds.indices.filter { kinds[it] in rewardKinds }
