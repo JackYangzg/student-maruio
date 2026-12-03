@@ -12,13 +12,33 @@ class Trail(context: Context, private val stops: Int, seed: Int = Random.nextInt
     private val random = Random(seed)
     private val meadow = random.nextBoolean()
     private val scene = context.getDrawable(if (meadow) R.drawable.meadow else R.drawable.watermill)!!
-    val ground = if (meadow) .81f else .765f
+    val ground = if (stops==0) .8f else if (meadow) .81f else .765f
     private val reflected = random.nextBoolean()
     private val heights = List(stops) { random.nextDouble(.50,.77).toFloat() }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val strip = intArrayOf(R.drawable.scroll_0,R.drawable.scroll_1,R.drawable.scroll_2,R.drawable.scroll_3,R.drawable.scroll_4)
+    private val panels = arrayOfNulls<android.graphics.drawable.Drawable>(strip.size)
+    private val start = random.nextInt(strip.size)
     fun markerHeight(i: Int) = heights[i]
 
     fun drawPanorama(canvas: Canvas, width: Int, height: Int, camera: Float) {
+        if (stops==0) {
+            val position=camera*.85f+start
+            val tile=kotlin.math.floor(position).toInt()
+            val offset=((position-tile)*width).toInt()
+            for (i in 0..1) {
+                val phase=(tile+i)%(2*strip.size)
+                val flip=phase>=strip.size
+                val index=if(flip) 2*strip.size-1-phase else phase
+                val panel=panels[index] ?: context.getDrawable(strip[index])!!.also { panels[index]=it }
+                canvas.save()
+                canvas.translate((i*width-offset).toFloat(),0f)
+                if(flip) canvas.scale(-1f,1f,width*.5f,0f)
+                panel.setBounds(0,0,width,height); panel.draw(canvas)
+                canvas.restore()
+            }
+            return
+        }
         // Adjacent panels share the exact same edge texels at the mirrored join.
         val tile = kotlin.math.floor(camera).toInt()
         val offset = ((camera-tile)*width).toInt()
