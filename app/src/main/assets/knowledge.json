@@ -1348,17 +1348,7 @@
             "tag": "辨认数位"
           }
         ]
-      }
-    ]
-  },
-  {
-    "grade": "四年级",
-    "subject": "数学",
-    "term": "上册",
-    "edition": "知识点自学",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
-    "version": 1,
-    "levels": [
+      },
       {
         "id": "kb-math-angle",
         "grade": "四年级",
@@ -1556,17 +1546,7 @@
             "tag": "比较小数"
           }
         ]
-      }
-    ]
-  },
-  {
-    "grade": "四年级",
-    "subject": "数学",
-    "term": "下册",
-    "edition": "知识点自学",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
-    "version": 1,
-    "levels": [
+      },
       {
         "id": "kb-math-triangle",
         "grade": "四年级",
@@ -1764,17 +1744,7 @@
             "tag": "用逆运算解方程"
           }
         ]
-      }
-    ]
-  },
-  {
-    "grade": "五年级",
-    "subject": "数学",
-    "term": "上册",
-    "edition": "知识点自学",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
-    "version": 1,
-    "levels": [
+      },
       {
         "id": "kb-math-area",
         "grade": "五年级",
@@ -1972,17 +1942,7 @@
             "tag": "同分母分数相加"
           }
         ]
-      }
-    ]
-  },
-  {
-    "grade": "五年级",
-    "subject": "数学",
-    "term": "下册",
-    "edition": "知识点自学",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
-    "version": 1,
-    "levels": [
+      },
       {
         "id": "kb-math-volume",
         "grade": "五年级",
@@ -2180,17 +2140,7 @@
             "tag": "按比分配"
           }
         ]
-      }
-    ]
-  },
-  {
-    "grade": "六年级",
-    "subject": "数学",
-    "term": "上册",
-    "edition": "知识点自学",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
-    "version": 1,
-    "levels": [
+      },
       {
         "id": "kb-math-percent",
         "grade": "六年级",
@@ -2388,17 +2338,7 @@
             "tag": "从比例尺还原距离"
           }
         ]
-      }
-    ]
-  },
-  {
-    "grade": "六年级",
-    "subject": "数学",
-    "term": "下册",
-    "edition": "知识点自学",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf",
-    "version": 1,
-    "levels": [
+      },
       {
         "id": "kb-math-cylinder",
         "grade": "六年级",

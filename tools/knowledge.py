@@ -10,6 +10,8 @@ books = []
 ids = set()
 for path in sorted((ROOT / "knowledge").glob("*.json")):
     for unit in json.loads(path.read_text()):
+        if unit["grade"] not in ("四年级", "五年级", "六年级") or unit["term"] not in ("上册", "下册"):
+            raise ValueError(f"Unknown grade or term in {path}")
         key = unit["id"]
         if not key.startswith("kb-") or key in ids:
             raise ValueError(f"Invalid or duplicate unit ID: {key}")
@@ -31,8 +33,12 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
             raise ValueError(f"Incomplete unit: {key}")
         level = {k:v for k,v in unit.items() if k != "practice"}
         level.update(status="原创自学 · 待双审", questions=questions)
-        books.append(dict(grade=unit["grade"], subject=unit["subject"], term=unit["term"],
-                          edition=EDITION, source=unit["source"], version=1, levels=[level]))
+        book = next((book for book in books if all(book[k] == unit[k] for k in ("grade","subject","term"))), None)
+        if book is None:
+            book = dict(grade=unit["grade"], subject=unit["subject"], term=unit["term"],
+                        edition=EDITION, source=unit["source"], version=1, levels=[])
+            books.append(book)
+        book["levels"].append(level)
 raw = json.dumps(books, ensure_ascii=False, indent=2).encode()
 (ASSETS / "knowledge.json").write_bytes(raw)
 (ASSETS / "knowledge.sha256").write_text(hashlib.sha256(raw).hexdigest())
