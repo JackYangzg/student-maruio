@@ -23,6 +23,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var x = initialX
     val camera get() = (x-.36f).coerceAtLeast(0f)
     var scrollObjects: (Float) -> Unit = {}
+    private val toys = Playthings(encounter.run.optInt("index"))
     private val end = (encounter.run.optInt("index")+1)*Terraces.LENGTH+.13f
     private var leaving = false
     private var target: Float? = null
@@ -109,6 +110,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.drawText("⚑",(end-camera)*w-h*.035f,ground,paint)
             if (!leaving && x>=end-.008f) { leaving=true; post { if(isAttachedToWindow) onExit() } }
         }
+        toys.draw(c,dt,x,lift,camera,w,h,ground,app.gameAudio::play)
         encounter.draw(c,camera,w,h,ground)
         val top = ground-lift*h-heroHeight
         val xx = (x-camera)*w
