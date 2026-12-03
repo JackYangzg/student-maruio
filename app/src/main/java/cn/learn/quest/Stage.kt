@@ -16,14 +16,15 @@ import kotlin.math.min
 /** Coordinates use fractions of the arena to keep movement consistent across screen sizes. */
 private class Runner(private val app: Main, private val centers: List<Float>,
                      private val scenery: Trail, initialX: Float, private val persist: (Float) -> Unit,
-                     private val encounter: ForestEncounter, private val onPickup: () -> Unit,
+                     private val encounter: ForestEncounter, private val onPickup: () -> Unit, private val onGun: () -> Unit, private val onExit: () -> Unit,
                      private val onHit: (Int,Boolean) -> Unit) : View(app) {
     val halfWidths = FloatArray(centers.size)
     var direction = 0
     private var x = initialX
     val camera get() = (x-.36f).coerceAtLeast(0f)
     var scrollObjects: (Float) -> Unit = {}
-    private val end = centers.last()+.35f
+    private val end = (encounter.run.optInt("index")+1)*Terraces.LENGTH+.13f
+    private var leaving = false
     private var target: Float? = null
     private var savedAt = 0L
     fun save() {
@@ -33,7 +34,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
     private var lift = maxOf(Terraces.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
-    private val grounded get() = lift <= Terraces.height(x)+.001f
+    private val grounded get() = lift <= Terraces.height(x)+.001f || (encounter.upper(x) && abs(lift-.39f)<.001f)
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -46,7 +47,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var resolved = false
     fun step(sign: Int) {
         facing = sign
-        val next = if (sign > 0) centers.firstOrNull { it > x+.01f } else centers.lastOrNull { it < x-.01f }
+        val next = if (sign > 0) centers.firstOrNull { it > x+.01f } ?: end else centers.lastOrNull { it < x-.01f }
         target = next
         invalidate()
     }
@@ -70,8 +71,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         last = now
         val auto = target
         val intent = if (auto == null) direction.toFloat() else kotlin.math.sign(auto-x)
-        val desired = intent*.34f
-        horizontalSpeed += (desired-horizontalSpeed).coerceIn(-1.9f*dt,1.9f*dt)
+        val desired = intent*.15f
+        horizontalSpeed += (desired-horizontalSpeed).coerceIn(-.85f*dt,.85f*dt)
         val oldX = x
         x = (x+horizontalSpeed*dt).coerceIn(.04f,end)
         if (auto != null && (auto-x)*(auto-oldX)<=0f) {
@@ -88,6 +89,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val before = lift
         if (velocity != 0f || !grounded) {
             lift = (lift + velocity*dt).coerceAtLeast(Terraces.height(x))
+            if (velocity<0 && before>=.39f && lift<=.39f && encounter.upper(x)) lift=.39f
             velocity = if (grounded) 0f else velocity-3.7f*dt
         }
         val h = height.toFloat()
@@ -95,7 +97,18 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val ground = h*scenery.ground
         paint.color = android.graphics.Color.WHITE
         Terraces.draw(c,stone,camera,w,h,ground,paint)
-        val heroHeight = h*(if(encounter.grown) .26f else .185f)
+        for (n in kotlin.math.floor(camera/Terraces.LENGTH).toInt()..kotlin.math.floor((camera+1)/Terraces.LENGTH).toInt()) {
+            val left=(n*Terraces.LENGTH+.78f-camera)*w
+            val y=ground-.39f*h
+            c.drawBitmap(stone,null,RectF(left,y,left+.37f*w,y+.04f*h),paint)
+        }
+        val heroHeight = h*.185f*(.5f+.25f*encounter.sizeTier)
+        if (encounter.takeGun(x,lift)) { save(); onGun() }
+        if (encounter.answered) {
+            paint.color=0xffffe78d.toInt(); paint.textSize=h*.08f
+            c.drawText("⚑",(end-camera)*w-h*.035f,ground,paint)
+            if (!leaving && x>=end-.008f) { leaving=true; post { if(isAttachedToWindow) onExit() } }
+        }
         encounter.draw(c,camera,w,h,ground)
         val top = ground-lift*h-heroHeight
         val xx = (x-camera)*w
@@ -115,7 +128,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val shot = encounter.hitShot(dt)
         val block = centers.indices.firstOrNull { i ->
             val underside = ground-encounter.blockBottom(i)*h
-            before<lift && top<=underside && ground-before*h-heroHeight>=underside &&
+            !encounter.animal(i) && before<lift && top<=underside && ground-before*h-heroHeight>=underside &&
                 abs(x-centers[i])*w < h*.10f
         }
         val hit = shot ?: block
@@ -150,19 +163,19 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         run.put("collected",true).put("points",run.optInt("points")+delta)
         when(kind) {
             2 -> run.put("flower",true)
-            3 -> run.put("grown",true)
-            4 -> run.put("grown",false)
+            3 -> run.put("sizeTier",(encounter.sizeTier+1).coerceAtMost(2))
+            4,5 -> run.put("sizeTier",(encounter.sizeTier-1).coerceAtLeast(0))
         }
         commit()
         updateStats()
         message(listOf("","","能量花 +5，射速提升","成长蘑菇 +5，角色变大","炸弹 −8","刺果 −4")[kind])
-    }) { i,block ->
+    },{ message("拾得能量枪，可以射击动物") },advance) { i,block ->
         if (feedback) {
             run.put("released",true)
             commit()
             play()
         } else {
-            run.put("chosen",i).put("released",block && !encounter.fill)
+            run.put("chosen",i).put("released",(block || encounter.animal(i)) && !encounter.fill)
             select(options[i])
         }
     }
@@ -171,7 +184,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val signs = mutableListOf<TextView>()
     runner.scrollObjects = { camera ->
         signs.forEachIndexed { index,sign ->
-            val signX = if (encounter.fill) centers[index] else encounter.animalX(index)
+            val signX = if (!encounter.animal(index)) centers[index] else encounter.animalX(index)
             sign.translationX = (signX-camera)*world.width-sign.layoutParams.width/2f
         }
     }
@@ -195,7 +208,8 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                 if (sign.layoutParams.width != bw || sign.layoutParams.height != bh)
                     sign.layoutParams = FrameLayout.LayoutParams(bw,bh)
                 sign.translationX = (centers[i]-runner.camera)*(r-l)-bw/2f
-                sign.translationY = (b-t)*(scenery.ground-Terraces.height(centers[i])-.135f)-bh
+                sign.translationY = if(encounter.animal(i)) (b-t)*(scenery.ground-encounter.surface(centers[i])-.135f)-bh else (b-t)*(scenery.ground-encounter.blockBottom(i)) - bh
+                if (!encounter.animal(i) && !encounter.fill) sign.background = getDrawable(R.drawable.ingot)
             }
         }
     }
@@ -248,8 +262,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         }
     }
     control("↑","跳跃",Gravity.BOTTOM or Gravity.RIGHT,16,64) { runner.jump() }
-    if (feedback) control("➜","前往下一站",Gravity.BOTTOM or Gravity.RIGHT,90,54) { advance() }
-    else if (!encounter.fill) control("✦","发射能量弹",Gravity.BOTTOM or Gravity.RIGHT,90,54) { runner.fire() }
+    if (!feedback && !encounter.fill) control("✦","发射能量弹",Gravity.BOTTOM or Gravity.RIGHT,90,54) { if(run.optBoolean("gun")) runner.fire() else message("先在地面拾取能量枪") }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
     setContentView(world)
 

@@ -19,12 +19,24 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     private val shots = mutableListOf<Shot>()
     val answered get() = run.has("correct")
     val fill get() = run.optBoolean("fillStation")
-    val grown get() = run.optBoolean("grown")
+    val sizeTier get() = run.optInt("sizeTier",if(run.optBoolean("grown")) 2 else 0)
+    fun animal(i: Int) = !fill && (run.optInt("index")+i)%2==0
+    fun upper(x: Float): Boolean {
+        val local=x-floor(x/Terraces.LENGTH)*Terraces.LENGTH
+        return local in .78f..1.14999f
+    }
+    fun surface(x: Float) = if(upper(x)) .39f else Terraces.height(x)
+    val gunX get() = run.optInt("index")*Terraces.LENGTH+.27f
+    fun takeGun(x: Float,y: Float): Boolean {
+        if(run.optBoolean("gun") || abs(x-gunX)>.045f || y>.13f) return false
+        run.put("gun",true)
+        return true
+    }
     val selected get() = run.optInt("chosen",0).coerceIn(centers.indices)
     fun animalX(i: Int) = centers[i]+sin(time*1.8f+i)*.034f
-    fun blockBottom(i: Int) = Terraces.height(centers[i])+.31f
+    fun blockBottom(i: Int) = surface(centers[i])+.24f
     fun fire(x: Float,y: Float,dir: Int) {
-        if (answered || fill || cooldown>0f) return
+        if (!run.optBoolean("gun") || answered || fill || cooldown>0f) return
         shots.add(Shot(x,y+.075f,dir))
         cooldown = if (run.optBoolean("flower")) .15f else .38f
     }
@@ -39,9 +51,10 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             shot.life -= dt
             if (shot.life<=0 || shot.y<Terraces.height(shot.x)) { iter.remove();continue }
             for (i in centers.indices) {
+                if (!animal(i)) continue
                 val ax = animalX(i)
                 if (ax in min(old,shot.x)-.042f..max(old,shot.x)+.042f &&
-                    shot.y in Terraces.height(ax)..Terraces.height(ax)+.15f) {
+                    shot.y in surface(ax)..surface(ax)+.15f) {
                     iter.remove()
                     return i
                 }
@@ -54,7 +67,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     private fun dropX() = centers[selected]+.065f*sin(age*1.9f)
     private fun dropY(): Float {
         val t = age
-        val floor = Terraces.height(dropX())
+        val floor = surface(dropX())
         return max(floor,blockBottom(selected)+.095f+.5f*t-1.05f*t*t)
     }
     val kind get() = if(run.optBoolean("correct")) {
@@ -82,9 +95,9 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
         for (i in centers.indices) {
             if (answered && i!=selected) continue
             val ax = animalX(i)
-            val foot = ground-Terraces.height(ax)*h
-            if (!answered && !fill) sprite(c,i%2,sx(ax),foot-abs(sin(time*5+i))*h*.009f,h*.17f,cos(time*1.8f+i)<0)
-            if (!run.optBoolean("released")) {
+            val foot = ground-surface(ax)*h
+            if (!answered && animal(i)) sprite(c,i%2,sx(ax),foot-abs(sin(time*5+i))*h*.009f,h*.17f,cos(time*1.8f+i)<0)
+            if (!animal(i) && !run.optBoolean("released")) {
                 val bottom = ground-blockBottom(i)*h
                 dest.set(sx(centers[i])-h*.088f,bottom-h*.09f,sx(centers[i])+h*.088f,bottom)
                 ink.color = Color.WHITE
@@ -97,6 +110,14 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
                     for (j in 1..3) c.drawRect(dest.left+h*.025f,dest.top+j*h*.019f,dest.right-h*.025f,dest.top+j*h*.019f+h*.004f,ink)
                 } else c.drawBitmap(gold,null,dest,ink)
             }
+        }
+        if (!run.optBoolean("gun")) {
+            val gx=sx(gunX); val gy=ground-h*.04f
+            ink.color=0xff25475f.toInt()
+            c.drawRoundRect(gx-h*.035f,gy-h*.012f,gx+h*.038f,gy+h*.012f,h*.008f,h*.008f,ink)
+            c.drawRoundRect(gx-h*.024f,gy,gx-h*.009f,gy+h*.033f,h*.006f,h*.006f,ink)
+            ink.color=0xff61e6ff.toInt()
+            c.drawCircle(gx+h*.03f,gy,h*.011f,ink)
         }
         for (shot in shots) {
             val px = sx(shot.x);val py = ground-shot.y*h
