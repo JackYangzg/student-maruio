@@ -62,8 +62,8 @@ fun Main.play() {
     label("第 ${index+1} / ${items.length()} 站")
     label(q.getString("prompt"),24)
     if (!run.has("correct")) {
-        q.getJSONArray("options").strings().forEach { option ->
-            button(option) {
+        val options = q.getJSONArray("options").strings()
+        val select: (String) -> Unit = { option ->
                 val ok = option == q.getString("answer")
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
@@ -71,8 +71,9 @@ fun Main.play() {
                 data.edit().putString("run",run.toString()).putStringSet("known:$key",if (ok) known + qid else known - qid)
                     .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
                 play()
-            }
         }
+        options.forEach { option -> button(option) { select(option) } }
+        if (data.getBoolean("voice",false)) speech.controls(q.getString("prompt"),options,select)
     } else {
         label(if (run.getBoolean("correct")) "答对了！" else "一起看看解题思路")
         label(q.getString("explanation"))

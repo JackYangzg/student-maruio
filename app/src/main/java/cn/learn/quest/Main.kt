@@ -29,6 +29,7 @@ class Main : Activity() {
     }
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     fun screen(key: String, title: String) {
+        speech.stop()
         budget.leave()
         page = key
         if (key == "game") budget.enter()
@@ -114,6 +115,8 @@ class Main : Activity() {
     fun parent() {
         screen("parent","家长中心")
         if (id.isNotEmpty()) {
+            val voice = data.getBoolean("voice",false)
+            button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")
             button("调整每日时长") {
                 val limits = listOf(10,20,30,45,60)
@@ -152,13 +155,14 @@ class Main : Activity() {
         button("家长中心") { gate() }
         button("切换档案") { chooser() }
     }
+    val speech by lazy { Speech(this) }
     val budget by lazy { StudyClock(this) }
     fun rest() {
         screen("rest","休息一下吧")
         label("今天已达到家长设定的闯关时长。进度已保存，明天可以继续。")
         button("返回探险岛") { home() }
     }
-    override fun onPause() { budget.leave(); super.onPause() }
+    override fun onPause() { speech.stop(); budget.leave(); super.onPause() }
     override fun onResume() { super.onResume(); if (page == "game") budget.enter() }
     @Deprecated("Platform back navigation")
     override fun onBackPressed() {
