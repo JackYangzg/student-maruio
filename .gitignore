@@ -1,0 +1,19 @@
+# Local API credentials and environment configuration
+local.properties
+*.local.properties
+.env
+.env.*
+!.env.example
+secrets/
+*.keystore
+*.jks
+
+# Android / Gradle build outputs
+.gradle/
+build/
+**/build/
+local.properties
+
+# IDE / OS
+.idea/
+.DS_Store
