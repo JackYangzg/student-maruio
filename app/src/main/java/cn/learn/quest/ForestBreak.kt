@@ -69,8 +69,9 @@ internal fun Main.addForestBreak(world:FrameLayout,run:JSONObject,advance:()->Un
             board.addView(Button(this).apply { text=label; setOnClickListener { click() } },
                 FrameLayout.LayoutParams(-2,-2,gravity).apply { setMargins(dp(12),dp(6),dp(12),dp(6)) })
         }
-        button("返回小路",Gravity.BOTTOM or Gravity.LEFT) { run.remove("openClearing"); data.edit().putString("run",run.toString()).apply(); play() }
+        button("返回小路",Gravity.BOTTOM or Gravity.LEFT) { stage.save(); run.remove("openClearing"); data.edit().putString("run",run.toString()).apply(); play() }
         button(if(last && scene!=23) "章末放映 →" else if(last) "完成章节 →" else "下一题 →",Gravity.BOTTOM or Gravity.RIGHT) {
+            stage.save()
             run.remove("openClearing")
             if(last && scene!=23) { run.put("openClearing",23); data.edit().putString("run",run.toString()).apply(); play() }
             else advance()
@@ -86,7 +87,7 @@ internal fun Main.addForestBreak(world:FrameLayout,run:JSONObject,advance:()->Un
         scaleType=ImageView.ScaleType.FIT_CENTER
         background=null
         setPadding(dp(3),dp(2),dp(3),dp(2))
-        contentDescription="进入森林课间，"+clearings[id].title
+        contentDescription="进入森林课间，"+forestScripts[id].title
         setOnClickListener { if(!run.has("animalInteraction")) open(id) }
     }
     world.addView(balloon,FrameLayout.LayoutParams(dp(56),dp(60),Gravity.TOP or Gravity.RIGHT).apply {
