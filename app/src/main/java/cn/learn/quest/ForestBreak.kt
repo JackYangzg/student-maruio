@@ -81,10 +81,37 @@ internal fun Main.addForestBreak(world:FrameLayout,run:JSONObject,advance:()->Un
         steer=null
         setContentView(board)
     }
-    world.addView(Button(this).apply {
-        text="森林课间 · "+clearings[id].title
-        setOnClickListener { open(id) }
-    },FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL))
+    val balloon=ImageButton(this).apply {
+        setImageResource(R.drawable.forest_balloon)
+        scaleType=ImageView.ScaleType.FIT_CENTER
+        background=null
+        setPadding(dp(3),dp(2),dp(3),dp(2))
+        contentDescription="进入森林课间，"+clearings[id].title
+        setOnClickListener { if(!run.has("animalInteraction")) open(id) }
+    }
+    world.addView(balloon,FrameLayout.LayoutParams(dp(56),dp(60),Gravity.TOP or Gravity.RIGHT).apply {
+        rightMargin=dp(24)
+        topMargin=dp(66)
+    })
+    val drift=android.animation.ObjectAnimator.ofFloat(balloon,View.TRANSLATION_Y,0f,dp(5).toFloat()).apply {
+        duration=1500
+        repeatCount=android.animation.ValueAnimator.INFINITE
+        repeatMode=android.animation.ValueAnimator.REVERSE
+    }
+    val sync=ViewTreeObserver.OnPreDrawListener {
+        balloon.visibility=if(run.has("animalInteraction") || run.has("glideTime")) View.INVISIBLE else View.VISIBLE
+        true
+    }
+    balloon.addOnAttachStateChangeListener(object:View.OnAttachStateChangeListener {
+        override fun onViewAttachedToWindow(v:View) {
+            world.viewTreeObserver.addOnPreDrawListener(sync)
+            if(android.animation.ValueAnimator.areAnimatorsEnabled()) drift.start()
+        }
+        override fun onViewDetachedFromWindow(v:View) {
+            drift.cancel()
+            if(world.viewTreeObserver.isAlive) world.viewTreeObserver.removeOnPreDrawListener(sync)
+        }
+    })
     val leave = { if(last) open(23) else advance() }
     if(run.has("openClearing")) world.post { if(world.isAttachedToWindow) open(run.getInt("openClearing")) }
     return leave
