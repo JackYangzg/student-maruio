@@ -252,6 +252,7 @@ private fun face(color: Int, border: Int, app: Main) = GradientDrawable().apply 
 fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, station: Int,
                initialX: Float, persist: (Float) -> Unit, run: org.json.JSONObject, commit: () -> Unit,
                feedback: Boolean, select: (String) -> Unit, advance: () -> Unit) {
+    var leaveStation = advance
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed,run.optInt("theme",seed))
     val terrain = Terraces(run.getInt("layoutSeed"),run.getJSONArray("items").length())
@@ -280,7 +281,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         commit()
         updateStats()
         message(listOf("","","能量花 +5，射速提升","成长蘑菇 +5，角色变大","炸弹 −8","刺果 −4")[kind])
-    },{ gameAudio.play(R.raw.item_chime); message("拾得能量枪") },advance)
+    },{ gameAudio.play(R.raw.item_chime); message("拾得能量枪") },{ leaveStation() })
     world.addView(runner,-1,-1)
     saveWorld = runner::save
     val multi = run.optBoolean("multiStation")
@@ -408,8 +409,9 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         action.visibility=if (feedback && !run.optBoolean("correct")) View.GONE else View.VISIBLE
         confirm?.isEnabled=options.indices.any(::checked)
     }
-    if (feedback && !run.optBoolean("correct")) control("下一步","继续练习",Gravity.BOTTOM or Gravity.RIGHT,100,64) { advance() }.apply { textSize=14f }
+    if (feedback && !run.optBoolean("correct")) control("下一步","继续练习",Gravity.BOTTOM or Gravity.RIGHT,100,64) { leaveStation() }.apply { textSize=14f }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
+    if (feedback) leaveStation = addForestBreak(world,run,advance)
     setContentView(world)
 
 }
