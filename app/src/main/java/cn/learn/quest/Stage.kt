@@ -412,6 +412,12 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     if (feedback && !run.optBoolean("correct")) control("下一步","继续练习",Gravity.BOTTOM or Gravity.RIGHT,100,64) { leaveStation() }.apply { textSize=14f }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
     if (feedback) leaveStation = addForestBreak(world,run,advance)
+    if(feedback){
+        val anchor=if(run.optBoolean("correct")) station*Terraces.LENGTH+1.49f else centers[encounter.selected]+.08f
+        val follow=trailTutor(world,run,anchor,scenery.ground-terrain.height(anchor),commit)
+        val scroll=runner.scrollObjects
+        runner.scrollObjects={ camera -> scroll(camera);follow(camera) }
+    }
     setContentView(world)
 
 }
