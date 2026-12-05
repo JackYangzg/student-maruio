@@ -117,7 +117,7 @@ internal val forestScripts=listOf(
         act("依照指挥棒的节拍点亮谢幕花",Play.BEAT,"🪄","🎆"),
     ),"最亮的一朵慢慢展开，公鸡摘帽谢幕。"),
     ForestScript("熊和獾的深夜食堂","末班船快到了，码头还差一锅热汤。",listOf(
-        act("从菜篮里找出需要的食材",Play.SEEK,"🧺","🌽"),
+        act("拖着菜篮，接住从高处落下的玉米",Play.CATCH,"🧺","🌽"),
         act("绕锅搅汤，把热气搅成圈",Play.TURN,"🥄","🍲"),
         act("把热汤端过码头，送到乘客手里",Play.FERRY,"🥣","🦡"),
     ),"乘客捧起碗，最后一扇船窗也暖了起来。"),

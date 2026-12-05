@@ -49,6 +49,48 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
     private val cream=0xfffff1cc.toInt()
     private val teal=0xff458b82.toInt()
     private val gold=0xffecae51.toInt()
+    private val lessons=ForestLessons(app,run,sceneId)
+    private var lessonPhase=game.optInt("lessonPhase") // 0 playing, 1 delivery, 2 explanation, 3 delivered
+    private var tryAgain=game.optBoolean("lessonRetry")
+    private var requestStarted=false
+    private val lessonKey get()="lesson$chapter"
+    private val lesson get()=ForestLesson.read(game.optJSONObject(lessonKey)) ?: lessons.local(chapter)
+    private val answerOnLeft get()=(sceneId+chapter+variant)%2==0
+    override fun onAttachedToWindow(){
+        super.onAttachedToWindow()
+        if(ended || requestStarted || !DeepSeek.ready() || (chapter..2).all {game.has("lesson$it")})return
+        requestStarted=true
+        Thread {
+            val bundle=lessons.generate() ?: return@Thread
+            app.runOnUiThread {
+                if(!isAttachedToWindow || ended)return@runOnUiThread
+                for(i in chapter..2) if(!game.has("lesson$i")) game.put("lesson$i",bundle[i].json())
+                save()
+            }
+        }.apply {isDaemon=true;start()}
+    }
+    private fun beginDelivery(){
+        if(!game.has(lessonKey))game.put(lessonKey,lessons.local(chapter).json())
+        lessonPhase=1;pressed=false;tryAgain=false;save()
+    }
+    private fun deliver(e:MotionEvent):Boolean {
+        when(e.actionMasked){
+            MotionEvent.ACTION_DOWN -> pressed=true
+            MotionEvent.ACTION_CANCEL -> pressed=false
+            MotionEvent.ACTION_UP -> {
+                if(!pressed)return true
+                pressed=false;performClick()
+                if(lessonPhase==2){
+                    if(y in 290f..360f && x in 325f..635f){lessonPhase=3;tryAgain=false;save()}
+                } else if(y in 225f..303f && (x in 145f..450f || x in 510f..815f)){
+                    tryAgain=(x<480)!=answerOnLeft
+                    if(!tryAgain) lessonPhase=2
+                    sound(!tryAgain);save()
+                }
+            }
+        }
+        invalidate();return true
+    }
     private val seed get()=sceneId*7+chapter*5+variant*3+attempts*7
     private fun slot(i:Int)=220f+Math.floorMod(i,5)*130
     private val gx get()=slot(seed)
@@ -61,6 +103,7 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
     private fun sound(high:Boolean)=app.gameAudio.play(if(high) R.raw.toy_bell else R.raw.toy_flutter)
     private fun near(a:Float,b:Float,r:Float=74f)=hypot(x-a,y-b)<r
     fun save(){
+        game.put("lessonPhase",lessonPhase).put("lessonRetry",tryAgain)
         game.put("chapter",chapter).put("played",played.toDouble()).put("wins",wins).put("attempts",attempts)
             .put("total",total).put("engaged",engaged).put("x",x.toDouble()).put("y",y.toDouble())
             .put("progress",progress.toDouble()).put("carrying",carrying).put("moving",moving.toDouble()).put("power",power.toDouble())
@@ -78,11 +121,13 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
     }
     private fun next(){
         if(cards.length()==0) remember()
-        chapter++;played=0f;wins=0;attempts=0;engaged=false;progress=0f;moving=-1f;carrying=false;pressed=false;message=""
+        lessonPhase=0;tryAgain=false
+        chapter++;catchVisibleUntil=0f;played=0f;wins=0;attempts=0;engaged=false;progress=0f;moving=-1f;carrying=false;pressed=false;message=""
         if(ended && sceneId!=23){run.put(key,script.acts.last().piece);run.put(key+"cards",JSONArray(cards.toString()))}
         sound(true);save()
     }
     private fun replay(){
+        lessonPhase=0;tryAgain=false
         chapter=0;total=0;while(cards.length()>0) cards.remove(cards.length()-1)
         save()
     }
@@ -98,6 +143,7 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
             if(e.actionMasked==MotionEvent.ACTION_UP && near(480f,330f,70f)){performClick();replay()}
             invalidate();return true
         }
+        if(lessonPhase in 1..2)return deliver(e)
         when(e.actionMasked){
             MotionEvent.ACTION_CANCEL->{pressed=false;save();return true}
             MotionEvent.ACTION_DOWN->{
@@ -131,13 +177,29 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
         }
         invalidate();return true
     }
+    // Drawing and collision share the same trajectory. A short sway precedes release.
+    private fun dropX(t:Float)=gx+if(t<.55f) 6*sin(t*12) else 14*sin((t-.55f)*1.4f)
+    private fun dropY(t:Float)=143f+74f*max(0f,t-.55f).pow(2)
+    private var catchVisibleUntil=0f
+    private var caught=false
+    private var landedX=0f
     private fun update(dt:Float){
+        if(!ended && act.play==Play.CATCH) engaged=true
+        if(lessonPhase in 1..2)return
         if(!engaged || ended)return
         played+=dt
         when(act.play){
             Play.CATCH->{
-                moving=if(moving<0) 0f else moving+dt/2.7f
-                if(moving>=1) resolve(abs(x-(gx+42*sin(3f+seed)))<83)
+                if(played>=catchVisibleUntil){
+                    val old=max(0f,moving)
+                    moving=old+dt
+                    val atRim=dropY(old)<309 && dropY(moving)>=309
+                    val hit=atRim && abs(x-dropX(moving))<=54
+                    if(hit || dropY(moving)>=351){
+                        caught=hit;landedX=dropX(moving);catchVisibleUntil=played+.8f
+                        resolve(hit);notify(if(hit) "接住了！" else "落在地上了，把篮口移到下一颗下方")
+                    }
+                }
             }
             Play.AIM->if(moving>=0){moving+=dt/1.15f;if(moving>=1) resolve(abs((210+power*570)-gx)<85)}
             Play.BALANCE->{
@@ -147,7 +209,8 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
             }
             else->Unit
         }
-        if(played>=25f && (attempts>0 || played>=32f)) next()
+        if(lessonPhase==0 && played>=7f && (!pressed || played>=12f) && (act.play!=Play.CATCH || moving<0f || played>=11f)){beginDelivery();return}
+        if(lessonPhase==3 && played>=25f && (attempts>0 || played>=32f)) next()
     }
     override fun onWindowFocusChanged(focus:Boolean){super.onWindowFocusChanged(focus);ticks=0;if(!focus) pressed=false}
     private fun word(c:Canvas,s:String,a:Float,b:Float,size:Float,color:Int=dark){
@@ -193,8 +256,47 @@ internal class ClearingView(private val app:Main, private val run:JSONObject, pr
         if(chapter>0) word(c,script.acts[chapter-1].piece,122f,342f,28f)
         fun icon(s:String,a:Float,b:Float){word(c,s,a,b+16,48f)}
         fun target(a:Float,b:Float){disk(c,a,b,39f,0xfff5d79a.toInt());icon(act.goal,a,b)}
+        if(lessonPhase in 1..2){
+            val task=lesson
+            box(c,119f,123f,841f,355f,cream)
+            fun wrap(value:String,cx:Float,top:Float,width:Float,size:Float,color:Int=dark){
+                paint.textSize=size
+                var rest=value;var baseline=top
+                while(rest.isNotEmpty()){
+                    val count=paint.breakText(rest,true,width,null).coerceAtLeast(1)
+                    word(c,rest.take(count),cx,baseline,size,color)
+                    rest=rest.drop(count);baseline+=size*1.18f
+                }
+            }
+            word(c,"$npc  "+listOf("认一认","换个例子","试着应用")[chapter],480f,149f,18f,teal)
+            if(lessonPhase==2){
+                wrap(task.why,480f,199f,640f,23f)
+                box(c,334f,291f,626f,344f,teal);word(c,"带着发现继续玩 →",480f,325f,22f,Color.WHITE)
+            }else{
+                wrap(task.prompt,480f,179f,662f,20f)
+                for(left in listOf(true,false)){
+                    val cx=if(left)297f else 663f
+                    box(c,cx-152,225f,cx+152,303f,if(left)0xffd3e7cf.toInt() else 0xfff3d8ae.toInt())
+                    wrap(if(left==answerOnLeft)task.answer else task.alternative,cx,259f,280f,20f)
+                }
+                if(tryAgain)wrap(task.why,480f,325f,675f,17f)
+                else word(c,"把 "+(if(act.play==Play.CATCH)act.goal else act.piece)+" 送到正确标签，或直接点标签",480f,333f,18f)
+                if(pressed)icon(if(act.play==Play.CATCH)act.goal else act.piece,x,y-18)
+            }
+            c.restore();postInvalidateDelayed(32);return
+        }
         val hint=when(act.play){
-            Play.CATCH->{icon(act.goal,gx+42*sin(max(0f,moving)*3+seed),145+max(0f,moving)*179);icon(act.piece,x,338f);"左右拖动，接住落下的物件"}
+            Play.CATCH->{
+                val t=max(0f,moving)
+                if(played>=catchVisibleUntil){
+                    paint.color=0x45372f27;c.drawOval(gx-24,345f,gx+24,352f,paint)
+                    icon(act.goal,dropX(t),dropY(t))
+                } else icon(act.goal,if(caught)x else landedX,if(caught)317f else 346f)
+                box(c,x-54,309f,x+54,320f,0xff995b32.toInt(),5f)
+                box(c,x-48,318f,x+48,350f,0xffc38a4d.toInt(),12f)
+                for(i in -2..2)line(c,x+i*16,321f,x+i*15,345f,0xffa46c39.toInt(),3f)
+                "左右拖篮子，让落下的物件经过篮口"
+            }
             Play.FERRY->{target(gx,gy);icon(act.piece,if(carrying)x else sx,if(carrying)y else sy);"从伙伴身边接起，拖到亮圈再松手"}
             Play.SEEK->{for(i in 0..4){val a=slot(i);icon(act.piece,a,gy+if(a==gx)6*sin(now/160.0).toFloat() else 0f)}
                 word(c,act.goal,gx,gy-21f,26f);"寻找正在探头的伙伴或物件"}

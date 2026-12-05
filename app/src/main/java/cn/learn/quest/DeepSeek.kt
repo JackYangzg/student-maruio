@@ -7,6 +7,8 @@ import javax.net.ssl.HttpsURLConnection
 
 /** DeepSeek 调用封装：密钥在构建时从 .env.local 注入 BuildConfig，应用内没有任何配置入口。 */
 internal object DeepSeek {
+    fun forestLessons(prompt:String):String? = chat(JSONArray().put(JSONObject().put("role","user").put("content",prompt)),1000,0.3)
+
     fun ready() = BuildConfig.DEEPSEEK_KEY.isNotBlank()
 
     /** 发送一次对话，返回首条回复文本；网络或解析失败返回 null。必须在后台线程调用。 */
