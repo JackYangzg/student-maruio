@@ -44,7 +44,7 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
             val objects=stationObjects(run,terrain)
             val station=run.getInt("index")
             val rng=Random(run.getInt("layoutSeed") xor (station*6151+271))
-            val count=rng.nextInt(3,9)-1 // The themed road supplies one animal. Answer couriers are separate.
+            val count=rng.nextInt(3,5)-1 // The themed road supplies one animal. Answer couriers are separate.
             val existing=objects.filter {it.isResident}.take(count)
             val result=objects.filterTo(mutableListOf()) {!it.isResident || it in existing}
             val base=station*Terraces.LENGTH

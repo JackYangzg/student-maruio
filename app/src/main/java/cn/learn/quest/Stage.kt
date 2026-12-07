@@ -159,7 +159,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
     override fun onDraw(c: Canvas) {
         val now = SystemClock.uptimeMillis()
-        val dt = if (encounter.run.has("animalInteraction")) 0f else min((now-last)/1000f,.035f)
+        val dt = min((now-last)/1000f,.035f)
         val elapsed = ((now-last)/1000f).coerceIn(0f,.035f)
         last = now
         immunity=(immunity-dt).coerceAtLeast(0f)
@@ -243,7 +243,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             val priorPoints=encounter.run.optInt("interactionPoints")
             if ((encounter.run.optBoolean("correct") || encounter.answered && routePlay.isResident) && routePlay.frame(c,dt,camera,w,h,ground,x,oldX,before,lift,body,facing,encounter::hitEnemy)) {
                 if(routePlay.action=="hurt") {
-                    if(immunity>0f || encounter.run.has("animalInteraction")) continue
+                    if(immunity>0f) continue
                     immunity=1.5f
                     val hearts=encounter.run.optInt("hearts",3)-1
                     encounter.run.put("hearts",if(hearts<=0) 3 else hearts)
@@ -273,9 +273,6 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 if (animal != null) {
                     animalTime = 0f
                     encounter.run.put("animalInteraction",animal.name)
-                    direction = 0
-                    horizontalSpeed = 0f
-                    app.heldDirection = 0
                     post { if(isAttachedToWindow) onAnimal() }
                 }
                 save()
@@ -291,11 +288,12 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         zodiac[encounter.run.optString("animalInteraction")]?.let { animal ->
             animalTime += elapsed
             c.save()
-            c.translate((x-camera)*w, ground-encounter.terrain.height(x)*h)
+            val performerX=residents.firstOrNull { it.id==animal.name }?.x ?: x
+            c.translate((performerX-camera)*w, ground-encounter.terrain.height(performerX)*h)
             c.scale(h,h)
             animal.animate(c,animalPaint,if(animal.name=="猴") animalTime%2f/2f else animalTime/2.8f)
             c.restore()
-            if(animal.name!="猴" && animalTime>=2.8f) {
+            if((animal.name!="猴" && animalTime>=2.8f) || abs(x-performerX)>.24f) {
                 encounter.run.remove("animalInteraction")
                 save()
                 post { if(isAttachedToWindow) onAnimal() }
@@ -476,7 +474,6 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     if (feedback && !run.optBoolean("correct")) control("下一步","继续练习",Gravity.BOTTOM or Gravity.RIGHT,100,64) { leaveStation() }.apply { textSize=14f }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
-    val controls = (0 until world.childCount).map(world::getChildAt).filterIsInstance<Button>()
     val choices = LinearLayout(this).apply { gravity = Gravity.CENTER }
     world.addView(choices,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM))
     fun finishMonkey(read:Boolean) {
@@ -490,7 +487,6 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     fun showInteraction() {
         val animal = zodiac[run.optString("animalInteraction")]
-        controls.forEach { it.isEnabled = animal == null }
         choices.visibility = if(animal?.name=="猴") View.VISIBLE else View.GONE
     }
     runner.onAnimal = ::showInteraction
