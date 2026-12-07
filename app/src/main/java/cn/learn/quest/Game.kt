@@ -170,7 +170,7 @@ fun Main.play() {
             else -> select(answer)
         }
     }
-    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,respond) {
+    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,q.optString("audio"),respond) {
             if (index+1 < items.length()) {
                 for (field in listOf("correct","chosen","released","collected","dropAge","explained","mailChoices","mailOpen","multiMissCounted")) run.remove(field)
                 run.put("index",index+1)
@@ -320,6 +320,7 @@ internal fun Main.bonusPractice(run:JSONObject) {
         play()
     }
     label(QuestionMarkdown.render(q.getString("prompt")))
+    q.optString("audio").takeIf { it.isNotEmpty() }?.let { panel.addView(speech.listeningButton(it),dp(88),dp(48)) }
     if (q.optString("type")=="填空") {
         val field=input("填写答案")
         button("提交加题") { if (field.text.isNotBlank()) finish(field.text.toString()) }

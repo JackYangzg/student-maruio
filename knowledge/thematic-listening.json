@@ -1,0 +1,394 @@
+[
+ {
+  "id": "kb-listen-3f",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "新同学叫什么名字？",
+    "Amy",
+    "Anna",
+    "录音原文：Hello, my name is Amy."
+   ],
+   [
+    "2",
+    "说话的小朋友几岁？",
+    "八岁",
+    "九岁",
+    "录音原文：I am eight years old."
+   ],
+   [
+    "3",
+    "说话人正在介绍谁？",
+    "弟弟",
+    "爸爸",
+    "录音原文：This is my little brother."
+   ],
+   [
+    "4",
+    "你应该摸哪里？",
+    "鼻子",
+    "耳朵",
+    "录音原文：Touch your nose, please."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-3f-1.m4a",
+   "2": "kb-listen-3f-2.m4a",
+   "3": "kb-listen-3f-3.m4a",
+   "4": "kb-listen-3f-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-3s",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "气球是什么颜色？",
+    "黄色",
+    "绿色",
+    "录音原文：The balloon is yellow."
+   ],
+   [
+    "2",
+    "包里有几支钢笔？",
+    "五支",
+    "四支",
+    "录音原文：I have five pens in my bag."
+   ],
+   [
+    "3",
+    "今天的天气怎样？",
+    "有风",
+    "下雨",
+    "录音原文：It is windy today."
+   ],
+   [
+    "4",
+    "小朋友怎么去上学？",
+    "坐公交车",
+    "步行",
+    "录音原文：I take the bus to school."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-3s-1.m4a",
+   "2": "kb-listen-3s-2.m4a",
+   "3": "kb-listen-3s-3.m4a",
+   "4": "kb-listen-3s-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-4f",
+  "grade": "四年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "学校教材（待确认）",
+  "chapter": "四上·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "录音描述了哪种动物？",
+    "大象",
+    "兔子",
+    "录音原文：The elephant has big ears."
+   ],
+   [
+    "2",
+    "走到树旁应该怎么走？",
+    "向右转",
+    "向左转",
+    "录音原文：Turn right at the tree."
+   ],
+   [
+    "3",
+    "说话人想吃什么？",
+    "面条",
+    "米饭",
+    "录音原文：I would like some noodles."
+   ],
+   [
+    "4",
+    "妹妹的毛衣是什么颜色？",
+    "黑色",
+    "白色",
+    "录音原文：My sister is wearing a black sweater."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-4f-1.m4a",
+   "2": "kb-listen-4f-2.m4a",
+   "3": "kb-listen-4f-3.m4a",
+   "4": "kb-listen-4f-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-4s",
+  "grade": "四年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "学校教材（待确认）",
+  "chapter": "四下·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "帽子在哪里？",
+    "椅子上",
+    "桌子下面",
+    "录音原文：Your cap is on the chair."
+   ],
+   [
+    "2",
+    "树旁有什么？",
+    "一条河",
+    "一栋房子",
+    "录音原文：I can see a river by the trees."
+   ],
+   [
+    "3",
+    "彼得正在做什么？",
+    "写信",
+    "看书",
+    "录音原文：Peter is writing a letter."
+   ],
+   [
+    "4",
+    "这张票多少钱？",
+    "十元",
+    "两元",
+    "录音原文：The ticket is ten yuan."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-4s-1.m4a",
+   "2": "kb-listen-4s-2.m4a",
+   "3": "kb-listen-4s-3.m4a",
+   "4": "kb-listen-4s-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-5f",
+  "grade": "五年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "学校教材（待确认）",
+  "chapter": "五上·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "说话人想借什么？",
+    "铅笔",
+    "橡皮",
+    "录音原文：Can I borrow your pencil, please?"
+   ],
+   [
+    "2",
+    "说话人几点起床？",
+    "七点半",
+    "六点半",
+    "录音原文：I get up at half past seven."
+   ],
+   [
+    "3",
+    "录音中提到的爱好是什么？",
+    "集邮",
+    "游泳",
+    "录音原文：My hobby is collecting stamps."
+   ],
+   [
+    "4",
+    "说话人在晚饭前做什么？",
+    "喂鱼",
+    "遛狗",
+    "录音原文：I feed the fish before dinner."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-5f-1.m4a",
+   "2": "kb-listen-5f-2.m4a",
+   "3": "kb-listen-5f-3.m4a",
+   "4": "kb-listen-5f-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-5s",
+  "grade": "五年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "学校教材（待确认）",
+  "chapter": "五下·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "他们打算在星期天做什么？",
+    "做风筝",
+    "读故事",
+    "录音原文：We are going to make a kite on Sunday."
+   ],
+   [
+    "2",
+    "在图书馆里应该怎么做？",
+    "保持安静",
+    "大声交谈",
+    "录音原文：Please do not talk in the library."
+   ],
+   [
+    "3",
+    "生日在哪个月？",
+    "六月",
+    "七月",
+    "录音原文：My birthday is in June."
+   ],
+   [
+    "4",
+    "经过银行后，旅馆在哪一侧？",
+    "左侧",
+    "右侧",
+    "录音原文：Walk past the bank. The hotel is on your left."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-5s-1.m4a",
+   "2": "kb-listen-5s-2.m4a",
+   "3": "kb-listen-5s-3.m4a",
+   "4": "kb-listen-5s-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-6f",
+  "grade": "六年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "学校教材（待确认）",
+  "chapter": "六上·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "假期里说话人去看望了谁？",
+    "姑姑或姨妈",
+    "爷爷",
+    "录音原文：I visited my aunt during the holidays."
+   ],
+   [
+    "2",
+    "说话人用电脑做什么？",
+    "发电子邮件",
+    "画画",
+    "录音原文：I use my computer to send emails."
+   ],
+   [
+    "3",
+    "明天的天气怎样？",
+    "晴朗但寒冷",
+    "多雨又温暖",
+    "录音原文：Tomorrow will be sunny but cold."
+   ],
+   [
+    "4",
+    "需要带几瓶橙汁？",
+    "两瓶",
+    "三瓶",
+    "录音原文：Please bring two bottles of orange juice."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-6f-1.m4a",
+   "2": "kb-listen-6f-2.m4a",
+   "3": "kb-listen-6f-3.m4a",
+   "4": "kb-listen-6f-4.m4a"
+  }
+ },
+ {
+  "id": "kb-listen-6s",
+  "grade": "六年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "学校教材（待确认）",
+  "chapter": "六下·英语听力",
+  "unit": "听懂日常对话",
+  "point": "听句子，找信息",
+  "objective": "听懂单元主题中的人物、动作和细节。",
+  "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+  "example": "先读问题，再听句子中的关键词。",
+  "practice": [
+   [
+    "1",
+    "家人要去哪里野餐？",
+    "公园",
+    "海边",
+    "录音原文：My family is going to the park for a picnic."
+   ],
+   [
+    "2",
+    "说话人怎样锻炼身体？",
+    "每天早晨慢跑",
+    "每天晚上跳舞",
+    "录音原文：I go jogging every morning to stay healthy."
+   ],
+   [
+    "3",
+    "树种在了哪里？",
+    "校门附近",
+    "操场中央",
+    "录音原文：We planted three trees near the school gate."
+   ],
+   [
+    "4",
+    "安妮为什么找朋友帮忙？",
+    "她想学跳舞",
+    "她想学游泳",
+    "录音原文：Anne wanted to learn to dance, so she asked her friend for help."
+   ]
+  ],
+  "listening": {
+   "1": "kb-listen-6s-1.m4a",
+   "2": "kb-listen-6s-2.m4a",
+   "3": "kb-listen-6s-3.m4a",
+   "4": "kb-listen-6s-4.m4a"
+  }
+ }
+]

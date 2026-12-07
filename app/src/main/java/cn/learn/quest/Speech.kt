@@ -3,6 +3,7 @@ package cn.learn.quest
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.speech.*
@@ -13,11 +14,14 @@ import java.util.Locale
 
 class Speech(private val app: Main) {
     private var recognizer: SpeechRecognizer? = null
+    private var recording: MediaPlayer? = null
     private var reader: TextToSpeech? = null
     private var doubao: DoubaoVoice? = null
     private var generation = 0
     fun stop() {
         generation++
+        recording?.release()
+        recording = null
         doubao?.cancel()
         doubao = null
         recognizer?.cancel()
@@ -27,6 +31,36 @@ class Speech(private val app: Main) {
         reader?.shutdown()
         reader = null
     }
+    fun listeningButton(clip: String): Button {
+        val button = Button(app).apply {
+            text = "重听"
+            contentDescription = "重新播放本题听力"
+            textSize = 14f
+            setOnClickListener { playRecording(clip) }
+        }
+        button.post { if (button.isAttachedToWindow) playRecording(clip) }
+        return button
+    }
+
+    private fun playRecording(clip: String) {
+        if (!app.foreground) return
+        stop()
+        val player = MediaPlayer()
+        recording = player
+        runCatching {
+            app.assets.openFd("listening/$clip").use {
+                player.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+            }
+            player.setOnPreparedListener { if (recording === it && app.foreground) it.start() }
+            player.setOnCompletionListener { if (recording === it) stop() }
+            player.setOnErrorListener { failed, _, _ ->
+                if (recording === failed) { stop(); app.message("播放失败，请点重听") }
+                true
+            }
+            player.prepareAsync()
+        }.onFailure { stop(); app.message("播放失败，请点重听") }
+    }
+
     fun narrateStory(text:String) {
         if(!app.foreground) return
         stop()

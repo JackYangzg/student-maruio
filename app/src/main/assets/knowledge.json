@@ -261509,6 +261509,90 @@
             "tag": "数字·词汇与拼写"
           }
         ]
+      },
+      {
+        "id": "kb-listen-4f",
+        "grade": "四年级",
+        "term": "上册",
+        "subject": "英语",
+        "edition": "学校教材（待确认）",
+        "chapter": "四上·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-4f-1",
+            "prompt": "录音描述了哪种动物？",
+            "options": [
+              "大象",
+              "兔子"
+            ],
+            "answer": "大象",
+            "explanation": "录音原文：The elephant has big ears.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4f-1.m4a"
+          },
+          {
+            "id": "kb-listen-4f-2",
+            "prompt": "走到树旁应该怎么走？",
+            "options": [
+              "向左转",
+              "向右转"
+            ],
+            "answer": "向右转",
+            "explanation": "录音原文：Turn right at the tree.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4f-2.m4a"
+          },
+          {
+            "id": "kb-listen-4f-3",
+            "prompt": "说话人想吃什么？",
+            "options": [
+              "面条",
+              "米饭"
+            ],
+            "answer": "面条",
+            "explanation": "录音原文：I would like some noodles.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4f-3.m4a"
+          },
+          {
+            "id": "kb-listen-4f-4",
+            "prompt": "妹妹的毛衣是什么颜色？",
+            "options": [
+              "白色",
+              "黑色"
+            ],
+            "answer": "黑色",
+            "explanation": "录音原文：My sister is wearing a black sweater.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4f-4.m4a"
+          }
+        ]
       }
     ]
   },
@@ -262432,6 +262516,90 @@
             "reviewers": [],
             "copyright": "项目原创",
             "tag": "物品·词汇与拼写"
+          }
+        ]
+      },
+      {
+        "id": "kb-listen-4s",
+        "grade": "四年级",
+        "term": "下册",
+        "subject": "英语",
+        "edition": "学校教材（待确认）",
+        "chapter": "四下·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-4s-1",
+            "prompt": "帽子在哪里？",
+            "options": [
+              "椅子上",
+              "桌子下面"
+            ],
+            "answer": "椅子上",
+            "explanation": "录音原文：Your cap is on the chair.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4s-1.m4a"
+          },
+          {
+            "id": "kb-listen-4s-2",
+            "prompt": "树旁有什么？",
+            "options": [
+              "一栋房子",
+              "一条河"
+            ],
+            "answer": "一条河",
+            "explanation": "录音原文：I can see a river by the trees.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4s-2.m4a"
+          },
+          {
+            "id": "kb-listen-4s-3",
+            "prompt": "彼得正在做什么？",
+            "options": [
+              "写信",
+              "看书"
+            ],
+            "answer": "写信",
+            "explanation": "录音原文：Peter is writing a letter.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4s-3.m4a"
+          },
+          {
+            "id": "kb-listen-4s-4",
+            "prompt": "这张票多少钱？",
+            "options": [
+              "两元",
+              "十元"
+            ],
+            "answer": "十元",
+            "explanation": "录音原文：The ticket is ten yuan.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-4s-4.m4a"
           }
         ]
       }
@@ -263542,6 +263710,90 @@
             "tag": "爱好·词汇与拼写"
           }
         ]
+      },
+      {
+        "id": "kb-listen-5f",
+        "grade": "五年级",
+        "term": "上册",
+        "subject": "英语",
+        "edition": "学校教材（待确认）",
+        "chapter": "五上·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-5f-1",
+            "prompt": "说话人想借什么？",
+            "options": [
+              "铅笔",
+              "橡皮"
+            ],
+            "answer": "铅笔",
+            "explanation": "录音原文：Can I borrow your pencil, please?",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5f-1.m4a"
+          },
+          {
+            "id": "kb-listen-5f-2",
+            "prompt": "说话人几点起床？",
+            "options": [
+              "六点半",
+              "七点半"
+            ],
+            "answer": "七点半",
+            "explanation": "录音原文：I get up at half past seven.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5f-2.m4a"
+          },
+          {
+            "id": "kb-listen-5f-3",
+            "prompt": "录音中提到的爱好是什么？",
+            "options": [
+              "集邮",
+              "游泳"
+            ],
+            "answer": "集邮",
+            "explanation": "录音原文：My hobby is collecting stamps.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5f-3.m4a"
+          },
+          {
+            "id": "kb-listen-5f-4",
+            "prompt": "说话人在晚饭前做什么？",
+            "options": [
+              "遛狗",
+              "喂鱼"
+            ],
+            "answer": "喂鱼",
+            "explanation": "录音原文：I feed the fish before dinner.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5f-4.m4a"
+          }
+        ]
       }
     ]
   },
@@ -264467,6 +264719,90 @@
             "tag": "性格·词汇与拼写"
           }
         ]
+      },
+      {
+        "id": "kb-listen-5s",
+        "grade": "五年级",
+        "term": "下册",
+        "subject": "英语",
+        "edition": "学校教材（待确认）",
+        "chapter": "五下·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-5s-1",
+            "prompt": "他们打算在星期天做什么？",
+            "options": [
+              "做风筝",
+              "读故事"
+            ],
+            "answer": "做风筝",
+            "explanation": "录音原文：We are going to make a kite on Sunday.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5s-1.m4a"
+          },
+          {
+            "id": "kb-listen-5s-2",
+            "prompt": "在图书馆里应该怎么做？",
+            "options": [
+              "大声交谈",
+              "保持安静"
+            ],
+            "answer": "保持安静",
+            "explanation": "录音原文：Please do not talk in the library.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5s-2.m4a"
+          },
+          {
+            "id": "kb-listen-5s-3",
+            "prompt": "生日在哪个月？",
+            "options": [
+              "六月",
+              "七月"
+            ],
+            "answer": "六月",
+            "explanation": "录音原文：My birthday is in June.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5s-3.m4a"
+          },
+          {
+            "id": "kb-listen-5s-4",
+            "prompt": "经过银行后，旅馆在哪一侧？",
+            "options": [
+              "右侧",
+              "左侧"
+            ],
+            "answer": "左侧",
+            "explanation": "录音原文：Walk past the bank. The hotel is on your left.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-5s-4.m4a"
+          }
+        ]
       }
     ]
   },
@@ -265207,6 +265543,90 @@
             "reviewers": [],
             "copyright": "项目原创",
             "tag": "天气·词汇与拼写"
+          }
+        ]
+      },
+      {
+        "id": "kb-listen-6f",
+        "grade": "六年级",
+        "term": "上册",
+        "subject": "英语",
+        "edition": "学校教材（待确认）",
+        "chapter": "六上·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-6f-1",
+            "prompt": "假期里说话人去看望了谁？",
+            "options": [
+              "姑姑或姨妈",
+              "爷爷"
+            ],
+            "answer": "姑姑或姨妈",
+            "explanation": "录音原文：I visited my aunt during the holidays.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6f-1.m4a"
+          },
+          {
+            "id": "kb-listen-6f-2",
+            "prompt": "说话人用电脑做什么？",
+            "options": [
+              "画画",
+              "发电子邮件"
+            ],
+            "answer": "发电子邮件",
+            "explanation": "录音原文：I use my computer to send emails.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6f-2.m4a"
+          },
+          {
+            "id": "kb-listen-6f-3",
+            "prompt": "明天的天气怎样？",
+            "options": [
+              "晴朗但寒冷",
+              "多雨又温暖"
+            ],
+            "answer": "晴朗但寒冷",
+            "explanation": "录音原文：Tomorrow will be sunny but cold.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6f-3.m4a"
+          },
+          {
+            "id": "kb-listen-6f-4",
+            "prompt": "需要带几瓶橙汁？",
+            "options": [
+              "三瓶",
+              "两瓶"
+            ],
+            "answer": "两瓶",
+            "explanation": "录音原文：Please bring two bottles of orange juice.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6f-4.m4a"
           }
         ]
       }
@@ -266132,6 +266552,90 @@
             "reviewers": [],
             "copyright": "项目原创",
             "tag": "世界·词汇与拼写"
+          }
+        ]
+      },
+      {
+        "id": "kb-listen-6s",
+        "grade": "六年级",
+        "term": "下册",
+        "subject": "英语",
+        "edition": "学校教材（待确认）",
+        "chapter": "六下·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-6s-1",
+            "prompt": "家人要去哪里野餐？",
+            "options": [
+              "公园",
+              "海边"
+            ],
+            "answer": "公园",
+            "explanation": "录音原文：My family is going to the park for a picnic.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6s-1.m4a"
+          },
+          {
+            "id": "kb-listen-6s-2",
+            "prompt": "说话人怎样锻炼身体？",
+            "options": [
+              "每天晚上跳舞",
+              "每天早晨慢跑"
+            ],
+            "answer": "每天早晨慢跑",
+            "explanation": "录音原文：I go jogging every morning to stay healthy.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6s-2.m4a"
+          },
+          {
+            "id": "kb-listen-6s-3",
+            "prompt": "树种在了哪里？",
+            "options": [
+              "校门附近",
+              "操场中央"
+            ],
+            "answer": "校门附近",
+            "explanation": "录音原文：We planted three trees near the school gate.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6s-3.m4a"
+          },
+          {
+            "id": "kb-listen-6s-4",
+            "prompt": "安妮为什么找朋友帮忙？",
+            "options": [
+              "她想学游泳",
+              "她想学跳舞"
+            ],
+            "answer": "她想学跳舞",
+            "explanation": "录音原文：Anne wanted to learn to dance, so she asked her friend for help.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-6s-4.m4a"
           }
         ]
       }
@@ -311187,6 +311691,90 @@
             "tag": "Happy birthday!"
           }
         ]
+      },
+      {
+        "id": "kb-listen-3f",
+        "grade": "三年级",
+        "term": "上册",
+        "subject": "英语",
+        "edition": "湘少版",
+        "chapter": "三上·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-3f-1",
+            "prompt": "新同学叫什么名字？",
+            "options": [
+              "Amy",
+              "Anna"
+            ],
+            "answer": "Amy",
+            "explanation": "录音原文：Hello, my name is Amy.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3f-1.m4a"
+          },
+          {
+            "id": "kb-listen-3f-2",
+            "prompt": "说话的小朋友几岁？",
+            "options": [
+              "九岁",
+              "八岁"
+            ],
+            "answer": "八岁",
+            "explanation": "录音原文：I am eight years old.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3f-2.m4a"
+          },
+          {
+            "id": "kb-listen-3f-3",
+            "prompt": "说话人正在介绍谁？",
+            "options": [
+              "弟弟",
+              "爸爸"
+            ],
+            "answer": "弟弟",
+            "explanation": "录音原文：This is my little brother.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3f-3.m4a"
+          },
+          {
+            "id": "kb-listen-3f-4",
+            "prompt": "你应该摸哪里？",
+            "options": [
+              "耳朵",
+              "鼻子"
+            ],
+            "answer": "鼻子",
+            "explanation": "录音原文：Touch your nose, please.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3f-4.m4a"
+          }
+        ]
       }
     ]
   },
@@ -311915,6 +312503,90 @@
             "reviewers": [],
             "copyright": "项目原创",
             "tag": "I go to school by bus"
+          }
+        ]
+      },
+      {
+        "id": "kb-listen-3s",
+        "grade": "三年级",
+        "term": "下册",
+        "subject": "英语",
+        "edition": "湘少版",
+        "chapter": "三下·英语听力",
+        "unit": "听懂日常对话",
+        "point": "听句子，找信息",
+        "objective": "听懂单元主题中的人物、动作和细节。",
+        "source": "湘少版英语单元主题；项目自编听力材料和合成语音",
+        "example": "先读问题，再听句子中的关键词。",
+        "status": "原创自学 · 待双审",
+        "questions": [
+          {
+            "id": "kb-listen-3s-1",
+            "prompt": "气球是什么颜色？",
+            "options": [
+              "黄色",
+              "绿色"
+            ],
+            "answer": "黄色",
+            "explanation": "录音原文：The balloon is yellow.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3s-1.m4a"
+          },
+          {
+            "id": "kb-listen-3s-2",
+            "prompt": "包里有几支钢笔？",
+            "options": [
+              "四支",
+              "五支"
+            ],
+            "answer": "五支",
+            "explanation": "录音原文：I have five pens in my bag.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3s-2.m4a"
+          },
+          {
+            "id": "kb-listen-3s-3",
+            "prompt": "今天的天气怎样？",
+            "options": [
+              "有风",
+              "下雨"
+            ],
+            "answer": "有风",
+            "explanation": "录音原文：It is windy today.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3s-3.m4a"
+          },
+          {
+            "id": "kb-listen-3s-4",
+            "prompt": "小朋友怎么去上学？",
+            "options": [
+              "步行",
+              "坐公交车"
+            ],
+            "answer": "坐公交车",
+            "explanation": "录音原文：I take the bus to school.",
+            "type": "选择",
+            "source": "项目原创",
+            "review": "待双审",
+            "reviewers": [],
+            "copyright": "项目原创",
+            "tag": "听句子，找信息",
+            "audio": "kb-listen-3s-4.m4a"
           }
         ]
       }

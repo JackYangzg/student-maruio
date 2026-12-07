@@ -72,7 +72,13 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
             questions.insert(1 + index, dict(blank, id=qid, type="填空", source="项目原创",
                                              review="待双审", reviewers=[], copyright="项目原创",
                                              tag=unit["point"]))
-        level = {k: v for k, v in unit.items() if k not in ("practice", "fill", "multi")}
+        by_id = {q["id"]: q for q in questions}
+        for item, clip in unit.get("listening", {}).items():
+            qid = f"{key}-{item}"
+            if qid not in by_id or clip != qid + ".m4a" or not (ASSETS / "listening" / clip).is_file():
+                raise ValueError(f"Invalid listening clip: {qid}")
+            by_id[qid]["audio"] = clip
+        level = {k: v for k, v in unit.items() if k not in ("practice", "fill", "multi", "listening")}
         status = "原创自学 · 待双审"
         if unit["source"].startswith("https://github.com/wuwangzhang1216/congcong-school/blob/"):
             status = "开源题库 · 待双审"

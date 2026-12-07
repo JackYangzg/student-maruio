@@ -314,7 +314,7 @@ private fun face(color: Int, border: Int, app: Main) = GradientDrawable().apply 
 
 fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, station: Int,
                initialX: Float, persist: (Float) -> Unit, run: org.json.JSONObject, commit: () -> Unit,
-               feedback: Boolean, select: (String) -> Unit, advance: () -> Unit) {
+               feedback: Boolean, audio: String, select: (String) -> Unit, advance: () -> Unit) {
     var leaveStation = advance
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed,run.optInt("theme",seed))
@@ -377,7 +377,12 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         background = face(0xb51b353d.toInt(),0x75fff1cf,this@stage)
         setPadding(dp(12),dp(6),dp(12),dp(6))
     }
-    world.addView(hud,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.START).apply {
+    val questionPanel = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        addView(hud)
+        if (!feedback && audio.isNotEmpty()) addView(speech.listeningButton(audio),dp(88),dp(48))
+    }
+    world.addView(questionPanel,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.START).apply {
         setMargins(dp(12),dp(8),dp(246),0)
     })
     stats.apply {
