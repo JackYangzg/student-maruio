@@ -1,0 +1,446 @@
+[
+ {
+  "id": "kb-xiang-en-3s-1",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 1·How are you?",
+  "unit": "How are you?",
+  "point": "How are you?",
+  "objective": "在对话中练习 How are you?",
+  "example": "I'm fine, thank you.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "朋友问 How are you?，你感觉很好，该怎么答？",
+    "I'm fine, thank you.",
+    "I'm eight.",
+    "在这个情境里，可以这样回答：I'm fine, thank you."
+   ],
+   [
+    "2",
+    "哪个英语词表示「健康的，状态好的」？",
+    "fine",
+    "thanks",
+    "fine 表示「健康的，状态好的」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「谢谢」的英语单词。",
+    "answer": "thanks",
+    "explanation": "thanks 表示「谢谢」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-2",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 2·Are you Lingling?",
+  "unit": "Are you Lingling?",
+  "point": "Are you Lingling?",
+  "objective": "在对话中练习 Are you Lingling?",
+  "example": "Yes, I am.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "你叫玲玲，听到 Are you Lingling? 应怎样回答？",
+    "Yes, I am.",
+    "No, I'm not.",
+    "在这个情境里，可以这样回答：Yes, I am."
+   ],
+   [
+    "2",
+    "哪个英语词表示「是的」？",
+    "yes",
+    "no",
+    "yes 表示「是的」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「不」的英语单词。",
+    "answer": "no",
+    "explanation": "no 表示「不」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-3",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 3·What colour is this balloon?",
+  "unit": "What colour is this balloon?",
+  "point": "What colour is this balloon?",
+  "objective": "在对话中练习 What colour is this balloon?",
+  "example": "What colour is it?",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "你想知道气球是什么颜色，该怎么问？",
+    "What colour is it?",
+    "What time is it?",
+    "在这个情境里，可以这样回答：What colour is it?"
+   ],
+   [
+    "2",
+    "哪个英语词表示「红色」？",
+    "red",
+    "blue",
+    "red 表示「红色」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「蓝色」的英语单词。",
+    "answer": "blue",
+    "explanation": "blue 表示「蓝色」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-4",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 4·Look at the T-shirts",
+  "unit": "Look at the T-shirts",
+  "point": "Look at the T-shirts",
+  "objective": "在对话中练习 Look at the T-shirts",
+  "example": "Look at the T-shirts.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "橱窗里有好几件T恤，你想让同伴看，该怎么说？",
+    "Look at the T-shirts.",
+    "Look at the birds.",
+    "在这个情境里，可以这样回答：Look at the T-shirts."
+   ],
+   [
+    "2",
+    "哪个英语词表示「T恤衫」？",
+    "T-shirt",
+    "coat",
+    "T-shirt 表示「T恤衫」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「外套」的英语单词。",
+    "answer": "coat",
+    "explanation": "coat 表示「外套」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-5",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 5·What time is it?",
+  "unit": "What time is it?",
+  "point": "What time is it?",
+  "objective": "在对话中练习 What time is it?",
+  "example": "It's seven o'clock.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "钟面上长针指十二、短针指七，怎样回答 What time is it?",
+    "It's seven o'clock.",
+    "It's twelve o'clock.",
+    "在这个情境里，可以这样回答：It's seven o'clock."
+   ],
+   [
+    "2",
+    "哪个英语词表示「七」？",
+    "seven",
+    "twelve",
+    "seven 表示「七」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「十二」的英语单词。",
+    "answer": "twelve",
+    "explanation": "twelve 表示「十二」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-6",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 6·How many pens are there?",
+  "unit": "How many pens are there?",
+  "point": "How many pens are there?",
+  "objective": "在对话中练习 How many pens are there?",
+  "example": "Three.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "笔盒里有三支钢笔，怎样回答 How many pens are there?",
+    "Three.",
+    "Green.",
+    "在这个情境里，可以这样回答：Three."
+   ],
+   [
+    "2",
+    "哪个英语词表示「三」？",
+    "three",
+    "four",
+    "three 表示「三」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「四」的英语单词。",
+    "answer": "four",
+    "explanation": "four 表示「四」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-7",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 7·Is this an orange?",
+  "unit": "Is this an orange?",
+  "point": "Is this an orange?",
+  "objective": "在对话中练习 Is this an orange?",
+  "example": "Yes, it is.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "你指着一个橙子问 Is this an orange?，同伴该怎么答？",
+    "Yes, it is.",
+    "Yes, I am.",
+    "在这个情境里，可以这样回答：Yes, it is."
+   ],
+   [
+    "2",
+    "哪个英语词表示「橙子」？",
+    "orange",
+    "apple",
+    "orange 表示「橙子」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「苹果」的英语单词。",
+    "answer": "apple",
+    "explanation": "apple 表示「苹果」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-8",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 8·I like a sunny day",
+  "unit": "I like a sunny day",
+  "point": "I like a sunny day",
+  "objective": "在对话中练习 I like a sunny day",
+  "example": "I like a sunny day.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "你喜欢晴天，怎样用英语告诉朋友？",
+    "I like a sunny day.",
+    "I like a rainy day.",
+    "在这个情境里，可以这样回答：I like a sunny day."
+   ],
+   [
+    "2",
+    "哪个英语词表示「晴朗的」？",
+    "sunny",
+    "rainy",
+    "sunny 表示「晴朗的」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「多雨的」的英语单词。",
+    "answer": "rainy",
+    "explanation": "rainy 表示「多雨的」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-9",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 9·What’s the weather like?",
+  "unit": "What’s the weather like?",
+  "point": "What’s the weather like?",
+  "objective": "在对话中练习 What’s the weather like?",
+  "example": "It's windy.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "窗外在刮风，怎样回答 What's the weather like?",
+    "It's windy.",
+    "It's snowy.",
+    "在这个情境里，可以这样回答：It's windy."
+   ],
+   [
+    "2",
+    "哪个英语词表示「多风的」？",
+    "windy",
+    "snowy",
+    "windy 表示「多风的」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「下雪的」的英语单词。",
+    "answer": "snowy",
+    "explanation": "snowy 表示「下雪的」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-10",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 10·Is he a farmer?",
+  "unit": "Is he a farmer?",
+  "point": "Is he a farmer?",
+  "objective": "在对话中练习 Is he a farmer?",
+  "example": "Yes, he is.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "照片里的人是农民，怎样回答 Is he a farmer?",
+    "Yes, he is.",
+    "Yes, it is.",
+    "在这个情境里，可以这样回答：Yes, he is."
+   ],
+   [
+    "2",
+    "哪个英语词表示「农民」？",
+    "farmer",
+    "teacher",
+    "farmer 表示「农民」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「老师」的英语单词。",
+    "answer": "teacher",
+    "explanation": "teacher 表示「老师」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-11",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 11·What’s he?",
+  "unit": "What’s he?",
+  "point": "What’s he?",
+  "objective": "在对话中练习 What’s he?",
+  "example": "He's a doctor.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "同伴问 What's he?，你想介绍爸爸是医生，应怎么说？",
+    "He's a doctor.",
+    "He's my father.",
+    "在这个情境里，可以这样回答：He's a doctor."
+   ],
+   [
+    "2",
+    "哪个英语词表示「医生」？",
+    "doctor",
+    "nurse",
+    "doctor 表示「医生」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「护士」的英语单词。",
+    "answer": "nurse",
+    "explanation": "nurse 表示「护士」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3s-12",
+  "grade": "三年级",
+  "term": "下册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三下·Unit 12·I go to school by bus",
+  "unit": "I go to school by bus",
+  "point": "I go to school by bus",
+  "objective": "在对话中练习 I go to school by bus",
+  "example": "I go to school by bus.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "你每天坐公交车上学，要怎么说？",
+    "I go to school by bus.",
+    "I go to school on foot.",
+    "在这个情境里，可以这样回答：I go to school by bus."
+   ],
+   [
+    "2",
+    "哪个英语词表示「公共汽车」？",
+    "bus",
+    "bike",
+    "bus 表示「公共汽车」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「自行车」的英语单词。",
+    "answer": "bike",
+    "explanation": "bike 表示「自行车」。"
+   }
+  ]
+ }
+]

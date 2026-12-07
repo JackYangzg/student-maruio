@@ -14,7 +14,7 @@ ids = set()
 total_questions = 0
 for path in sorted((ROOT / "knowledge").glob("*.json")):
     for unit in json.loads(path.read_text()):
-        if unit["grade"] not in ("四年级", "五年级", "六年级") or unit["term"] not in ("上册", "下册"):
+        if unit["grade"] not in ("三年级", "四年级", "五年级", "六年级") or unit["term"] not in ("上册", "下册"):
             raise ValueError(f"Unknown grade or term in {path}")
         key = unit["id"]
         if not key.startswith("kb-") or key in ids:
@@ -73,7 +73,12 @@ for path in sorted((ROOT / "knowledge").glob("*.json")):
                                              review="待双审", reviewers=[], copyright="项目原创",
                                              tag=unit["point"]))
         level = {k: v for k, v in unit.items() if k not in ("practice", "fill", "multi")}
-        level.update(status="原创自学 · 待双审", questions=questions)
+        status = "原创自学 · 待双审"
+        if unit["source"].startswith("https://github.com/wuwangzhang1216/congcong-school/blob/"):
+            status = "开源题库 · 待双审"
+            for question in questions:
+                question.update(source=unit["source"], copyright="congcong-school · MIT")
+        level.update(status=status, questions=questions)
         edition = unit.get("edition") or EDITION
         book = next((book for book in books
                      if all(book[k] == unit[k] for k in ("grade", "subject", "term"))

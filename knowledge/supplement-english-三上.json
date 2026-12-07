@@ -1,0 +1,446 @@
+[
+ {
+  "id": "kb-xiang-en-3f-1",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 1·Hello!",
+  "unit": "Hello!",
+  "point": "Hello!",
+  "objective": "在对话中练习 Hello!",
+  "example": "Hello!",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "第一次和新同学见面，你可以说什么？",
+    "Hello!",
+    "Goodbye!",
+    "在这个情境里，可以这样回答：Hello!"
+   ],
+   [
+    "2",
+    "哪个英语词表示「你好」？",
+    "hello",
+    "goodbye",
+    "hello 表示「你好」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「再见」的英语单词。",
+    "answer": "goodbye",
+    "explanation": "goodbye 表示「再见」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-2",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 2·Good morning.",
+  "unit": "Good morning.",
+  "point": "Good morning.",
+  "objective": "在对话中练习 Good morning.",
+  "example": "Good morning!",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "早上进教室时，怎样向老师问好？",
+    "Good morning!",
+    "Good evening!",
+    "在这个情境里，可以这样回答：Good morning!"
+   ],
+   [
+    "2",
+    "哪个英语词表示「早晨」？",
+    "morning",
+    "evening",
+    "morning 表示「早晨」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「晚上」的英语单词。",
+    "answer": "evening",
+    "explanation": "evening 表示「晚上」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-3",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 3·What’s your name?",
+  "unit": "What’s your name?",
+  "point": "What’s your name?",
+  "objective": "在对话中练习 What’s your name?",
+  "example": "My name is Lin.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "新同桌想知道你的名字，你会怎样回答？",
+    "My name is Lin.",
+    "I am nine.",
+    "在这个情境里，可以这样回答：My name is Lin."
+   ],
+   [
+    "2",
+    "哪个英语词表示「名字」？",
+    "name",
+    "my",
+    "name 表示「名字」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「我的」的英语单词。",
+    "answer": "my",
+    "explanation": "my 表示「我的」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-4",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 4·How old are you?",
+  "unit": "How old are you?",
+  "point": "How old are you?",
+  "objective": "在对话中练习 How old are you?",
+  "example": "I am nine.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "朋友问 How old are you?，你今年九岁，该怎么答？",
+    "I am nine.",
+    "It is nine o'clock.",
+    "在这个情境里，可以这样回答：I am nine."
+   ],
+   [
+    "2",
+    "哪个英语词表示「九」？",
+    "nine",
+    "ten",
+    "nine 表示「九」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「十」的英语单词。",
+    "answer": "ten",
+    "explanation": "ten 表示「十」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-5",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 5·This is my family.",
+  "unit": "This is my family.",
+  "point": "This is my family.",
+  "objective": "在对话中练习 This is my family.",
+  "example": "This is my mother.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "指着家庭照片介绍自己的妈妈，你可以说什么？",
+    "This is my mother.",
+    "This is my brother.",
+    "在这个情境里，可以这样回答：This is my mother."
+   ],
+   [
+    "2",
+    "哪个英语词表示「妈妈」？",
+    "mother",
+    "brother",
+    "mother 表示「妈妈」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「哥哥或弟弟」的英语单词。",
+    "answer": "brother",
+    "explanation": "brother 表示「哥哥或弟弟」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-6",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 6·Who’s he?",
+  "unit": "Who’s he?",
+  "point": "Who’s he?",
+  "objective": "在对话中练习 Who’s he?",
+  "example": "He is my grandfather.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "指着爷爷问 Who’s he?，怎样介绍他？",
+    "He is my grandfather.",
+    "She is my sister.",
+    "在这个情境里，可以这样回答：He is my grandfather."
+   ],
+   [
+    "2",
+    "哪个英语词表示「他」？",
+    "he",
+    "she",
+    "he 表示「他」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「她」的英语单词。",
+    "answer": "she",
+    "explanation": "she 表示「她」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-7",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 7·It’s a dog.",
+  "unit": "It’s a dog.",
+  "point": "It’s a dog.",
+  "objective": "在对话中练习 It’s a dog.",
+  "example": "It is a dog.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "农场里一只小狗跑过来，怎样介绍它？",
+    "It is a dog.",
+    "It is a duck.",
+    "在这个情境里，可以这样回答：It is a dog."
+   ],
+   [
+    "2",
+    "哪个英语词表示「狗」？",
+    "dog",
+    "duck",
+    "dog 表示「狗」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「鸭子」的英语单词。",
+    "answer": "duck",
+    "explanation": "duck 表示「鸭子」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-8",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 8·What’s this?",
+  "unit": "What’s this?",
+  "point": "What’s this?",
+  "objective": "在对话中练习 What’s this?",
+  "example": "It's a book.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "朋友指着你手里的书问 What's this?，你怎么答？",
+    "It's a book.",
+    "It's a pen.",
+    "在这个情境里，可以这样回答：It's a book."
+   ],
+   [
+    "2",
+    "哪个英语词表示「书」？",
+    "book",
+    "pen",
+    "book 表示「书」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「钢笔」的英语单词。",
+    "answer": "pen",
+    "explanation": "pen 表示「钢笔」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-9",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 9·It’s a mouth.",
+  "unit": "It’s a mouth.",
+  "point": "It’s a mouth.",
+  "objective": "在对话中练习 It’s a mouth.",
+  "example": "mouth",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "画脸时，你想给小人添上一张嘴，该选哪个词？",
+    "mouth",
+    "nose",
+    "在这个情境里，可以这样回答：mouth"
+   ],
+   [
+    "2",
+    "哪个英语词表示「鼻子」？",
+    "nose",
+    "ear",
+    "nose 表示「鼻子」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「耳朵」的英语单词。",
+    "answer": "ear",
+    "explanation": "ear 表示「耳朵」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-10",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 10·Touch your head.",
+  "unit": "Touch your head.",
+  "point": "Touch your head.",
+  "objective": "在对话中练习 Touch your head.",
+  "example": "摸摸头",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "老师说 Touch your head.，你应该做什么？",
+    "摸摸头",
+    "拍拍手",
+    "在这个情境里，可以这样回答：摸摸头"
+   ],
+   [
+    "2",
+    "哪个英语词表示「头」？",
+    "head",
+    "hand",
+    "head 表示「头」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「手」的英语单词。",
+    "answer": "hand",
+    "explanation": "hand 表示「手」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-11",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 11·I like the bird.",
+  "unit": "I like the bird.",
+  "point": "I like the bird.",
+  "objective": "在对话中练习 I like the bird.",
+  "example": "I like the bird.",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "你最喜欢树上的那只鸟，该怎样告诉同伴？",
+    "I like the bird.",
+    "I like the fish.",
+    "在这个情境里，可以这样回答：I like the bird."
+   ],
+   [
+    "2",
+    "哪个英语词表示「鸟」？",
+    "bird",
+    "fish",
+    "bird 表示「鸟」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「鱼」的英语单词。",
+    "answer": "fish",
+    "explanation": "fish 表示「鱼」。"
+   }
+  ]
+ },
+ {
+  "id": "kb-xiang-en-3f-12",
+  "grade": "三年级",
+  "term": "上册",
+  "subject": "英语",
+  "edition": "湘少版",
+  "chapter": "三上·Unit 12·Happy birthday!",
+  "unit": "Happy birthday!",
+  "point": "Happy birthday!",
+  "objective": "在对话中练习 Happy birthday!",
+  "example": "Happy birthday!",
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/e2b3f62213c77bb8c33c5be355f97625ea1b8b61/小学/英语/湘少版",
+  "practice": [
+   [
+    "1",
+    "同学生日那天，应当对他说什么？",
+    "Happy birthday!",
+    "Good night!",
+    "在这个情境里，可以这样回答：Happy birthday!"
+   ],
+   [
+    "2",
+    "哪个英语词表示「生日」？",
+    "birthday",
+    "cake",
+    "birthday 表示「生日」。"
+   ]
+  ],
+  "fill": [
+   {
+    "id": "b1",
+    "prompt": "写出「蛋糕」的英语单词。",
+    "answer": "cake",
+    "explanation": "cake 表示「蛋糕」。"
+   }
+  ]
+ }
+]

@@ -38,17 +38,19 @@ fun Main.map() {
     val grade = data.getString("grade","四年级")!!
     val subject = data.getString("subject","数学")!!
     val books = library.books.filter { it.getString("subject") == subject && it.getString("grade") == grade }
-    val editions = books.map { it.getString("edition") }.distinct() + "原创体验"
-    val edition = data.getString("edition","知识点自学").takeIf { it in editions } ?: editions.first()
+    val demo = library.demo.filter { it.getString("subject") == subject }
+    val editions = books.map { it.getString("edition") }.distinct() +
+        if (demo.isEmpty()) emptyList() else listOf("原创体验")
+    val edition = data.getString("edition","知识点自学").takeIf { it in editions } ?: editions.firstOrNull().orEmpty()
     val selected = books.filter { it.getString("edition") == edition }
     val terms = selected.map { it.getString("term") }.distinct()
     val term = data.getString("term","上册").takeIf { it in terms } ?: terms.firstOrNull()
     val sceneryColumn = panel
     useRightPanel()
-    filters(listOf(Triple("grade",grade,listOf("四年级","五年级","六年级")),
-        Triple("subject",subject,listOf("语文","数学","英语")),Triple("edition",edition,editions)))
+    filters(listOf(Triple("grade",grade,listOf("三年级","四年级","五年级","六年级")),
+        Triple("subject",subject,listOf("语文","数学","英语","科学")),Triple("edition",edition,editions)))
     if (term != null) filters(listOf(Triple("term",term,terms)))
-    val entries = if (edition == "原创体验") library.demo.filter { it.getString("subject") == subject }
+    val entries = if (edition == "原创体验") demo
         else selected.filter { it.getString("term") == term }.flatMap { it.getJSONArray("levels").objects() }
     val chapters = entries.groupBy { it.optString("chapter", it.optString("unit","跨年级体验")) }
     // 每章最多 5 关,题池不足时按每关抽题量自动缩减,保证章节间均匀。
