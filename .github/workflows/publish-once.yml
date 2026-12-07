@@ -1,0 +1,17 @@
+name: Publish signed Android v0.1
+on:
+  push:
+    branches: [release-delivery-v0.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create v0.1 student-maruio-v0.1.apk SHA256SUMS --verify-tag --title '知识探险岛 Android v0.1' --notes '适用于 Android 8.0 及以上版本。下载 APK 安装即可离线使用题库、题后小路和森林课间。此公开版本未内置私有 API 密钥。SHA256SUMS 可用于校验下载文件。'
