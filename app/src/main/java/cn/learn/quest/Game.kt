@@ -55,7 +55,7 @@ fun Main.begin(level: JSONObject, review: Boolean) {
             chosen.put(question)
         }
         val run = JSONObject().put("key",key).put("items",JSONArray(items)).put("index",0)
-            .put("theme",level.optInt("theme",key.hashCode())).put("layoutSeed",kotlin.random.Random.nextInt())
+            .put("platformLayout",2).put("lifeHazards",true).put("uniformProps",true).put("theme",level.optInt("theme",key.hashCode())).put("layoutSeed",kotlin.random.Random.nextInt())
             .put("score",0).put("review",review).put("questions",chosen)
         level.optJSONArray("itinerary")?.let { run.put("itinerary",it) }
         val spare = byId.keys.filter { it !in items }.randomOrNull()
@@ -238,7 +238,10 @@ private fun Main.writeAnswer(q: JSONObject, subject: String, submit: (String) ->
     saveWorld?.invoke()
     screen("writing","填空 · 游戏已暂停")
     label(QuestionMarkdown.render(q.getString("prompt")),(18*fontScale).toInt())
-    val field = input("填写答案")
+    val row = android.widget.LinearLayout(this)
+    panel.addView(row)
+    val field = android.widget.EditText(this).apply { hint = "填写答案"; isSingleLine = true }
+    row.addView(field, android.widget.LinearLayout.LayoutParams(0,-2,1f))
     field.textSize = 16f*fontScale
     field.imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or android.view.inputmethod.EditorInfo.IME_ACTION_DONE
     field.isSaveEnabled = false
@@ -276,7 +279,7 @@ private fun Main.writeAnswer(q: JSONObject, subject: String, submit: (String) ->
     }
     button("提交答案") { finish() }
     // 语音回答常驻可用（识别失败仍可键入）
-    speech.dictation(if (subject=="英语") "en-US" else "zh-CN") { field.setText(it); field.setSelection(it.length) }
+    speech.dictation(row, if (subject=="英语") "en-US" else "zh-CN") { field.setText(it); field.setSelection(it.length) }
     button("返回关卡") { play() }
 }
 

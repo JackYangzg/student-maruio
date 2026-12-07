@@ -7,7 +7,7 @@ import android.graphics.RectF
 import kotlin.math.floor
 import kotlin.random.Random
 
-internal class Terraces(private val seed: Int, stations: Int) {
+internal class Terraces(private val seed: Int, stations: Int, private val varied:Boolean=true) {
     companion object { const val LENGTH = 2.99f }
     data class Deck(val left: Float,val right: Float,val top: Float) {
         val bottom get() = top-.035f
@@ -40,6 +40,34 @@ internal class Terraces(private val seed: Int, stations: Int) {
         val tops = FloatArray(count) { rise*(it+1) }
         // The low path starts before the enemy patrol. The upper spans can be
         // reached from it with a normal jump, then rejoin before the steps.
+        if(varied){
+            // Stagger the tiers so a jump can reach the upper ledge around its edge.
+            val start=base+between(.98f,1.30f)
+            val low=between(.202f,.239f)
+            val mid=low+between(.121f,.167f)
+            val firstEnd=start+between(.21f,.33f)
+            val end=base+between(2.19f,2.36f)
+            val decks=mutableListOf(Deck(start,firstEnd,low))
+            val upperStart=firstEnd-between(.055f,.11f)
+            val split=upperStart+between(.20f,.29f)
+            when(rand.nextInt(4)){
+                0 -> decks.add(Deck(upperStart,end-.13f,mid))
+                1 -> {
+                    decks.add(Deck(upperStart,split,mid))
+                    decks.add(Deck(split+between(.035f,.065f),end,mid-between(.035f,.065f)))
+                }
+                2 -> {
+                    decks.add(Deck(upperStart,split,mid))
+                    decks.add(Deck(split-.055f,end-.05f,mid+between(.095f,.125f)))
+                }
+                else -> {
+                    decks.add(Deck(firstEnd+between(.03f,.06f),split,low+between(-.022f,.022f)))
+                    decks.add(Deck(split-.065f,end,mid))
+                }
+            }
+            decks.add(Deck(end-between(.12f,.18f),end+.045f,low))
+            return@getOrPut Section(edges,tops,decks)
+        }
         val lowStart = base+between(1.09f,1.17f)
         val lowEnd = base+between(1.76f,1.83f)
         val low = between(.218f,.235f)

@@ -27,6 +27,18 @@ class Speech(private val app: Main) {
         reader?.shutdown()
         reader = null
     }
+    fun narrateStory(text:String) {
+        if(!app.foreground) return
+        stop()
+        val token = generation
+        reader = TextToSpeech(app) { status ->
+            if(token == generation && status == TextToSpeech.SUCCESS) {
+                val voice = reader
+                if(voice != null && voice.setLanguage(Locale.SIMPLIFIED_CHINESE) >= 0)
+                    voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,"story")
+            }
+        }
+    }
     fun readControl(prompt: String) {
         app.button("朗读题目") {
             stop()
@@ -81,12 +93,11 @@ class Speech(private val app: Main) {
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE,language))
         }.onFailure { stop(); app.message(retry) }
     }
-    fun dictation(language: String, receive: (String) -> Unit) {
-        val hold = Button(app).apply { text = "按住说答案，松开结束" }
-        app.panel.addView(hold)
-        hold.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
+    fun dictation(row: android.widget.LinearLayout, language: String, receive: (String) -> Unit) {
+        val hold = Button(app).apply { text = "🎙"; contentDescription = "长按说答案，松开转写" }
+        row.addView(hold, app.dp(48), app.dp(48))
+        hold.setOnLongClickListener {
+                    hold.text = "●"
                     stop()
                     val token = generation
                     if (app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
@@ -99,12 +110,18 @@ class Speech(private val app: Main) {
                         doubao = session
                         session.start()
                     }
-                    else if (canRecognize()) listen(language,"请重试或键入答案") { text -> if (token == generation) receive(text) }
-                }
-                MotionEvent.ACTION_UP -> if (doubao != null) doubao?.stop() else recognizer?.stopListening()
-                MotionEvent.ACTION_CANCEL -> stop()
-            }
+                    else if (canRecognize()) listen(language,"请重试或键入答案", receive)
             true
+        }
+        hold.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_UP -> {
+                    hold.text = "🎙"
+                    if (doubao != null) doubao?.stop() else recognizer?.stopListening()
+                }
+                MotionEvent.ACTION_CANCEL -> { hold.text = "🎙"; stop() }
+            }
+            false
         }
     }
 }

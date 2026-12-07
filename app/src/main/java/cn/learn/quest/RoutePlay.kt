@@ -8,12 +8,13 @@ import kotlin.random.Random
 
 /** World-space encounters. Each station owns its saved phase and claimed reward. */
 internal class RoutePlay private constructor(private val run:JSONObject, private val terrain:Terraces,
-    private val kind:String, private val anchor:Float, key:String) {
+    private val kind:String, val anchor:Float, key:String) {
     companion object {
         private val landingKinds=setOf("drum","beast","seesaw","portal","flight")
         private val bumpKinds=setOf("brick","bells","story","egg","apple")
         // 踩踏与顶碰都依赖完整的跳跃空间：低浮台会接住下落、底面也会挡住上跳，必须刷在开阔地面。
-        private val clearKinds=landingKinds+bumpKinds
+        private val lifeHazards=listOf("snapPlant","mine","airDrop")
+        private val clearKinds=landingKinds+bumpKinds+lifeHazards
         private val attackerKinds=listOf("wolf","boar","bat")
         private val rewardKinds=setOf("brick","beast","bells","firefly","apple","seesaw","drum","wheel","bubbles")
 
@@ -40,8 +41,37 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
         }
 
         fun forStation(run:JSONObject,terrain:Terraces):List<RoutePlay> {
+            val objects=stationObjects(run,terrain)
+            val station=run.getInt("index")
+            val rng=Random(run.getInt("layoutSeed") xor (station*6151+271))
+            val count=rng.nextInt(3,9)-1 // The themed road supplies one animal. Answer couriers are separate.
+            val existing=objects.filter {it.isResident}.take(count)
+            val result=objects.filterTo(mutableListOf()) {!it.isResident || it in existing}
+            val base=station*Terraces.LENGTH
+            val occupied=result.mapTo(mutableListOf()) {it.anchor}
+            val names=(zodiac.keys-existing.map {it.kind}.toSet()).shuffled(rng)
+            for(name in names.take(count-existing.size)){
+                val pos=spot(base+1.45f+rng.nextFloat()*1.4f,base,occupied,false,terrain)
+                occupied.add(pos)
+                result.add(RoutePlay(run,terrain,name,pos,"resident-$station-$name"))
+            }
+            return result
+        }
+        private fun stationObjects(run:JSONObject,terrain:Terraces):List<RoutePlay> {
             val station=run.getInt("index")
             val base=station*Terraces.LENGTH
+            if (run.optBoolean("uniformProps") || !run.has("legacyAnchor$station") && !run.has("encounter$station")) {
+                val random = Random(run.getInt("layoutSeed") xor (station*7919+8123))
+                val pool = (rewardKinds + attackerKinds + listOf("chestnut","ink","crab","story","egg","portal","flight") + zodiac.keys + (if(run.optBoolean("lifeHazards")) lifeHazards else emptyList())).toList()
+                val selected = pool.shuffled(random).take(random.nextInt(3,7))
+                    .sortedBy { it == "portal" || it == "flight" }
+                val occupied = mutableListOf<Float>()
+                return selected.mapIndexed { i, item ->
+                    val pos = spot(base+1.55f+i*1.29f/(selected.size-1),base,occupied,item in clearKinds,terrain)
+                    occupied.add(pos)
+                    RoutePlay(run,terrain,item,pos,"prop-$station-$item")
+                }
+            }
             val count=run.getJSONArray("items").length()
             val rng=Random(run.getInt("layoutSeed"))
             val special=run.optString("special","flight").let { if (it=="flight" && count==1) "story" else it }
@@ -118,6 +148,9 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
     private var elapsed=state.optDouble("elapsed",0.0).toFloat()
     var bounce=false
         private set
+    val isResident get()=kind in zodiac
+    val resident get()=if(isResident) TrailSpeaker(kind,anchor,terrain.height(anchor)) else null
+    val speaker get()=resident.takeUnless {state.optBoolean("done")}
     var action=""
         private set
 
@@ -146,7 +179,66 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
             run.put("interactionPoints",(run.optInt("interactionPoints")+delta).coerceAtLeast(0))
             return true
         }
+        zodiac[kind]?.let { animal ->
+            mark(animal.icon)
+            if(close(anchor) && feet < y+.13f && feet+body >= y) { action=kind; return finish(0) }
+            return false
+        }
         when(kind) {
+            "snapPlant" -> {
+                val cycle=elapsed%3.6f
+                val reach=minOf((cycle-.75f)/.45f,(2.55f-cycle)/.45f).coerceIn(0f,1f)
+                val px=(anchor-camera)*w
+                val floor=ground-y*h
+                val jaw=floor-h*(.035f+.10f*reach)
+                paint.clearShadowLayer()
+                paint.color=0xff478241.toInt()
+                c.drawRoundRect(px-.009f*h,jaw,px+.009f*h,floor,.008f*h,.008f*h,paint)
+                val facingLeft=x<anchor
+                c.save()
+                if(facingLeft) c.scale(-1f,1f,px,jaw)
+                paint.color=0xffc84243.toInt()
+                val gape=if(reach>.9f) 33f else 5f
+                c.drawArc(px-.055f*h,jaw-.045f*h,px+.055f*h,jaw+.045f*h,gape,360f-2*gape,true,paint)
+                paint.color=-1
+                c.drawCircle(px-.007f*h,jaw-.020f*h,.008f*h,paint)
+                c.restore()
+                mark("🌿",size=.07f)
+                val mouth=y+.035f+.10f*reach
+                if(dt>0 && reach>.9f && abs(x-anchor)<.073f*h/w &&
+                    feet<mouth+.045f && feet+body>mouth-.045f) { action="hurt"; return true }
+            }
+            "mine","airDrop" -> {
+                val air=kind=="airDrop"
+                if(step==0 && dt>0 && (if(air) abs(x-anchor)<.27f else close(anchor) && feet<y+.04f)) {
+                    state.put("step",1).put("armedAt",elapsed.toDouble())
+                }
+                val armed=state.optInt("step")==1
+                val age=if(armed) elapsed-state.getDouble("armedAt").toFloat() else 0f
+                val fuse=if(air) 1.65f else .85f
+                if(air) {
+                    mark("✈️",anchor+(age-.95f)*.22f,y+.40f,.13f)
+                    mark("🎯",size=.09f)
+                    if(age in .95f..fuse) {
+                        val fall=(age-.95f)/(fuse-.95f)
+                        mark("💣",alt=y+.36f*(1-fall*fall),size=.065f)
+                    }
+                } else if(age<fuse) {
+                    mark("💣",size=.072f)
+                    if(!armed || (age*10).toInt()%2==0) mark("🔴",alt=y+.055f,size=.034f)
+                }
+                if(armed && age>=fuse) {
+                    mark("💥",alt=y,size=.19f)
+                    if(!state.optBoolean("detonated") && dt>0) {
+                        state.put("detonated",true)
+                        if(abs(x-anchor)<.10f*h/w && feet<y+.15f && feet+body>=y) {
+                            action="hurt"
+                            return true
+                        }
+                    }
+                    if(age>fuse+.36f) state.put("done",true)
+                }
+            }
             "drum" -> {
                 mark("🥁")
                 if(land(anchor,y+.07f)) { bounce=true; return finish(3) }

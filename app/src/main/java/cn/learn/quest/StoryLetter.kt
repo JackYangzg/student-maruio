@@ -4,31 +4,12 @@ import android.graphics.*
 import android.view.Gravity
 import android.view.View
 import android.widget.*
-import android.text.Layout
-import android.text.StaticLayout
 import org.json.JSONObject
-import kotlin.random.Random
-
-private data class StoryIdea(val hero:String,val place:String,val objectName:String,val local:String)
-private fun idea(seed:Int):StoryIdea {
-    val r=Random(seed)
-    val hero=listOf("小水獭","灰耳兔","小狐狸","花栗鼠").random(r)
-    val place=listOf("溪边","竹林","山脚","果园").random(r)
-    val stories=listOf(
-        "风铃" to "${hero}在${place}捡到一只不响的风铃。它往铃里放了一颗圆石子。晚风一吹，叮！迷路的小鸭听见铃声，摇摇摆摆找到了回家的桥。",
-        "叶子船" to "${hero}在${place}折了一只叶子船。刚下过雨，蚂蚁们正对着水洼发愁。它把船轻轻推过去。最后一只蚂蚁上岸时，回头留下了一粒花籽当船票。",
-        "蓝纽扣" to "${hero}在${place}发现一颗蓝纽扣。谁丢的呢？雪人摇头，木偶摆手。它把纽扣缝上布袋，第二天袋口开出一朵小蓝花。原来那是一颗种子！")
-    val story=stories.random(r)
-    return StoryIdea(hero,place,story.first,story.second)
-}
-
-private fun storyPrompt(idea:StoryIdea,limit:Int):String =
-    "给小学生写一则温暖、有小转折的完整中文童话。${idea.hero}在${idea.place}遇到${idea.objectName}。" +
-        "只写一段正文，不加标题、链接或标记。含标点最多${limit}个字。"
 
 internal fun Main.closeStory() {
     val run=JSONObject(data.getString("run",null) ?: return home())
     run.remove("readingStory")
+    run.remove("storySource")
     data.edit().putString("run",run.toString()).commit()
     play()
 }
@@ -77,35 +58,11 @@ internal fun Main.storyLetter(run:JSONObject) {
         textSize=16f*fontScale; typeface=Typeface.SERIF; setTextColor(0xff483a36.toInt())
         setLineSpacing(dp(3).toFloat(),1f); text="信纸正在展开……"
     }
-    sheet.addView(body,LinearLayout.LayoutParams(-1,0,1f))
+    sheet.addView(ScrollView(this).apply { addView(body) },LinearLayout.LayoutParams(-1,0,1f))
     val footer=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
     sheet.addView(footer)
     footer.addView(TextView(this).apply { text="探险岛邮局  ✉"; textSize=13f; setTextColor(0xffa35443.toInt()) },LinearLayout.LayoutParams(0,-2,1f))
     footer.addView(Button(this).apply { text="收起信纸"; setOnClickListener { closeStory() } })
     setContentView(root)
-    body.post {
-        if(!root.isAttachedToWindow) return@post
-        fun fits(s:String)=StaticLayout.Builder.obtain(s,0,s.length,body.paint,body.width.coerceAtLeast(1))
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setLineSpacing(body.lineSpacingExtra,1f).build().height<=body.height
-        val limit=((body.height/body.lineHeight.coerceAtLeast(1))*(body.width/body.paint.measureText("林"))).toInt().coerceIn(24,110)
-        val scene=idea(run.optInt("layoutSeed"))
-        fun show(candidate:String) {
-            val story=listOf(candidate,scene.local,"小兔拾起落叶，折成小船，送蚂蚁过了雨后的水洼。","小兔撑起叶伞，送小虫回家。").firstOrNull {
-                it.isNotBlank() && it.length<=limit && fits(it)
-            } ?: "雨停了，小兔到家了。"
-            body.text=story
-            run.put("storyText",story)
-            data.edit().putString("run",run.toString()).commit()
-        }
-        if(run.has("storyText") || !DeepSeek.ready()) show(run.optString("storyText",scene.local))
-        else Thread {
-            // 流式展现:生成一段写一段,信纸像被逐字写出来。
-            val streamed = StringBuilder()
-            val story = DeepSeek.storyStream(storyPrompt(scene,limit)) { delta ->
-                streamed.append(delta)
-                runOnUiThread { if(root.isAttachedToWindow && page=="story") body.text = streamed.toString() }
-            } ?: scene.local
-            runOnUiThread { if(root.isAttachedToWindow && page=="story") show(story) }
-        }.start()
-    }
+    loadAdventureStory(run,run.optString("storySource","letter"),body)
 }

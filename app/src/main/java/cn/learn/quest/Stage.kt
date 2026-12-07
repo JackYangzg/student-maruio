@@ -19,19 +19,37 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                      private val encounter: ForestEncounter, private val onBonus: () -> Unit, private val onPickup: () -> Unit, private val onGun: () -> Unit, private val onExit: () -> Unit
                      ) : View(app) {
     val nearby get() = centers.indices.firstOrNull { abs(encounter.courierX(it)-x)<.085f && lift<.20f }
+    private var animalTime = 0f
+    private val animalPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = -1; textAlign = Paint.Align.CENTER }
+    var onAnimal: () -> Unit = {}
     var direction = 0
     private val start = if(encounter.run.optInt("index")==0) .04f else encounter.run.optInt("index")*Terraces.LENGTH+.12f
     private var x = initialX.coerceAtLeast(start)
+    val playerX get()=x
+    val playerFeet get()=lift
     val camera get() = (x-.36f).coerceAtLeast(0f)
     var scrollObjects: (Float) -> Unit = {}
     private val routeProps = RoutePlay.forStation(encounter.run,encounter.terrain)
+    private val section=TrailSection(encounter.run,encounter.terrain,routeProps.map {it.anchor}+centers)
+    private val residents=routeProps.mapNotNull {it.resident}+section.speaker
+    val cast=selectTrailGuides(residents,encounter.run.getInt("layoutSeed"),encounter.run.getInt("index"))
+    fun speaker():TrailSpeaker? {
+        if(encounter.run.has("glideTime"))return null
+        val interacting=encounter.run.optString("animalInteraction")
+        val candidates=if(interacting.isNotEmpty()) residents.filter {it.id==interacting}
+            else routeProps.mapNotNull {it.speaker}+section.speaker
+        return nearbyTrailGuide(candidates,cast,x,lift)
+    }
     private val end = (encounter.run.optInt("index")+1)*Terraces.LENGTH+.13f
     private val pathColors = intArrayOf(0xff849951.toInt(),0xff909865.toInt(),0xff638567.toInt(),
         0xffd6b87f.toInt(),0xffb9d4df.toInt(),0xff52577b.toInt(),0xffbd805c.toInt(),
         0xffa099be.toInt(),0xffaf9362.toInt(),0xff76a89c.toInt(),0xffd4b380.toInt(),0xff8bb9c5.toInt())
+    private var immunity = encounter.run.optDouble("hurtImmunity",0.0).toFloat()
     private var leaving = false
     private var savedAt = 0L
     fun save() {
+        encounter.run.put("hurtImmunity",immunity.toDouble())
+        section.save()
         encounter.savePatrol()
         encounter.run.put("heroHeight",lift.toDouble()).put("verticalSpeed",velocity.toDouble())
         persist(x)
@@ -40,7 +58,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var lift = maxOf(encounter.terrain.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
     private val body get() = .185f*(.5f+.25f*encounter.sizeTier)
     private val radius get() = if(width>0) body*height/width*.26f else .012f
-    private val grounded get() = lift <= encounter.terrain.height(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
+    private val grounded get() = section.standing(x,lift) || lift <= encounter.terrain.height(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -61,6 +79,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
 
     private fun drawHero(c: Canvas,w: Float,h: Float) {
+        if(immunity>0f && (immunity*12).toInt()%2==1) return
         val ground = h*scenery.ground
         val heroHeight = body*h
         val top = ground-lift*h-heroHeight
@@ -126,7 +145,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
 
     fun fire() { if (encounter.fire(x,lift,facing)) app.gameAudio.play(R.raw.spark_shot); invalidate() }
     fun jump() {
-        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = 1.48f; postInvalidateOnAnimation() }
+        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) 1.82f else 1.48f; postInvalidateOnAnimation() }
     }
     fun move(sign: Int) {
         if (sign != 0) facing = sign else save()
@@ -140,8 +159,10 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
     override fun onDraw(c: Canvas) {
         val now = SystemClock.uptimeMillis()
-        val dt = min((now-last)/1000f,.035f)
+        val dt = if (encounter.run.has("animalInteraction")) 0f else min((now-last)/1000f,.035f)
+        val elapsed = ((now-last)/1000f).coerceIn(0f,.035f)
         last = now
+        immunity=(immunity-dt).coerceAtLeast(0f)
         if (encounter.run.has("glideTime")) {
             glide(c,dt)
             return
@@ -150,8 +171,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val desired = direction*.15f
         horizontalSpeed += (desired-horizontalSpeed).coerceIn(-.85f*dt,.85f*dt)
         val oldX = x
-        val boundary=if (encounter.run.optBoolean("correct")) end else centers.last()+.16f
-        x = (x+horizontalSpeed*dt).coerceIn(start,boundary)
+        val boundary=if (encounter.answered) end else centers.last()+.16f
+        x = (x+horizontalSpeed*dt+section.advance(dt,x,lift)).coerceIn(start,boundary)
         // 人物与浮台互斥：身体高度与浮台板身重叠时，横向不能再穿入，像墙一样挡住。
         val deckWall=encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && lift<it.top && lift+body>it.bottom+.015f }
         if (encounter.terrain.height(x)>lift+.002f || deckWall) {
@@ -161,11 +182,10 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         stride += abs(x-oldX)*23f
         if (direction != 0 && now-savedAt>850) { save(); savedAt = now }
         scenery.drawPanorama(c,width,height,camera)
-        scrollObjects(camera)
         val before = lift
         if (velocity != 0f || !grounded) {
             lift = (lift + velocity*dt).coerceAtLeast(encounter.terrain.height(x))
-            if (velocity<0f) lift=encounter.terrain.landing(x,radius,before,lift)
+            if (velocity<0f) lift=section.landing(x,before,encounter.terrain.landing(x,radius,before,lift))
             else if (velocity>0f) {
                 // 头顶撞到浮台底面：弹开并停止上升，必须从有空间的层间空隙或平台边缘起跳。
                 val bump=encounter.terrain.decksAt(x).firstOrNull {
@@ -179,6 +199,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             }
             velocity = if (grounded) 0f else velocity-3.7f*dt
         }
+        scrollObjects(camera)
         val h = height.toFloat()
         val w = width.toFloat()
         val ground = h*scenery.ground
@@ -209,15 +230,36 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
         val heroHeight = h*.185f*(.5f+.25f*encounter.sizeTier)
         if (encounter.takeGun(x,lift)) { save(); onGun() }
-        if (encounter.run.optBoolean("correct")) {
+        if (encounter.answered) {
             paint.color=0xffffe78d.toInt(); paint.textSize=h*.08f
             c.drawText("⚑",(end-camera)*w-h*.035f,ground,paint)
             if (!leaving && x>=end-.008f) { leaving=true; post { if(isAttachedToWindow) onExit() } }
         }
+        if(section.frame(c,camera,w,h,ground,x,before,lift,body)){
+            app.gameAudio.play(section.tone);save();onBonus()
+        }
         encounter.draw(c,camera,w,h,ground)
         for (routePlay in routeProps) {
             val priorPoints=encounter.run.optInt("interactionPoints")
-            if (encounter.run.optBoolean("correct") && routePlay.frame(c,dt,camera,w,h,ground,x,oldX,before,lift,body,facing,encounter::hitEnemy)) {
+            if ((encounter.run.optBoolean("correct") || encounter.answered && routePlay.isResident) && routePlay.frame(c,dt,camera,w,h,ground,x,oldX,before,lift,body,facing,encounter::hitEnemy)) {
+                if(routePlay.action=="hurt") {
+                    if(immunity>0f || encounter.run.has("animalInteraction")) continue
+                    immunity=1.5f
+                    val hearts=encounter.run.optInt("hearts",3)-1
+                    encounter.run.put("hearts",if(hearts<=0) 3 else hearts)
+                    if(hearts<=0) {
+                        x=encounter.run.optInt("index")*Terraces.LENGTH+.12f
+                        lift=encounter.terrain.height(x)
+                        velocity=0f
+                        horizontalSpeed=0f
+                        direction=0
+                        app.heldDirection=0
+                    }
+                    app.gameAudio.play(R.raw.hazard_tone)
+                    save()
+                    onBonus()
+                    break
+                }
                 if (routePlay.bounce) velocity=1.18f
                 if (routePlay.action=="flight") {
                     encounter.run.put("glideTime",0.0).put("glideStart",x.toDouble())
@@ -227,13 +269,36 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 if (change!=0) app.message("互动分 " + if (change>0) "+$change" else change.toString())
                 app.gameAudio.play(if (change<0) R.raw.hazard_tone else R.raw.toy_bell)
                 if (routePlay.action=="story") encounter.run.put("readingStory",true)
+                val animal = zodiac[routePlay.action]
+                if (animal != null) {
+                    animalTime = 0f
+                    encounter.run.put("animalInteraction",animal.name)
+                    direction = 0
+                    horizontalSpeed = 0f
+                    app.heldDirection = 0
+                    post { if(isAttachedToWindow) onAnimal() }
+                }
                 save()
                 onBonus()
+
                 when(routePlay.action) {
                     "story" -> post { if(isAttachedToWindow) app.storyLetter(encounter.run) }
                     "portal" -> post { if(isAttachedToWindow) app.enterStarGate(encounter.run) }
                     "egg" -> post { if(isAttachedToWindow) app.bonusPractice(encounter.run) }
                 }
+            }
+        }
+        zodiac[encounter.run.optString("animalInteraction")]?.let { animal ->
+            animalTime += elapsed
+            c.save()
+            c.translate((x-camera)*w, ground-encounter.terrain.height(x)*h)
+            c.scale(h,h)
+            animal.animate(c,animalPaint,if(animal.name=="猴") animalTime%2f/2f else animalTime/2.8f)
+            c.restore()
+            if(animal.name!="猴" && animalTime>=2.8f) {
+                encounter.run.remove("animalInteraction")
+                save()
+                post { if(isAttachedToWindow) onAnimal() }
             }
         }
         heroLayer.invalidate()
@@ -255,7 +320,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     var leaveStation = advance
     val world = FrameLayout(this)
     val scenery = Trail(this,0,seed,run.optInt("theme",seed))
-    val terrain = Terraces(run.getInt("layoutSeed"),run.getJSONArray("items").length())
+    val terrain = Terraces(run.getInt("layoutSeed"),run.getJSONArray("items").length(),run.optInt("platformLayout")==2)
     val centers = options.indices.map { station*Terraces.LENGTH+.48f+it*.29f }
     val encounter = ForestEncounter(this,centers,run,terrain)
     val stats = TextView(this)
@@ -411,12 +476,30 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     if (feedback && !run.optBoolean("correct")) control("下一步","继续练习",Gravity.BOTTOM or Gravity.RIGHT,100,64) { leaveStation() }.apply { textSize=14f }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
+    val controls = (0 until world.childCount).map(world::getChildAt).filterIsInstance<Button>()
+    val choices = LinearLayout(this).apply { gravity = Gravity.CENTER }
+    world.addView(choices,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM))
+    fun finishMonkey(read:Boolean) {
+        run.remove("animalInteraction")
+        if(read) run.put("readingStory",true).put("storySource","monkey")
+        runner.save()
+        if(read) storyLetter(run) else runner.onAnimal()
+    }
+    for ((label,read) in listOf("听故事" to true,"跳过" to false)) {
+        choices.addView(Button(this).apply { text=label; setOnClickListener { finishMonkey(read) } })
+    }
+    fun showInteraction() {
+        val animal = zodiac[run.optString("animalInteraction")]
+        controls.forEach { it.isEnabled = animal == null }
+        choices.visibility = if(animal?.name=="猴") View.VISIBLE else View.GONE
+    }
+    runner.onAnimal = ::showInteraction
+    showInteraction()
     if (feedback) leaveStation = addForestBreak(world,run,advance)
     if(feedback){
-        val anchor=if(run.optBoolean("correct")) station*Terraces.LENGTH+1.49f else centers[encounter.selected]+.08f
-        val follow=trailTutor(world,run,anchor,scenery.ground-terrain.height(anchor),commit)
+        val follow=trailTutor(world,run,scenery.ground,runner::speaker,commit,runner.cast)
         val scroll=runner.scrollObjects
-        runner.scrollObjects={ camera -> scroll(camera);follow(camera) }
+        runner.scrollObjects={ camera -> scroll(camera);follow(camera,runner.playerX,runner.playerFeet) }
     }
     setContentView(world)
 

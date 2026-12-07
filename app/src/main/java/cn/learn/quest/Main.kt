@@ -43,7 +43,8 @@ class Main : Activity() {
     }
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     internal val gameAudio by lazy { GameAudio(this) }
-    private var foreground = false
+    internal var foreground = false
+        private set
     private fun updateAudio(playing: Boolean) {
         val active = playing && foreground
         gameAudio.configure(active && data.getBoolean("music",true),active && data.getBoolean("sounds",true))

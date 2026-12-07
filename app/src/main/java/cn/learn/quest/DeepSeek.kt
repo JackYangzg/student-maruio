@@ -43,7 +43,7 @@ internal object DeepSeek {
             connection.doOutput = true
             connection.setRequestProperty("Authorization", "Bearer ${BuildConfig.DEEPSEEK_KEY}")
             connection.setRequestProperty("Content-Type", "application/json")
-            val payload = JSONObject().put("model", BuildConfig.DEEPSEEK_MODEL).put("max_tokens", 384)
+            val payload = JSONObject().put("model", BuildConfig.DEEPSEEK_MODEL).put("max_tokens", 1200)
                 .put("stream", true)
                 .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", prompt)))
             connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
