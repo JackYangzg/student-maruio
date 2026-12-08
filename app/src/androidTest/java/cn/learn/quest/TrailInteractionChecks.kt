@@ -65,12 +65,23 @@ class TrailInteractionChecks : Instrumentation() {
             repeat(3){rewardBrick.recoil(1)}
             check(starRun.getInt("interactionPoints")==3)
             starSection.save()
-            val restored=TrailSection(JSONObject(starRun.toString()),terrain,emptyList())
-            fun catchAt(x:Float)=restored.drawAndCollectStars(canvas,0f,480f,270f,220f,x,0f,.25f){0f}
-            check(catchAt(rewardBrick.x)==0)
-            restored.advance(1f,0f,0f)
-            check(catchAt(rewardBrick.x+.105f)==1)
-            check(catchAt(rewardBrick.x+.105f)==0)
+            val restoredRun=JSONObject(starRun.toString())
+            val restored=TrailSection(restoredRun,terrain,emptyList())
+            var contacts=0
+            fun step(hero:Float,feet:Float){
+                restored.advance(.01f,hero,feet)
+                restored.drawDrops(canvas,.01f,0f,480f,270f,220f,hero,feet,.25f,terrain::height){_,_-> contacts++}
+            }
+            repeat(100){step(0f,0f)}
+            restored.save()
+            val drop=restoredRun.getJSONObject("section0").getJSONArray("drops").getJSONObject(0)
+            val px=drop.getDouble("x").toFloat()
+            val py=drop.getDouble("y").toFloat()
+            check(px>rewardBrick.x && py<rewardBrick.top && contacts==0)
+            val decks=terrain.decksAt(px).filter { it.overlaps(px,.012f) && it.top<rewardBrick.top }
+            if(decks.isNotEmpty())check(py>=decks.maxOf { it.top }-.001f)
+            step(px,py);step(px,py)
+            check(contacts==1)
             checkContacts(canvas)
             checkRewardRules()
             val maximum=HeroSize.target(10,2)

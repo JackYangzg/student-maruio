@@ -43,8 +43,18 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     private val top get()=floor+if(kind==4).09f else .16f
     private fun platform(t:Float)=center+when(kind){2->if(unlocked) sin(t*1.8f)*.085f else 0f;4->sin(t*1.4f)*.085f;else->.06f}
     private val hasPlatform get()=running && (kind in listOf(1,2,4) || unlocked && kind in listOf(0,3))
-    private data class RunningStar(val slot:Int,val x:Float,val top:Float,val born:Float,val direction:Int)
-    private val stars=mutableListOf<RunningStar>()
+    enum class Prize(val icon:String){ STAR("⭐"), MUSHROOM("🍄"), BOMB("💣"), MONSTER("👾") }
+    private data class Drop(val kind:Prize,var x:Float,var y:Float,var vy:Float,var direction:Int)
+    private val drops=mutableListOf<Drop>()
+    init {
+        state.optJSONArray("drops")?.let { saved ->
+            for(i in 0 until saved.length()){
+                val item=saved.getJSONObject(i)
+                drops.add(Drop(Prize.valueOf(item.getString("kind")),item.getDouble("x").toFloat(),
+                    item.getDouble("y").toFloat(),item.getDouble("vy").toFloat(),item.getInt("dir")))
+            }
+        }
+    }
     val bricks = buildList {
         if (running && kind in listOf(0,2,3)) add(TrailBrick(center-.025f, floor+.22f, .078f,
             { if (unlocked) "▪" else if (kind==2) "⚙" else "🧱" }) {
@@ -73,8 +83,8 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                         if (slot !in empty) {
                             if(hits==3){
                                 val direction=if(facing<0)-1 else 1
-                                state.put(starKey,time.toDouble()).put("starDirection$slot",direction)
-                                stars.add(RunningStar(slot,x,brick.top,time,direction))
+                                val prize=Prize.entries[Math.floorMod(run.getInt("layoutSeed")+station+slot,Prize.entries.size)]
+                                drops.add(Drop(prize,x,brick.top,.65f,direction))
                             }else{
                                 run.put("interactionPoints",run.optInt("interactionPoints")+1)
                                 brick.popPrize("🪙")
@@ -82,37 +92,46 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                         }
                     }
                 }
-                if(state.has(starKey))stars.add(RunningStar(slot,x,brick.top,
-                    state.getDouble(starKey).toFloat(),state.optInt("starDirection$slot",1)))
+                if(state.has(starKey)){
+                    val age=(time-state.getDouble(starKey).toFloat()).coerceAtLeast(0f)
+                    val dir=state.optInt("starDirection$slot",1)
+                    val span=Terraces.LENGTH-.24f
+                    val left=base+.16f
+                    val phase=(((x-left+dir*age*.105f)%(2*span))+2*span)%(2*span)
+                    val pos=left+span-abs(span-phase)
+                    drops.add(Drop(Prize.STAR,pos,maxOf(terrain.height(pos),brick.top+.65f*age-1.7f*age*age),
+                        (.65f-3.4f*age).coerceAtLeast(-2f),if(phase<span)dir else -dir))
+                    state.remove(starKey);state.remove("starDirection$slot")
+                }
                 add(brick)
             }
         }
     }
-    fun drawAndCollectStars(c:Canvas,camera:Float,w:Float,h:Float,ground:Float,
-                            hero:Float,feet:Float,body:Float,surface:(Float)->Float):Int{
-        var collected=0
-        val left=base+.16f
-        val span=Terraces.LENGTH-.24f
-        val iter=stars.iterator()
+    fun drawDrops(c:Canvas,dt:Float,camera:Float,w:Float,h:Float,ground:Float,
+                  hero:Float,feet:Float,body:Float,surface:(Float)->Float,onContact:(Prize,Float)->Unit){
+        val iter=drops.iterator()
         while(iter.hasNext()){
-            val star=iter.next()
-            val age=(time-star.born).coerceAtLeast(0f)
-            val distance=star.x-left+star.direction*age*.105f
-            val phase=((distance%(2*span))+2*span)%(2*span)
-            val x=left+span-abs(span-phase)
-            val floor=surface(x)
-            val airborne=star.top+.65f*age-1.7f*age*age
-            val y=maxOf(floor,airborne)
+            val drop=iter.next()
+            val next=drop.x+drop.direction*dt*.105f
+            if(next !in base+.16f..base+Terraces.LENGTH-.08f || surface(next)>drop.y+.005f)
+                drop.direction=-drop.direction
+            else drop.x=next
+            val old=drop.y
+            drop.vy-=3.4f*dt
+            val falling=old+drop.vy*dt
+            val deck=terrain.landing(drop.x,.012f,old,falling)
+            drop.y=maxOf(surface(drop.x),landing(drop.x,old,deck))
+            val landed=drop.vy<=0 &&
+                (drop.y>falling || standing(drop.x,drop.y) || drop.y==surface(drop.x))
+            if(landed)drop.vy=0f
             paint.color=-1;paint.textSize=h*.07f
-            c.drawText("⭐",(x-camera)*w,ground-y*h,paint)
-            if(airborne<=floor && abs(hero-x)<.04f && feet<=y+.06f && feet+body>=y){
+            c.drawText(drop.kind.icon,(drop.x-camera)*w,ground-drop.y*h,paint)
+            if(drop.y<-.42f){iter.remove();continue}
+            if(landed && abs(hero-drop.x)<.04f && feet<=drop.y+.06f && feet+body>=drop.y){
                 iter.remove()
-                state.remove("runningStar${star.slot}")
-                state.remove("starDirection${star.slot}")
-                collected++
+                onContact(drop.kind,drop.y+.06f)
             }
         }
-        return collected
     }
     fun standing(x:Float,feet:Float)=hasPlatform && abs(x-platform(time))<.063f && abs(feet-top)<.002f
     fun advance(dt:Float,x:Float,feet:Float):Float{
@@ -122,7 +141,12 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
         val belt=if(bonusKind==1 && abs(x-bonusX)<.09f && abs(feet-bonusFloor)<.005f) dt*.085f else 0f
         return belt+if(riding)platform(time)-old else 0f
     }
-    fun save(){state.put("time",time.toDouble())}
+    fun save(){
+        state.put("time",time.toDouble())
+        state.put("drops",org.json.JSONArray().apply { for(d in drops)put(JSONObject()
+            .put("kind",d.kind.name).put("x",d.x.toDouble()).put("y",d.y.toDouble())
+            .put("vy",d.vy.toDouble()).put("dir",d.direction)) })
+    }
     fun landing(x:Float,from:Float,to:Float)=if(hasPlatform && abs(x-platform(time))<.063f && from>=top && to<=top) top else to
     fun spring(x:Float,feet:Float)=running && kind==1 && !propTaken && abs(x-center)<.08f && abs(feet-floor)<.025f
     fun frame(c:Canvas,camera:Float,w:Float,h:Float,g:Float,x:Float,before:Float,feet:Float,body:Float):Boolean{
