@@ -31,6 +31,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     var scrollObjects: (Float) -> Unit = {}
     private val routeProps = RoutePlay.forStation(encounter.run,encounter.terrain)
     private val section=TrailSection(encounter.run,encounter.terrain,routeProps.map {it.anchor}+centers)
+    private val bricks=section.bricks+routeProps.mapNotNull { it.brick }
+    private val aspect get()=height.toFloat()/width.coerceAtLeast(1)
     private val residents=routeProps.mapNotNull {it.resident}+section.speaker
     val cast=selectTrailGuides(residents,encounter.run.getInt("layoutSeed"),encounter.run.getInt("index"))
     fun speaker():TrailSpeaker? {
@@ -58,7 +60,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var lift = maxOf(encounter.terrain.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
     private val body get() = .185f*(.5f+.25f*encounter.sizeTier)
     private val radius get() = if(width>0) body*height/width*.26f else .012f
-    private val grounded get() = section.standing(x,lift) || lift <= encounter.terrain.height(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
+    private val grounded get() = bricks.any { it.overlaps(x,radius,aspect) && abs(lift-it.top)<.001f } || section.standing(x,lift) || lift <= encounter.terrain.height(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -175,7 +177,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         x = (x+horizontalSpeed*dt+section.advance(dt,x,lift)).coerceIn(start,boundary)
         // 人物与浮台互斥：身体高度与浮台板身重叠时，横向不能再穿入，像墙一样挡住。
         val deckWall=encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && lift<it.top && lift+body>it.bottom+.015f }
-        if (encounter.terrain.height(x)>lift+.002f || deckWall) {
+        if (encounter.terrain.height(x)>lift+.002f || deckWall || bricks.any {
+                it.overlaps(x,radius,aspect) && lift<it.top && lift+body>it.bottom+.00001f
+            }) {
             x = oldX
             horizontalSpeed = 0f
         }
@@ -185,16 +189,28 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val before = lift
         if (velocity != 0f || !grounded) {
             lift = (lift + velocity*dt).coerceAtLeast(encounter.terrain.height(x))
-            if (velocity<0f) lift=section.landing(x,before,encounter.terrain.landing(x,radius,before,lift))
+            if (velocity<0f) {
+                lift=section.landing(x,before,encounter.terrain.landing(x,radius,before,lift))
+                for (brick in bricks) if (brick.overlaps(x,radius,aspect) && before>=brick.top && lift<=brick.top) lift=brick.top
+            }
             else if (velocity>0f) {
                 // 头顶撞到浮台底面：弹开并停止上升，必须从有空间的层间空隙或平台边缘起跳。
-                val bump=encounter.terrain.decksAt(x).firstOrNull {
-                    it.overlaps(x,radius) && before+body<=it.bottom && lift+body>it.bottom }
-                if (bump!=null) {
-                    lift=bump.bottom-body
+                val deck=encounter.terrain.decksAt(x).filter {
+                    it.overlaps(x,radius) && before+body<=it.bottom && lift+body>=it.bottom
+                }.minByOrNull { it.bottom }
+                val brick=bricks.filter {
+                    it.overlaps(x,radius,aspect) && before+body<=it.bottom+.00001f && lift+body>=it.bottom
+                }.minByOrNull { it.bottom }
+                val ceiling=minOf(deck?.bottom ?: Float.MAX_VALUE,brick?.bottom ?: Float.MAX_VALUE)
+                if (ceiling!=Float.MAX_VALUE) {
+                    lift=ceiling-body
                     velocity=-.45f
-                    bumpMark=.25f; bumpX=x; bumpY=bump.bottom
-                    app.gameAudio.play(R.raw.toy_flutter)
+                    bumpMark=.25f; bumpX=x; bumpY=ceiling
+                    if (brick!=null && brick.bottom==ceiling) {
+                        brick.recoil(facing)
+                        app.gameAudio.play(R.raw.brick_knock)
+                        save(); onBonus()
+                    } else app.gameAudio.play(R.raw.toy_flutter)
                 }
             }
             velocity = if (grounded) 0f else velocity-3.7f*dt
@@ -219,12 +235,13 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
         paint.color = android.graphics.Color.WHITE
         encounter.terrain.draw(c,stone,camera,w,h,ground,paint)
+        for (brick in bricks) brick.draw(c,paint,camera,w,h,ground,dt)
         if (bumpMark>0f) {
             // 撞击反馈：浮台底面碰到头顶时冒出短暂星光并逐帧淡出
             bumpMark-=dt
             paint.color=android.graphics.Color.WHITE
             paint.textSize=h*.05f
-            paint.alpha=((bumpMark/.25f)*255).toInt()
+            paint.alpha=((bumpMark/.25f)*255).toInt().coerceIn(0,255)
             c.drawText("💫",(bumpX-camera)*w,ground-bumpY*h,paint)
             paint.alpha=255
         }

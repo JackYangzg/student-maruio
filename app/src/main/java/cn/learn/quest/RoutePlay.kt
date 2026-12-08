@@ -146,6 +146,10 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign=Paint.Align.CENTER }
     private var peak=0f
     private var elapsed=state.optDouble("elapsed",0.0).toFloat()
+    val brick = if (kind=="brick" && run.optBoolean("correct")) TrailBrick(anchor,terrain.height(anchor)+.26f,.10f,
+        { if (state.optInt("step")==0) "🧱" else "▪" }) { facing ->
+        if (state.optInt("step")==0) state.put("dir",facing).put("hitTime",elapsed.toDouble()).put("step",1)
+    } else null
     var bounce=false
         private set
     val isResident get()=kind in zodiac
@@ -259,9 +263,7 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
                 if(close(anchor) && feet>before && feet+body>=alt && feet<alt+.10f) return finish(3)
             }
             "brick" -> {
-                if(step==0) { mark("🧱",alt=y+.26f); if(head(anchor,y+.26f)) {
-                    state.put("dir",facing).put("hitTime",elapsed.toDouble()); return phase(1)
-                } } else {
+                if(step!=0) {
                     val t=(elapsed-state.optDouble("hitTime",elapsed.toDouble()).toFloat()).coerceAtLeast(0f).coerceAtMost(1f)
                     val coin=anchor+state.optInt("dir",facing)*.14f*t
                     val cy=y+.20f*(1-t)+.20f*sin(t*Math.PI).toFloat()

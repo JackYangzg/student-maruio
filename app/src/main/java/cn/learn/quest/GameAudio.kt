@@ -20,7 +20,7 @@ internal class GameAudio(context: Context) {
     init {
         pool.setOnLoadCompleteListener { _,id,status -> if(status==0) ready.add(id) }
         samples = listOf(R.raw.jump_tone,R.raw.spark_shot,R.raw.item_chime,R.raw.hazard_tone,
-            R.raw.toy_bell,R.raw.toy_flutter).associateWith { pool.load(context,it,1) }
+            R.raw.toy_bell,R.raw.toy_flutter,R.raw.brick_knock).associateWith { pool.load(context,it,1) }
     }
 
     fun configure(music: Boolean, sounds: Boolean) {

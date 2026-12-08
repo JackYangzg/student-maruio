@@ -41,6 +41,23 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     private val top get()=floor+if(kind==4).09f else .16f
     private fun platform(t:Float)=center+when(kind){2->if(unlocked) sin(t*1.8f)*.085f else 0f;4->sin(t*1.4f)*.085f;else->.06f}
     private val hasPlatform get()=running && (kind in listOf(1,2,4) || unlocked && kind in listOf(0,3))
+    val bricks = buildList {
+        if (running && kind in listOf(0,2,3)) add(TrailBrick(center-.025f, floor+.22f, .078f,
+            { if (unlocked) "▪" else if (kind==2) "⚙" else "🧱" }) {
+            unlocked=true
+            state.put("open",true)
+        })
+        if (running && bonusKind==2) add(TrailBrick(bonusX, bonusFloor+.25f, .085f,
+            { if (bonusMask==7) "▪" else "?" }) {
+            val hits=Integer.bitCount(bonusMask)
+            if (hits<3) {
+                bonusMask=bonusMask or (1 shl hits)
+                state.put("bonusMask",bonusMask)
+                run.put("interactionPoints",run.optInt("interactionPoints")+if(hits==2) 3 else 1)
+                celebration=1f
+            }
+        })
+    }
     fun standing(x:Float,feet:Float)=hasPlatform && abs(x-platform(time))<.063f && abs(feet-top)<.002f
     fun advance(dt:Float,x:Float,feet:Float):Float{
         if(!running)return 0f
@@ -58,14 +75,6 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
         val npc=speaker
         icon(icons[kind],npc.x,npc.feet+.004f*sin(time*3),.105f)
         var changed=false
-        val block=center-.025f
-        if(kind in listOf(0,2,3)){
-            val bottom=floor+.22f
-            icon(if(unlocked)"🟫" else listOf("🧱","","⚙️","🧱")[kind],block,bottom,.078f)
-            if(!unlocked && abs(x-block)<.048f && feet>before && before+body<=bottom && feet+body>=bottom){
-                unlocked=true;state.put("open",true);changed=true
-            }
-        }
         when(kind){
             0->{
                 val roll=(time%2.8f)/2.8f
@@ -129,13 +138,6 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
             2 -> {
                 val bottom=bonusFloor+.25f
                 val hits=Integer.bitCount(bonusMask)
-                icon(if(hits==3)"🟫" else "🟨",bonusX,bottom,.085f)
-                if(hits<3){
-                    icon("?",bonusX,bottom+.018f,.04f)
-                    if(abs(x-bonusX)<.045f && feet>before && before+body<=bottom && feet+body>=bottom){
-                        collect(1 shl hits,if(hits==2)3 else 1);celebration=1f
-                    }
-                }
                 if(celebration>0f && hits>0)icon(if(hits==3)"⭐" else "🪙",bonusX,bottom+.08f+(1-celebration)*.08f,.055f)
             }
         }
