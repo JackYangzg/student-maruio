@@ -4,7 +4,7 @@ import kotlin.math.pow
 
 /** 十档身高占游戏区域高度的比例，相邻档位按相同比例增长。 */
 internal object HeroSize {
-    private val heights=FloatArray(10) { index -> .10f * 15.0.pow(index / 9.0).toFloat() }
+    private val heights=FloatArray(10) { index -> .05f * 5.0.pow(index / 9.0).toFloat() }
     val minimum get()=heights.first()
     val normal get()=heights[4]
 

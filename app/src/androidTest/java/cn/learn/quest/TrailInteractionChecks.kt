@@ -57,8 +57,8 @@ class TrailInteractionChecks : Instrumentation() {
             checkContacts(canvas)
             checkRewardRules()
             val maximum=HeroSize.target(10,2)
-            check(HeroSize.target(11,0)==.10f)
-            check(maximum==1.5f)
+            check(HeroSize.target(11,0)==.05f)
+            check(maximum==.25f)
             val ladder=generateSequence(maximum){ if(it>HeroSize.minimum) HeroSize.stepDown(it) else null }.toList()
             val ratio=ladder[0]/ladder[1]
             check(ladder.zipWithNext().all { (a,b) -> kotlin.math.abs(a/b-ratio)<.00001f })

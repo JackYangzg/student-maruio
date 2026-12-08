@@ -139,7 +139,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val radius get()=radiusFor(body)
 
     private val grounded get() = copies.any{abs(x-it.x)<radius*1.8f && abs(lift-it.feet-body)<.002f} || abs(lift-(monsters.support(x) ?: -2f))<.001f || encounter.iceTime>0 && encounter.inWater(x) && abs(lift-.024f)<.001f || bricks.any { it.overlaps(x,radius,aspect) && abs(lift-it.top)<.001f } || section.standing(x,lift) || lift <= encounter.surface(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
-    private val normalJumpSpeed=kotlin.math.sqrt(2f*3.7f*(HeroSize.corridor+.065f))
+    private val normalJumpSpeed=maxOf(1.48f,kotlin.math.sqrt(2f*3.7f*(HeroSize.corridor+.065f)))
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
