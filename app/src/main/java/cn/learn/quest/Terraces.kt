@@ -38,6 +38,31 @@ internal class Terraces(private val seed: Int, stations: Int, private val varied
         val rise = between(.045f,.069f)
         for (i in 0 until count) edges[i+1] = edges[i]+between(.12f,.16f)
         val tops = FloatArray(count) { rise*(it+1) }
+        // 可行通道保证：每块浮台对其跨度（含碰撞半径外扩量）内的地形至少留 corridor 净高，
+        // 步行情态的人物不缩身也能从下方走通；抬高仍不够时从右侧收回跨度避开台阶。
+        // 抬升上限 .28 保持单跳可登上台面（跳跃顶点约 .296）。
+        val footprint=.1f
+        fun terrainMax(l:Float,r:Float):Float {
+            var m=0f
+            for(i in tops.indices){
+                val a=maxOf(l,base+edges[i]);val b=minOf(r,base+edges[i+1])
+                if(a<b)m=maxOf(m,tops[i])
+            }
+            return m
+        }
+        fun guaranteeClearance(decks:MutableList<Deck>){
+            val reach=.28f
+            for(i in decks.indices){
+                val deck=decks[i]
+                val need=terrainMax(deck.left-footprint,deck.right+footprint)+HeroSize.corridor
+                if(deck.bottom+.0005f>=need)continue
+                val lifted=minOf(reach,need+.035f)
+                if(lifted-.035f+.0005f>=need){decks[i]=Deck(deck.left,deck.right,lifted);continue}
+                var right=deck.right
+                while(right-deck.left>.06f && terrainMax(deck.left-footprint,right+footprint)+HeroSize.corridor>reach-.035f)right-=.01f
+                decks[i]=Deck(deck.left,right,reach)
+            }
+        }
         // The low path starts before the enemy patrol. The upper spans can be
         // reached from it with a normal jump, then rejoin before the steps.
         if(varied){
@@ -66,6 +91,7 @@ internal class Terraces(private val seed: Int, stations: Int, private val varied
                 }
             }
             decks.add(Deck(end-between(.12f,.18f),end+.045f,low))
+            guaranteeClearance(decks)
             return@getOrPut Section(edges,tops,decks)
         }
         val lowStart = base+between(1.09f,1.17f)
@@ -80,6 +106,7 @@ internal class Terraces(private val seed: Int, stations: Int, private val varied
             decks.add(Deck(split+between(.025f,.045f),base+2.15f,high+between(-.025f,.025f)))
         } else decks.add(Deck(upperStart,base+2.15f,high))
         decks.add(Deck(lowEnd+between(.02f,.04f),base+between(2.22f,2.29f),low))
+        guaranteeClearance(decks)
         Section(edges,tops,decks)
     }
     fun decksAt(x:Float) = section(floor(x/LENGTH).toInt()).decks

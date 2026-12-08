@@ -76,7 +76,6 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
             }
         }
     }
-    fun platformTopAt(x:Float):Float?=if(hasPlatform && abs(x-platform(time))<.063f)top else null
     fun standing(x:Float,feet:Float)=hasPlatform && abs(x-platform(time))<.063f && abs(feet-top)<.002f
     fun advance(dt:Float,x:Float,feet:Float):Float{
         if(!running)return 0f

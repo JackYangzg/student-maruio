@@ -56,23 +56,23 @@ class TrailInteractionChecks : Instrumentation() {
             check(powers.size==20 && monsters.size==23)
             checkContacts(canvas)
             checkRewardRules()
-            val lower=Terraces.Deck(.1f,.9f,.22f)
-            val upper=Terraces.Deck(.45f,.82f,.35f)
-            val gold=TrailBrick(.63f,.301f,.08f,{"?"},true){}
-            fun clearance(x:Float,feet:Float)=passageClearance(x,feet,.025f,.5f,0f,listOf(lower,upper),listOf(gold),null)
-            check(clearance(.40f,lower.top).isInfinite())
-            check(clearance(.43f,lower.top) in .093f.. .095f)
-            check(clearance(.63f,lower.top) in .079f.. .081f)
-            check(clearance(.63f,lower.top+.02f)==clearance(.63f,lower.top))
-            check(clearance(.87f,lower.top).isInfinite())
             val maximum=HeroSize.target(10,2)
             check(HeroSize.target(11,0)==.037f*.5f)
             check(maximum==.555f)
-            val sizes=(0..6000).map{HeroSize.fit(maximum,it/10000f)}.distinct()
-            check(sizes.size==10 && sizes==sizes.sorted())
-            for(size in sizes)check(HeroSize.fit(maximum,size)==size)
-            check(HeroSize.fit(maximum,clearance(.63f,lower.top))<=clearance(.63f,lower.top))
-            check(HeroSize.fit(maximum,Float.POSITIVE_INFINITY)==maximum)
+            check(HeroSize.corridor>=HeroSize.target(1,0))
+            // 生成的分层平台必须给地面通道留足净高：人物全程不缩身也能走通。
+            for(gened in 0 until 96)for(varied in listOf(true,false)){
+                val field=Terraces(gened,3,varied)
+                for(n in 0..2){
+                    var x=n*Terraces.LENGTH+.9f
+                    while(x<n*Terraces.LENGTH+2.45f){
+                        val ground=field.height(x)
+                        for(deck in field.decksAt(x))if(deck.overlaps(x,.024f))
+                            check(deck.bottom-ground>=HeroSize.corridor-.001f){"净高不足 seed=$gened x=$x"}
+                        x+=.01f
+                    }
+                }
+            }
             checkBosses()
             checkStage()
             bitmap.recycle()

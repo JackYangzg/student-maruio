@@ -6,6 +6,10 @@ internal object HeroSize {
     val minimum get()=heights.first()
     val normal get()=heights[3]
 
+    /** 地面通道必须预留的净高：容纳最高的步行体态（火焰花等 .17）再留余量。
+     *  巨型蘑菇(.555)靠撞碎砖块与翻越浮台通行，不占用地面通道。 */
+    val corridor get()=heights[5]+.005f
+
     fun target(power:Int,legacyTier:Int):Float {
         val tier=legacyTier.coerceIn(0,2)
         return when(power){
@@ -14,11 +18,5 @@ internal object HeroSize {
             0,1,15->heights[intArrayOf(5,7,8)[tier]]
             else->heights[intArrayOf(3,4,6)[tier]]
         }
-    }
-
-    fun fit(target:Float,clearance:Float):Float {
-        val limit=minOf(target,clearance)
-        for(i in heights.indices.reversed())if(heights[i]<=limit)return heights[i]
-        return minimum
     }
 }
