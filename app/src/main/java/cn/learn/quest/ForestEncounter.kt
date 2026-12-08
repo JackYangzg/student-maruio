@@ -7,6 +7,7 @@ import org.json.JSONObject
 import kotlin.math.*
 
 internal class ForestEncounter(context: Context, val centers: List<Float>, val run: JSONObject, val terrain: Terraces) {
+    private val station = run.optInt("index")
     private val atlas = (context.getDrawable(R.drawable.forest_items) as BitmapDrawable).bitmap
     private val gold = (context.getDrawable(R.drawable.ingot) as BitmapDrawable).bitmap
     private val src = Rect()
@@ -110,7 +111,6 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
         c.drawBitmap(atlas,src,dest,ink)
         c.restore()
     }
-    private val station = run.optInt("index")
     fun draw(c: Canvas,camera: Float,w: Float,h: Float,ground: Float) {
         fun sx(x:Float)=(x-camera)*w
         if(!answered) for (i in centers.indices) {
