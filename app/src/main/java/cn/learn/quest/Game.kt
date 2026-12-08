@@ -1,6 +1,5 @@
 package cn.learn.quest
 
-import android.app.AlertDialog
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -77,7 +76,7 @@ fun Main.play() {
     if (data.getBoolean("learningLocked",false)) return learningLock()
     if (budget.exhausted()) return rest()
     val run = JSONObject(data.getString("run",null) ?: return home())
-    if (run.optBoolean("readingStory")) return storyLetter(run)
+    if (run.optBoolean("correct") && run.optBoolean("readingStory")) return storyLetter(run)
     val key = run.getString("key")
     if (!run.has("interactionPoints")) {
         val correct = run.optInt("score")
@@ -116,15 +115,9 @@ fun Main.play() {
                 } else option == q.getString("answer")
                 val alreadyCounted=multi && run.optBoolean("multiMissCounted")
                 val streak=if(ok) 0 else data.getInt("wrongStreak",0)+(if(alreadyCounted) 0 else 1)
-                val lock=streak>=3 || (!ok && !multi && index==items.length()-1 && run.optInt("score")==0)
-                val progress=data.edit().putInt("wrongStreak",streak).putBoolean("learningLocked",lock)
-                if (multi && !ok) {
-                    run.put("multiMissCounted",true)
-                    progress.putString("run",run.toString()).commit()
-                    if (lock) { learningLock(); return@select }
-                    message("再看看其他信件，可调整勾选后重新提交")
-                    return@select
-                }
+                val lock=!ok && (streak>=3 || index==items.length()-1 && run.optInt("score")==0)
+                if (lock) run.put("lockAfterLetter",true)
+                val progress=data.edit().putInt("wrongStreak",streak)
                 val missed = data.getStringSet("miss:$key",emptySet()).orEmpty()
                 if (fill || multi) run.put("released",true)
                 run.put("correct",ok).put("score",run.getInt("score") + if (ok) 1 else 0)
@@ -137,11 +130,36 @@ fun Main.play() {
                     .putStringSet("miss:$key",if (ok) missed - qid else missed + qid).commit()
                 play()
         }
+    fun advanceStation() {
+        if (index+1==items.length()) { settle(run); return }
+        for (field in listOf("correct","chosen","released","collected","dropAge","explained","mailChoices","mailOpen","multiMissCounted"))
+            run.remove(field)
+        run.put("index",index+1)
+        data.edit().putString("run",run.toString()).commit()
+        play()
+    }
+    if (run.has("correct") && !run.getBoolean("correct")) {
+        screen("answerLetter","✉　信使来信 · 第 ${index+1} 题")
+        label(QuestionMarkdown.render(q.getString("prompt")))
+        label(QuestionMarkdown.render("正确答案："+q.getString("answer")))
+        label(QuestionMarkdown.render(q.optString("explanation","本题暂无解析")))
+        button(if (index+1<items.length()) "下一道题" else "查看本关结果") {
+            if (page!="answerLetter") return@button
+            if (run.optBoolean("lockAfterLetter")) {
+                run.remove("lockAfterLetter")
+                data.edit().putBoolean("learningLocked",true).putString("run",run.toString()).commit()
+                learningLock()
+            } else {
+                for (field in listOf("heroHeight","verticalSpeed","openClearing","animalInteraction","glideTime","readingStory")) run.remove(field)
+                run.put("worldX",(index+1)*Terraces.LENGTH+.16)
+                advanceStation()
+            }
+        }
+        return
+    }
     val feedback = run.has("correct")
     val heading = "第 ${index+1}/${items.length()} 站"
-    val prompt = if (feedback) {
-        if (run.getBoolean("correct")) "答对了！向右前进 →" else "看完解析，点下一步继续练习"
-    } else q.getString("prompt")
+    val prompt = if (feedback) "答对了！向右前进 →" else q.getString("prompt")
     if (!run.has("layoutSeed")) {
         val oldX = run.optDouble("worldX",index*1.15+.16)
         run.put("worldX",index*Terraces.LENGTH+(oldX-index*1.15).coerceIn(.04,1.15))
@@ -170,28 +188,11 @@ fun Main.play() {
             else -> select(answer)
         }
     }
-    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,q.optString("audio"),respond) {
-            if (index+1 < items.length()) {
-                for (field in listOf("correct","chosen","released","collected","dropAge","explained","mailChoices","mailOpen","multiMissCounted")) run.remove(field)
-                run.put("index",index+1)
-                data.edit().putString("run",run.toString()).commit()
-                play()
-            } else settle(run)
-    }
+    stage(heading,prompt,options,key.hashCode(),index,initialX,persist,run,{ data.edit().putString("run",run.toString()).commit() },feedback,q.optString("audio"),respond,::advanceStation)
     pauseVoice = if (!feedback && data.getBoolean("voice",false)) {
         { speech.readControl(QuestionMarkdown.render(q.getString("prompt")).toString()) }
     } else null
-    // 做错才弹解析：答对不弹；explained 标记保证暂停/返回后不重复弹出。
-    if (feedback && !run.getBoolean("correct") && !run.optBoolean("explained")) {
-        run.put("explained",true)
-        data.edit().putString("run",run.toString()).commit()
-        AlertDialog.Builder(this)
-            .setTitle("答错了，再学一招")
-            .setMessage(android.text.TextUtils.concat("正确答案：",QuestionMarkdown.render(q.getString("answer")),"\n\n",
-                QuestionMarkdown.render(q.optString("explanation","本题暂无解析"))))
-            .setPositiveButton("知道了",null)
-            .show()
-    }
+
 }
 
 fun Main.pauseGame() {

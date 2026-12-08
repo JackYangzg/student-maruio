@@ -491,10 +491,8 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         }
         if (action.text!=caption) { action.text=caption; action.contentDescription=caption }
         action.textSize=if (caption.length>1) 15f else 22f
-        action.visibility=if (feedback && !run.optBoolean("correct")) View.GONE else View.VISIBLE
         confirm?.isEnabled=options.indices.any(::checked)
     }
-    if (feedback && !run.optBoolean("correct")) control("下一步","继续练习",Gravity.BOTTOM or Gravity.RIGHT,100,64) { leaveStation() }.apply { textSize=14f }
     control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
     val choices = LinearLayout(this).apply { gravity = Gravity.CENTER }
     world.addView(choices,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM))

@@ -57,7 +57,7 @@ class Main : Activity() {
         page = key
         updateAudio(key=="game")
         if (key == "game") budget.enter()
-        val wide = key in setOf("map","chapter","game","writing","pause","result","rest","story")
+        val wide = key in setOf("map","chapter","game","writing","pause","result","rest","story","answerLetter")
         requestedOrientation = if (wide) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val immersive = if (wide) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY else 0

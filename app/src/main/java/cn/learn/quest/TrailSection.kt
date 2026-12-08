@@ -37,7 +37,7 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     var tone=R.raw.toy_bell
         private set
     private var unlocked=state.optBoolean("open")
-    private val running get()=run.has("correct")
+    private val running get()=run.optBoolean("correct")
     private val top get()=floor+if(kind==4).09f else .16f
     private fun platform(t:Float)=center+when(kind){2->if(unlocked) sin(t*1.8f)*.085f else 0f;4->sin(t*1.4f)*.085f;else->.06f}
     private val hasPlatform get()=running && (kind in listOf(1,2,4) || unlocked && kind in listOf(0,3))
@@ -47,16 +47,34 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
             unlocked=true
             state.put("open",true)
         })
-        if (running && bonusKind==2) add(TrailBrick(bonusX, bonusFloor+.25f, .085f,
-            { if (bonusMask==7) "▪" else "?" }) {
-            val hits=Integer.bitCount(bonusMask)
-            if (hits<3) {
-                bonusMask=bonusMask or (1 shl hits)
-                state.put("bonusMask",bonusMask)
-                run.put("interactionPoints",run.optInt("interactionPoints")+if(hits==2) 3 else 1)
-                celebration=1f
+        if (run.optBoolean("correct")) {
+            val rng=Random(run.getInt("layoutSeed") xor (station*1181) xor 0x49ab)
+            val count=rng.nextInt(3,7)
+            val empty=(0 until count).shuffled(rng).take(rng.nextInt(1,count)).toSet()
+            for (slot in 0 until count) {
+                val nominal=base+1.40f+slot*(1.39f/(count-1))
+                val x=(0..12).map { nominal+(it-6)*.012f }.minBy { candidate ->
+                    val blocked=occupied.any { abs(candidate-it)<.075f } || abs(candidate-center)<.11f
+                    (if (blocked) 1f else 0f)+abs(candidate-nominal)
+                }
+                val support=terrain.decksAt(x).filter { it.overlaps(x,.045f) }.maxOfOrNull { it.top } ?: terrain.height(x)
+                val key="goldHits$slot"
+                val limit=if (slot in empty) 1 else 4
+                lateinit var brick:TrailBrick
+                brick=TrailBrick(x,support+.235f,.077f,{ if(state.optInt(key)<limit) "?" else "▪" },true) {
+                    val hits=state.optInt(key)
+                    if (hits<limit) {
+                        state.put(key,hits+1)
+                        if (slot !in empty) {
+                            val star=hits==3
+                            run.put("interactionPoints",run.optInt("interactionPoints")+if(star) 2 else 1)
+                            brick.popPrize(if(star) "⭐" else "🪙")
+                        }
+                    }
+                }
+                add(brick)
             }
-        })
+        }
     }
     fun standing(x:Float,feet:Float)=hasPlatform && abs(x-platform(time))<.063f && abs(feet-top)<.002f
     fun advance(dt:Float,x:Float,feet:Float):Float{
@@ -135,11 +153,7 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                     if(abs(x-prizeX)<.04f && feet<alt && feet+body>=alt-.05f)collect(1,2)
                 }
             }
-            2 -> {
-                val bottom=bonusFloor+.25f
-                val hits=Integer.bitCount(bonusMask)
-                if(celebration>0f && hits>0)icon(if(hits==3)"⭐" else "🪙",bonusX,bottom+.08f+(1-celebration)*.08f,.055f)
-            }
+
         }
         return changed
     }
