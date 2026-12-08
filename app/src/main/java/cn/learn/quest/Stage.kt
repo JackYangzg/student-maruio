@@ -123,9 +123,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
     private var lift = maxOf(encounter.surface(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
-    private val fullBody get() = (.185f*(.5f+.25f*encounter.sizeTier))*when(encounter.power){0,1->1.1f/.6f;10->3f;11->.4f;15->1.8f;else->1f}
+    private val fullBody get()=HeroSize.target(encounter.power,encounter.sizeTier)
     private var clearance=Float.POSITIVE_INFINITY
-    private val body get()=minOf(clearance,if(growthPending)minOf(.0925f,fullBody) else fullBody)
+    private val body get()=HeroSize.fit(if(growthPending)minOf(HeroSize.normal,fullBody) else fullBody,clearance)
     private fun radiusFor(h:Float)=h*aspect*.26f*(if(encounter.power in 0..1)1.15f*.6f/1.1f else 1f)
     private val radius get()=radiusFor(body)
 
@@ -297,7 +297,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val deckWall=encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && lift<it.top && lift+body>it.bottom+.015f }
         val bank=encounter.inWater(x) && encounter.inWater(oldX) && encounter.surface(x)-lift in 0f.. .012f
         if(bank && velocity<=0f)lift=maxOf(lift,encounter.surface(x))
-        if (!encounter.passGate(x,lift,radius) || encounter.surface(x)>lift+.002f || deckWall || bricks.any {
+        if (clearance<HeroSize.minimum || !encounter.passGate(x,lift,radius) || encounter.surface(x)>lift+.002f || deckWall || bricks.any {
                 it.overlaps(x,radius,aspect) && lift<it.top && lift+body>it.bottom+.00001f
             }) {
             wall=direction
