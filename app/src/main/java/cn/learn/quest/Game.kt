@@ -76,6 +76,7 @@ fun Main.play() {
     if (data.getBoolean("learningLocked",false)) return learningLock()
     if (budget.exhausted()) return rest()
     val run = JSONObject(data.getString("run",null) ?: return home())
+    if(run.has("bossBattle"))return bossBattle(run)
     if (run.optBoolean("correct") && run.optBoolean("readingStory")) return storyLetter(run)
     val key = run.getString("key")
     if (!run.has("interactionPoints")) {
@@ -131,7 +132,7 @@ fun Main.play() {
                 play()
         }
     fun advanceStation() {
-        if (index+1==items.length()) { settle(run); return }
+        if (index+1==items.length()) { bossBattle(run); return }
         for (field in listOf("correct","chosen","released","collected","dropAge","explained","mailChoices","mailOpen","multiMissCounted"))
             run.remove(field)
         run.put("index",index+1)
@@ -143,7 +144,7 @@ fun Main.play() {
         label(QuestionMarkdown.render(q.getString("prompt")))
         label(QuestionMarkdown.render("正确答案："+q.getString("answer")))
         label(QuestionMarkdown.render(q.optString("explanation","本题暂无解析")))
-        button(if (index+1<items.length()) "下一道题" else "查看本关结果") {
+        button(if (index+1<items.length()) "下一道题" else if(run.optBoolean("lockAfterLetter")) "完成订正" else "进入首领战") {
             if (page!="answerLetter") return@button
             if (run.optBoolean("lockAfterLetter")) {
                 run.remove("lockAfterLetter")
@@ -199,7 +200,9 @@ fun Main.pauseGame() {
     saveWorld?.invoke()
     val voice = pauseVoice
     screen("pause","游戏暂停")
-    label("方向键移动，↑ 跳跃上台阶，✦ 发射能量弹。跳顶卷轴填写答案；多选题碰到选项后打开勾选面板。")
+    val boss=data.getString("run",null)?.let{JSONObject(it).optJSONObject("bossBattle")}
+    if(boss!=null)label(BossArena(boss).let{it.title+" · "+it.chief.hint})
+    else label("方向键移动，↑ 跳跃上台阶，✦ 发射能量弹。跳顶卷轴填写答案；多选题碰到选项后打开勾选面板。")
     button("继续游戏") { play() }
     voice?.invoke()
     button("保存并返回地图") { map() }

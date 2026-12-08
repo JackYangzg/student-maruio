@@ -1,0 +1,168 @@
+package cn.learn.quest
+
+import android.graphics.*
+import android.os.SystemClock
+import android.view.*
+import android.widget.*
+import org.json.JSONObject
+import kotlin.math.*
+
+/** Persist the encounter before revealing it. Reopening the run never rolls another boss. */
+internal fun Main.bossBattle(run:JSONObject){
+    val state=run.optJSONObject("bossBattle") ?: BossArena.fresh().also{run.put("bossBattle",it)}
+    val arena=BossArena(state)
+    fun persist(){arena.save();data.edit().putString("run",run.toString()).commit()}
+    if(arena.won){settle(run);return}
+    persist()
+    screen("game",arena.title)
+    heldDirection=0;steer=null;pauseVoice=null
+    val world=FrameLayout(this)
+    val hud=TextView(this).apply{
+        setTextColor(Color.WHITE);setBackgroundColor(0xe3213042.toInt());textSize=15f;setPadding(dp(12),dp(5),dp(12),dp(5))
+    }
+    val controls=LinearLayout(this).apply{gravity=Gravity.CENTER_VERTICAL;setPadding(dp(12),0,dp(12),dp(4))}
+    fun button(label:String,description:String,click:()->Unit):GamePadButton{
+        val b=GamePadButton(this).apply{
+            text=label;contentDescription=description;isAllCaps=false;minWidth=0;minimumWidth=0
+            setPadding(dp(6),0,dp(6),0);textSize=16f;setOnClickListener{click()}
+        }
+        controls.addView(b,LinearLayout.LayoutParams(dp(if(label.length==1)64 else 94),dp(54)))
+        return b
+    }
+    val painter=object:View(this){
+        private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
+        private val ground=0xff6b4f40.toInt()
+        private val palette=when(arena.chief){
+            Chief.BOO->intArrayOf(0xff282541.toInt(),0xff625d82.toInt())
+            Chief.PETEY,Chief.WIGGLER,Chief.GOOM->intArrayOf(0xff317369.toInt(),0xffa4c97c.toInt())
+            Chief.CAT,Chief.JUNIOR,Chief.MACHINE->intArrayOf(0xff354e73.toInt(),0xff8cabc0.toInt())
+            else->intArrayOf(0xff513753.toInt(),0xffbb8368.toInt())
+        }
+        private val sky=LinearGradient(0f,0f,0f,390f,palette[0],palette[1],Shader.TileMode.CLAMP)
+        private var last=0L
+        private var saved=0L
+        private var delivered=false
+        private fun rect(c:Canvas,l:Float,t:Float,r:Float,b:Float,color:Int){
+            pen.color=color;c.drawRoundRect(l,t,r,b,5f,5f,pen)
+        }
+        private fun text(c:Canvas,s:String,x:Float,y:Float,size:Float,color:Int=Color.WHITE){
+            pen.color=color;pen.textSize=size;pen.textAlign=Paint.Align.CENTER;c.drawText(s,x,y,pen)
+        }
+        private fun target(c:Canvas,x:Float,y:Float){
+            pen.color=0xffffd65a.toInt();pen.style=Paint.Style.STROKE;pen.strokeWidth=3f
+            c.drawCircle(x,y,19+2*sin(arena.time*5),pen);pen.style=Paint.Style.FILL
+            text(c,"◆",x,y+5,13f)
+        }
+        override fun onWindowFocusChanged(focus:Boolean){super.onWindowFocusChanged(focus);last=0;if(!focus)arena.direction=0 else postInvalidateOnAnimation()}
+        override fun onDraw(c:Canvas){
+            val now=SystemClock.uptimeMillis()
+            val hits=arena.hits;val hp=arena.hp
+            if(last!=0L && hasWindowFocus() && this@bossBattle.foreground){
+                val elapsed=((now-last)/1000f).coerceIn(0f,.06f)
+                repeat(3){arena.step(elapsed/3)}
+            }
+            last=now
+            if(arena.hp!=hp || arena.hits!=hits || now-saved>1500){
+                persist();saved=now
+                if(arena.hits!=hits)gameAudio.play(R.raw.item_chime) else if(arena.hp!=hp)gameAudio.play(R.raw.hazard_tone)
+            }
+            val banner="♥ ${arena.hp}　${arena.title}　${"◆".repeat(arena.hits)}${"◇".repeat(arena.needed-arena.hits)}　${arena.chief.hint}"
+            if(hud.text!=banner)hud.text=banner
+            c.save();c.scale(width/1000f,height/400f)
+            if(arena.shake>0)c.translate(sin(now*.09).toFloat()*arena.shake*11,0f)
+            pen.shader=sky;pen.color=Color.WHITE;c.drawRect(0f,0f,1000f,400f,pen);pen.shader=null
+            for(i in 0..9){val px=i*116f
+                rect(c,px,85f+(i%3)*20,px+52,350f,0x3930394c)
+                for(j in 0..2)rect(c,px+18,125f+j*65,px+30,150f+j*65,0x40283946)
+            }
+            if(arena.chief==Chief.BOWSER){pen.color=0xff433d4e.toInt();c.drawOval(56f,294f,945f,388f,pen)}
+            for(p in arena.ledges()){
+                rect(c,p.left,p.y,p.right,p.y+if(p.y==350f)60 else 13,ground)
+                rect(c,p.left,p.y,p.right,p.y+5,0xffe5c98b.toInt())
+            }
+            when(arena.chief){
+                Chief.BOWSER->text(c,"⚙",865f,349f,38f)
+                Chief.PETEY->{for(i in 0..1)if(arena.cages and (1 shl i)==0){
+                    val cx=if(i==0)308f else 830f;val cy=if(i==0)250f else 177f
+                    rect(c,cx-9,cy-45,cx+9,cy+21,0xffc7b37d.toInt());target(c,cx,cy)
+                }}
+                Chief.BOO->text(c,if(arena.light>0)"💡" else "🔘",180f,348f,39f)
+                Chief.CAT->text(c,"🔔",720f,arena.bellY-4,48f)
+                Chief.WAND->if(arena.variant%3==2){text(c,"🌀",210f,348f,40f);text(c,"🌀",805f,264f,40f)}
+                else->Unit
+            }
+            val bx=arena.bx;val by=arena.by
+            if(arena.chief==Chief.WIGGLER){
+                for(i in 1..arena.needed-arena.hits){
+                    pen.color=if(arena.angry)0xffd95239.toInt() else 0xffa9bc48.toInt()
+                    c.drawCircle(bx-arena.bd*i*20,by-15,19f,pen)
+                }
+            }
+            if(arena.chief==Chief.MACHINE){
+                rect(c,649f,110f,768f,350f,0xff495767.toInt())
+                for(i in arena.hits..2){
+                    val px=listOf(685f,742f,676f)[i];val py=listOf(129f,256f,189f)[i]
+                    text(c,listOf("🚀","🛡","⚙")[i],px,py+13,38f)
+                }
+            }else{
+                val icon=when{
+                    arena.chief==Chief.JUNIOR && arena.phase!="weak"->listOf("🛸","🚢","🤖")[arena.hits.coerceAtMost(2)]
+                    arena.chief==Chief.WHOMP && arena.phase=="weak"->"▰"
+                    else->arena.chief.icon
+                }
+                text(c,icon,bx,by,if(arena.chief in listOf(Chief.PETEY,Chief.CAT))95f else 66f)
+            }
+            if(arena.chief==Chief.WAND){
+                val colors=intArrayOf(0xff58c8f5.toInt(),0xffebae44.toInt(),0xffed82c1.toInt(),0xff8cef81.toInt(),0xffec6553.toInt(),0xffede7ca.toInt(),0xff838aff.toInt())
+                pen.color=colors[arena.variant];pen.strokeWidth=5f
+                c.drawLine(bx+arena.bd*18,by-25,bx+arena.bd*42,by-62,pen);c.drawCircle(bx+arena.bd*42,by-62,7f,pen)
+            }
+            if(arena.chief==Chief.PETEY){
+                val drop=if(arena.phase=="recover")44f else 0f
+                pen.color=0xffbba89c.toInt();pen.strokeWidth=4f
+                for(i in -2..2)c.drawLine(bx+i*18,by-124+drop,bx+i*18,by-82+drop,pen)
+                c.drawLine(bx-39,by-124+drop,bx+39,by-124+drop,pen)
+            }
+            if(arena.phase=="weak" || arena.chief==Chief.MACHINE || arena.chief==Chief.JUNIOR || arena.chief==Chief.BOO && arena.light>0)
+                target(c,arena.partX,arena.partY)
+            if(arena.phase in listOf("pounce","crush","slam","float"))text(c,"⌄",arena.target,346f,39f,0xffffd364.toInt())
+            for(b in arena.bolts){
+                val icon=when(b.kind){"shot"->"✦";"spring"->"🌀";"ghost"->"👻";"hammer"->"🔨";"ring"->"🪃";"minion"->"🍄";"spike"->"▲";"torpedo"->"🚀";"mud"->"🟤";"magic"->"✧";else->"🔥"}
+                val color=if(b.kind=="magic")intArrayOf(Color.CYAN,Color.YELLOW,Color.MAGENTA,Color.GREEN,Color.RED,Color.WHITE,Color.BLUE)[arena.variant] else Color.WHITE
+                text(c,icon,b.x,b.y+9,27f,color)
+            }
+            if(arena.chief==Chief.BOO && arena.light<=0)c.drawColor(0x60312750)
+            if(arena.shield<=0 || (now/95)%2==0L)text(c,"🧑‍🚀",arena.x,arena.y,49f)
+            val cue=arena.actionText.ifEmpty{arena.cue}
+            if(cue.isNotEmpty())text(c,cue,500f,59f,21f)
+            c.restore()
+            if(arena.won && !delivered){
+                delivered=true;post{if(isAttachedToWindow){persist();saveWorld=null;settle(run)}};return
+            }
+            if(arena.hp==0){controls.visibility=View.GONE;return}
+            postInvalidateOnAnimation()
+        }
+    }
+    world.addView(painter,FrameLayout.LayoutParams(-1,-1).apply{topMargin=dp(34);bottomMargin=dp(55)})
+    for(d in listOf(-1,1)){
+        val b=button(if(d<0)"◀" else "▶",if(d<0)"左移" else "右移"){}
+        b.setOnTouchListener{_,e->when(e.actionMasked){
+            MotionEvent.ACTION_DOWN->arena.direction=d
+            MotionEvent.ACTION_CANCEL,MotionEvent.ACTION_UP->if(arena.direction==d)arena.direction=0
+        };true}
+    }
+    controls.addView(View(this),LinearLayout.LayoutParams(0,1,1f))
+    button("↑","跳跃"){arena.jump()};button("攻击 / 机关","攻击、操作机关或抓取投掷"){arena.interact()}
+    world.addView(controls,FrameLayout.LayoutParams(-1,dp(56),Gravity.BOTTOM))
+    world.addView(hud,FrameLayout.LayoutParams(-1,-2,Gravity.TOP).apply{rightMargin=dp(66)})
+    val pause=Button(this).apply{text="Ⅱ";contentDescription="暂停首领战";setOnClickListener{pauseGame()}}
+    world.addView(pause,FrameLayout.LayoutParams(dp(64),dp(46),Gravity.TOP or Gravity.RIGHT))
+    val retry=GamePadButton(this).apply{
+        text="再次挑战　${arena.title}";visibility=View.GONE
+        setOnClickListener{arena.retry();persist();visibility=View.GONE;controls.visibility=View.VISIBLE;painter.invalidate()}
+    }
+    world.addView(retry,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER))
+    world.viewTreeObserver.addOnPreDrawListener{retry.visibility=if(arena.hp==0)View.VISIBLE else View.GONE;true}
+    saveWorld={arena.direction=0;persist()}
+    setContentView(world)
+}

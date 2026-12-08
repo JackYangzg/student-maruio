@@ -56,9 +56,10 @@ class TrailInteractionChecks : Instrumentation() {
             check(powers.size==20 && monsters.size==23)
             checkContacts(canvas)
             checkRewardRules()
+            checkBosses()
             checkStage()
             bitmap.recycle()
-            report.putString("stream","All 20 rewards and 23 enemies exercised on Android.")
+            report.putString("stream","All 20 rewards, 23 enemies, 13 boss encounters and tiered platforms exercised on Android.")
             finish(Activity.RESULT_OK,report)
         }catch(t:Throwable){report.putString("stream",t.stackTraceToString());finish(Activity.RESULT_CANCELED,report)}
     }
@@ -130,6 +131,54 @@ class TrailInteractionChecks : Instrumentation() {
             controls.first{it.text=="⟳"}.performClick()
             activity.saveWorld?.invoke()
             check(run.has("heroHeight"))
+            fun pressFeedback(b:android.widget.Button){
+                for(action in listOf(android.view.MotionEvent.ACTION_DOWN,android.view.MotionEvent.ACTION_CANCEL)){
+                    val e=android.view.MotionEvent.obtain(0,0,action,8f,8f,0)
+                    b.dispatchTouchEvent(e);e.recycle()
+                    check(if(action==android.view.MotionEvent.ACTION_DOWN)b.scaleX<1f && b.foreground!=null else b.scaleX==1f)
+                }
+            }
+            pressFeedback(controls.first{it.text=="◀"})
+            run.put("key","boss-test").put("score",0).put("review",false).put("correct",false)
+                .put("questions",org.json.JSONArray().put(JSONObject().put("id","sample").put("prompt","测试题").put("answer","A")
+                    .put("options",org.json.JSONArray().put("A").put("B"))))
+            fun store(){activity.data.edit().putString("run",run.toString()).commit()}
+            fun current()=JSONObject(activity.data.getString("run",null)!!)
+            store();activity.play()
+            check(activity.page=="answerLetter")
+            buttons(root).first{it.text=="进入首领战"}.performClick()
+            val first=current().getJSONObject("bossBattle").getString("chief")
+            pressFeedback(buttons(root).first{it.text=="▶"})
+            activity.pauseGame();buttons(root).first{it.text=="继续游戏"}.performClick()
+            check(current().getJSONObject("bossBattle").getString("chief")==first)
+            run.put("correct",true).put("openClearing",23)
+            run.remove("bossBattle")
+            store();activity.play()
+            // Returning from the existing chapter film uses the same final-station callback.
+            activity.saveWorld?.invoke()
+
+        }
+        val completed=java.util.concurrent.CountDownLatch(1)
+        runOnMainSync {
+            activity.window.decorView.post {
+                val root=activity.findViewById<android.view.ViewGroup>(android.R.id.content)
+                fun find(v:android.view.View):android.widget.Button?{
+                    if(v is android.widget.Button && v.text=="进入首领战 →")return v
+                    if(v is android.view.ViewGroup)for(i in 0 until v.childCount)find(v.getChildAt(i))?.let{return it}
+                    return null
+                }
+                if(find(root)?.performClick()==true)completed.countDown()
+            }
+        }
+        check(completed.await(5,java.util.concurrent.TimeUnit.SECONDS))
+        runOnMainSync {
+            val saved=JSONObject(activity.data.getString("run",null)!!)
+            val boss=saved.getJSONObject("bossBattle")
+            boss.put("hits",BossArena(boss).needed)
+            activity.data.edit().putString("run",saved.toString()).commit()
+            activity.play()
+            check(activity.page=="result" && !activity.data.contains("run"))
+            check(activity.data.getInt("finishes:boss-test",0)==1)
         }
         } finally {
         runOnMainSync {activity.saveWorld=null;activity.finish()}

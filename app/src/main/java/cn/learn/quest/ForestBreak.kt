@@ -66,11 +66,11 @@ internal fun Main.addForestBreak(world:FrameLayout,run:JSONObject,advance:()->Un
         val stage=ClearingView(this,run,scene)
         board.addView(stage)
         fun button(label:String,gravity:Int,click:()->Unit) {
-            board.addView(Button(this).apply { text=label; setOnClickListener { click() } },
+            board.addView(GamePadButton(this).apply { text=label; setOnClickListener { click() } },
                 FrameLayout.LayoutParams(-2,-2,gravity).apply { setMargins(dp(12),dp(6),dp(12),dp(6)) })
         }
         button("返回小路",Gravity.BOTTOM or Gravity.LEFT) { stage.save(); run.remove("openClearing"); data.edit().putString("run",run.toString()).apply(); play() }
-        button(if(last && scene!=23) "章末放映 →" else if(last) "完成章节 →" else "下一题 →",Gravity.BOTTOM or Gravity.RIGHT) {
+        button(if(last && scene!=23) "章末放映 →" else if(last) "进入首领战 →" else "下一题 →",Gravity.BOTTOM or Gravity.RIGHT) {
             stage.save()
             run.remove("openClearing")
             if(last && scene!=23) { run.put("openClearing",23); data.edit().putString("run",run.toString()).apply(); play() }

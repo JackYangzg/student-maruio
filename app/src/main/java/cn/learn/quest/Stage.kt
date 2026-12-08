@@ -646,7 +646,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     footer.addView(controls,LinearLayout.LayoutParams(-1,-2))
     world.addView(footer,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
     fun control(caption: String, description: String, gravity: Int, size: Int, click: () -> Unit): Button {
-        return Button(this).apply {
+        return GamePadButton(this).apply {
             text = caption; contentDescription = description
             setTextColor(android.graphics.Color.WHITE); setTypeface(Typeface.DEFAULT_BOLD)
             textSize = if (size >= 60) 23f else 17f
