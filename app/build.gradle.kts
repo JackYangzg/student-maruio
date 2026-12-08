@@ -6,8 +6,8 @@ android {
         applicationId = "cn.learn.quest"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
         // 故事生成的 DeepSeek 密钥在构建时从仓库根目录的 .env.local 注入进 APK，
         // 应用内不再提供任何配置入口；.env.local 已被 .gitignore 排除，不会进 git。
         val env = rootProject.file(".env.local").takeIf { it.exists() }?.readLines()
