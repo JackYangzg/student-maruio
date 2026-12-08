@@ -55,7 +55,7 @@ internal class TrailMonsters(private val forest: ForestEncounter, reserved: Floa
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {textAlign=Paint.Align.CENTER}
     private data class Missile(var x:Float,var y:Float,val dx:Float,var dy:Float,val magic:Boolean,val icon:String=if(magic)"✨" else "🔨")
     private val missiles=mutableListOf<Missile>()
-    private fun remove(m:Mob){m.alive=false;run.put(m.key,true)}
+    private fun remove(m:Mob){m.alive=false;run.put(m.key,true);run.remove(m.key+"State")}
     private fun patrol(m:Mob,dt:Float,speed:Float) {
         val next=m.x+m.dir*speed*dt
         if(obstruction(next+m.dir*.02f,forest.surface(m.x)+.04f) || abs(next-m.home)>.15f || abs(forest.surface(next+m.dir*.02f)-forest.surface(m.x))>.025f)m.dir=-m.dir
@@ -91,18 +91,17 @@ internal class TrailMonsters(private val forest: ForestEncounter, reserved: Floa
                 continue
             }
             when(m.phase){
-                "flat","bones","shell","fuse" -> if(m.delay<=0){
+                "flat","bones","shell","blink","fuse" -> if(m.delay<=0){
                     when(m.phase){
-                        "flat" -> remove(m)
                         "fuse" -> {blast(m.x,m.y);sound(R.raw.hazard_tone);remove(m);effects.add(Effect("💥",m.x,m.y,.22f));if(abs(hero-m.x)<.11f && abs(feet-m.y)<.18f)action="hurt"
                             mobs.filter {it.alive && it!=m && abs(it.x-m.x)<.16f && it.type!=22}.forEach(::remove)}
-                        else -> m.phase="walk"
+                        else -> remove(m)
                     }
                 }
                 "slide" -> {m.x+=m.dir*dt*.72f
                     if(obstruction(m.x+m.dir*.02f,floor+.03f) || abs(forest.surface(m.x)-floor)>.02f){m.x-=m.dir*dt*.72f;m.dir=-m.dir}
                     mobs.filter {it!=m && it.alive && abs(it.x-m.x)<.045f && abs(it.y-m.y)<.12f && it.type !in listOf(9,14,19,22)}.forEach(::remove)
-                    if(m.delay<=0 || m.x<camera-.12f || m.x>camera+1.12f){m.phase="walk";m.x=m.home}}
+                    if(m.delay<=0 || m.x<camera-.12f || m.x>camera+1.12f)remove(m)}
                 else -> when(m.type){
                     2 -> {patrol(m,dt,.05f);m.y+=abs(sin(t*2))*.20f}
                     3 -> {
@@ -136,7 +135,6 @@ internal class TrailMonsters(private val forest: ForestEncounter, reserved: Floa
                     }else patrol(m,dt,.047f)
                     7,21 -> {
                         m.x=m.home+.07f*sin(t);m.y+=if(m.type==21).15f else .10f*max(0f,sin(t*3))
-                        if(m.phase=="blink" && m.delay>0)continue
                         if(m.delay<=0 && abs(hero-m.x)<.6f){m.delay=2.2f;m.phase="walk"
                             if(m.type==21)for(i in 0..7){
                                 val theta=i*PI.toFloat()/4
@@ -214,7 +212,7 @@ internal class TrailMonsters(private val forest: ForestEncounter, reserved: Floa
                 if(star && abs(hero-m.x)<.055f && abs(feet-m.y)<.13f)remove(m)
                 continue
             }
-            if(m.phase=="flat")continue
+            if(m.phase=="flat" || m.phase=="blink")continue
             val hit=forest.impact(m.x,m.y,m.type==8)
             if(hit!=null && m.type !in listOf(14,15,22)){
                 if(hit in listOf("ice","bubble") && m.type !in listOf(6,7,9,10,19)){
@@ -236,7 +234,7 @@ internal class TrailMonsters(private val forest: ForestEncounter, reserved: Floa
                     5->{m.phase="fuse";m.delay=.4f}
                     10->{m.phase="bones";m.delay=5f+random.nextFloat()*3f}
                     18->if(--m.segments<=0)remove(m)
-                    21->{m.phase="blink";m.delay=.65f;m.clock+=2f;m.x=m.home+if(hero<m.home).15f else -.15f}
+                    21->{effects.add(Effect("✨",m.x,top,.35f));remove(m)}
                     else->remove(m)
                 }
             } else {

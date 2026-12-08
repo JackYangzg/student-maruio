@@ -126,6 +126,17 @@ class TrailInteractionChecks : Instrumentation() {
         check(hit(0,true).getJSONObject("roadMob0-0State").getString("phase")=="flat")
         for(type in listOf(1,8))check(hit(type,true).getJSONObject("roadMob0-0State").getString("phase")=="shell")
         check(hit(10,true).getJSONObject("roadMob0-0State").getString("phase")=="bones")
+        // Reopen a saved post-stomp phase and let its timer expire away from the player.
+        for ((type,phase) in listOf(1 to "shell",8 to "slide",10 to "bones",21 to "blink")){
+            val run=hit(0,true)
+            val key="roadMob0-0"
+            run.getJSONObject(key+"State").put("type",type).put("phase",phase).put("delay",0)
+            val route=ForestEncounter(targetContext,listOf(.48f),run,Terraces(0,2))
+            val cast=TrailMonsters(route,2.2f)
+            cast.frame(canvas,.02f,0f,480f,270f,220f,0f,0f,0f,.09f,1,false)
+            cast.save()
+            check(run.optBoolean(key)){"Stomped monster revived after $phase"}
+        }
         check(hit(18,false,true).optBoolean("roadMob0-0"))
         check(!hit(8,false,true).optBoolean("roadMob0-0"))
         check(!hit(22,false,true).optBoolean("roadMob0-0"))

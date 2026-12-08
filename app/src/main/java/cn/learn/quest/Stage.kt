@@ -456,7 +456,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
         if(encounter.answered){
             when(monsters.frame(c,dt,camera,w,h,ground,x,lift,before,body,facing,encounter.power in listOf(2,10))){
-                "bounce" -> velocity=1.1f
+                "bounce" -> {velocity=1.1f;save()}
                 "slow" -> slow=.8f
                 "hurt" -> if(immunity<=0f && statue<=0f && !encounter.protected){
                     immunity=.75f
