@@ -33,6 +33,8 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply{textAlign=Paint.Align.CENTER}
     private var time=state.optDouble("time",0.0).toFloat()
     private var mask=state.optInt("coins")
+    /** 站点小道具（红蘑菇/齿轮/木头/音符）被人物碰过即收走，状态随 run 持久化。 */
+    private var propTaken=state.optBoolean("propTaken")
     private var celebration=0f
     var tone=R.raw.toy_bell
         private set
@@ -86,7 +88,7 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     }
     fun save(){state.put("time",time.toDouble())}
     fun landing(x:Float,from:Float,to:Float)=if(hasPlatform && abs(x-platform(time))<.063f && from>=top && to<=top) top else to
-    fun spring(x:Float,feet:Float)=running && kind==1 && abs(x-center)<.08f && abs(feet-floor)<.025f
+    fun spring(x:Float,feet:Float)=running && kind==1 && !propTaken && abs(x-center)<.08f && abs(feet-floor)<.025f
     fun frame(c:Canvas,camera:Float,w:Float,h:Float,g:Float,x:Float,before:Float,feet:Float,body:Float):Boolean{
         if(!running || abs(center-camera-.5f)>.8f)return false
         fun icon(s:String,pos:Float,alt:Float,size:Float){paint.color=-1;paint.textSize=h*size;c.drawText(s,(pos-camera)*w,g-alt*h,paint)}
@@ -100,14 +102,14 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                 icon("🌰",px,if(unlocked) floor+.16f*(1-roll) else terrain.height(px)+.01f,.06f)
                 if(unlocked) icon("🛒",npc.x,npc.feet,.085f)
             }
-            1->{icon("🍄",center,floor,.10f);icon(if(mask!=0)"🚩" else "🔔",center+.12f,floor+.15f,.06f)}
-            2->{val px=(center+.14f-camera)*w;val py=g-(floor+.18f)*h
+            1->{if(!propTaken)icon("🍄",center,floor,.10f);icon(if(mask!=0)"🚩" else "🔔",center+.12f,floor+.15f,.06f)}
+            2->{if(!propTaken){val px=(center+.14f-camera)*w;val py=g-(floor+.18f)*h
                 c.save();c.rotate(if(unlocked) time*100 else 0f,px,py)
                 paint.color=0xffe8b96f.toInt()
-                for(i in 0..3){c.drawRoundRect(px,py-h*.01f,px+h*.09f,py+h*.014f,4f,4f,paint);c.rotate(90f,px,py)};c.restore()}
-            3->{icon("🪵",center+.15f,floor,.14f);if(unlocked)for(i in 0..3)icon("✨",center+i*.04f,floor+.19f+.015f*sin(time+i),.04f)}
+                for(i in 0..3){c.drawRoundRect(px,py-h*.01f,px+h*.09f,py+h*.014f,4f,4f,paint);c.rotate(90f,px,py)};c.restore()}}
+            3->{if(!propTaken)icon("🪵",center+.15f,floor,.14f);if(unlocked)for(i in 0..3)icon("✨",center+i*.04f,floor+.19f+.015f*sin(time+i),.04f)}
             4->{icon("🌊",center,floor,.10f);for(i in 0..2){val dive=celebration-i*.16f;if(dive !in .22f.. .68f)icon("💧",center+.08f+i*.042f,floor+.012f*sin(time*2+i),.044f) else icon("🫧",center+.08f+i*.042f,floor,.035f)}}
-            5->icon("🎵",center+.16f,floor+.16f+.02f*sin(time*3),.07f)
+            5->{if(!propTaken)icon("🎵",center+.16f,floor+.16f+.02f*sin(time*3),.07f)}
         }
         if(hasPlatform){val px=(platform(time)-camera)*w;paint.color=0xff87572f.toInt()
             c.drawRoundRect(px-w*.063f,g-top*h,px+w*.063f,g-top*h+h*.025f,6f,6f,paint)}
@@ -120,6 +122,21 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                 celebration=1.4f;tone=if(kind==5) listOf(R.raw.toy_flutter,R.raw.toy_bell,R.raw.item_chime)[i] else R.raw.toy_bell
                 mask=mask or bit;state.put("coins",mask)
                 run.put("interactionPoints",run.optInt("interactionPoints")+1);changed=true
+            }
+        }
+        // 站点小道具：人物一碰即收走——红蘑菇补一颗心（满 4 心时改计互动分），
+        // 齿轮/木头/音符计 1 点互动分；音效与存档沿用金币同一条返回通道。
+        if(!propTaken){
+            val propX=when(kind){1->center;2->center+.14f;3->center+.15f;5->center+.16f;else->Float.NaN}
+            val propY=when(kind){1->floor;2->floor+.18f;3->floor;5->floor+.16f;else->Float.NaN}
+            if(!propX.isNaN() && abs(x-propX)<.052f && feet<propY+.05f && feet+body>propY-.1f){
+                propTaken=true;state.put("propTaken",true)
+                if(kind==1 && run.optInt("hearts",3)<4){
+                    run.put("hearts",run.optInt("hearts",3)+1);tone=R.raw.item_chime
+                } else {
+                    run.put("interactionPoints",run.optInt("interactionPoints")+1);tone=R.raw.toy_bell
+                }
+                changed=true
             }
         }
         fun collect(bit:Int,points:Int){

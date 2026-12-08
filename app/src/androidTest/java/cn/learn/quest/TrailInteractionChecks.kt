@@ -73,6 +73,26 @@ class TrailInteractionChecks : Instrumentation() {
                     }
                 }
             }
+            // 站点小道具（🍄红蘑菇/⚙齿轮/🪵木头/🎵音符）：接触即互动并持久化消失。
+            val propKinds=mutableSetOf<Int>()
+            for(s in 0 until 64){
+                if(propKinds.size==4)break
+                val sectionRun=JSONObject().put("index",0).put("layoutSeed",s).put("correct",true)
+                val field=Terraces(s,2)
+                val prop=TrailSection(sectionRun,field,listOf(.48f))
+                if(prop.kind !in listOf(1,2,3,5) || prop.kind in propKinds)continue
+                val center=prop.speaker.x+.12f
+                val px=center+when(prop.kind){1->0f;2->.14f;3->.15f;else->.16f}
+                val base=field.height(center)
+                val hearts=sectionRun.optInt("hearts",3)
+                check(prop.frame(canvas,px-.5f,480f,270f,220f,px,base,base,.17f)){"kind=${prop.kind} 道具未触发互动"}
+                check(sectionRun.getJSONObject("section0").optBoolean("propTaken")){"kind=${prop.kind} 未持久化收走"}
+                if(prop.kind==1)check(sectionRun.optInt("hearts",3)==minOf(4,hearts+1)){"红蘑菇未补心"}
+                else check(sectionRun.optInt("interactionPoints",0)>=1){"kind=${prop.kind} 未计互动分"}
+                check(!prop.frame(canvas,px-.5f,480f,270f,220f,px,base,base,.17f)){"kind=${prop.kind} 收走后仍触发"}
+                propKinds.add(prop.kind)
+            }
+            check(propKinds.size==4){"小道具种类覆盖不足: $propKinds"}
             checkBosses()
             checkStage()
             bitmap.recycle()
