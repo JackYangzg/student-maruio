@@ -32,13 +32,27 @@ internal fun Main.bossBattle(run:JSONObject){
     val painter=object:View(this){
         private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
         private val ground=0xff6b4f40.toInt()
-        private val palette=when(arena.chief){
-            Chief.BOO->intArrayOf(0xff282541.toInt(),0xff625d82.toInt())
-            Chief.PETEY,Chief.WIGGLER,Chief.GOOM->intArrayOf(0xff317369.toInt(),0xffa4c97c.toInt())
-            Chief.CAT,Chief.JUNIOR,Chief.MACHINE->intArrayOf(0xff354e73.toInt(),0xff8cabc0.toInt())
-            else->intArrayOf(0xff513753.toInt(),0xffbb8368.toInt())
+        private val scenes=BitmapFactory.decodeResource(resources,R.drawable.boss_scenes)
+        private val cast=BitmapFactory.decodeResource(resources,R.drawable.boss_cast)
+        private val artPaint=Paint(Paint.FILTER_BITMAP_FLAG)
+        private val source=Rect()
+        private val destination=RectF()
+        private val chiefTile=when(arena.chief){
+            Chief.BOWSER->0; Chief.JUNIOR->1; Chief.WAND->2; Chief.BOOM->3
+            Chief.POM->4; Chief.PETEY->5; Chief.BOO->6; Chief.WIGGLER->7
+            Chief.BOMB->8; Chief.WHOMP->9; Chief.GOOM->10; Chief.CAT->11
+            Chief.MACHINE->if(arena.springMachine)13 else 12
         }
-        private val sky=LinearGradient(0f,0f,0f,390f,palette[0],palette[1],Shader.TileMode.CLAMP)
+        private fun tile(c:Canvas,image:Bitmap,index:Int,l:Float,t:Float,r:Float,b:Float){
+            val col=index%4;val row=index/4
+            source.set(col*image.width/4,row*image.height/4,(col+1)*image.width/4,(row+1)*image.height/4)
+            if(image===scenes){
+                val height=(source.width()*(b-t)/(r-l)).toInt()
+                source.inset(0,(source.height()-height)/2)
+            }
+            destination.set(l,t,r,b)
+            c.drawBitmap(image,source,destination,artPaint)
+        }
         private var last=0L
         private var saved=0L
         private var delivered=false
@@ -70,12 +84,9 @@ internal fun Main.bossBattle(run:JSONObject){
             if(hud.text!=banner)hud.text=banner
             c.save();c.scale(width/1000f,height/400f)
             if(arena.shake>0)c.translate(sin(now*.09).toFloat()*arena.shake*11,0f)
-            pen.shader=sky;pen.color=Color.WHITE;c.drawRect(0f,0f,1000f,400f,pen);pen.shader=null
-            for(i in 0..9){val px=i*116f
-                rect(c,px,85f+(i%3)*20,px+52,350f,0x3930394c)
-                for(j in 0..2)rect(c,px+18,125f+j*65,px+30,150f+j*65,0x40283946)
-            }
-            if(arena.chief==Chief.BOWSER){pen.color=0xff433d4e.toInt();c.drawOval(56f,294f,945f,388f,pen)}
+            val juniorTile=when(arena.hits){0->15;1->14;else->12}
+            val scene=if(arena.chief==Chief.JUNIOR && arena.hits<2)juniorTile else chiefTile
+            tile(c,scenes,scene,0f,0f,1000f,400f)
             for(p in arena.ledges()){
                 rect(c,p.left,p.y,p.right,p.y+if(p.y==350f)60 else 13,ground)
                 rect(c,p.left,p.y,p.right,p.y+5,0xffe5c98b.toInt())
@@ -99,18 +110,19 @@ internal fun Main.bossBattle(run:JSONObject){
                 }
             }
             if(arena.chief==Chief.MACHINE){
-                rect(c,649f,110f,768f,350f,0xff495767.toInt())
+                tile(c,cast,chiefTile,612f,95f,812f,358f)
                 for(i in arena.hits..2){
                     val px=listOf(685f,742f,676f)[i];val py=listOf(129f,256f,189f)[i]
                     text(c,listOf("🚀","🛡","⚙")[i],px,py+13,38f)
                 }
             }else{
-                val icon=when{
-                    arena.chief==Chief.JUNIOR && arena.phase!="weak"->listOf("🛸","🚢","🤖")[arena.hits.coerceAtMost(2)]
-                    arena.chief==Chief.WHOMP && arena.phase=="weak"->"▰"
-                    else->arena.chief.icon
-                }
-                text(c,icon,bx,by,if(arena.chief in listOf(Chief.PETEY,Chief.CAT))95f else 66f)
+                val sprite=if(arena.chief==Chief.JUNIOR && arena.phase!="weak")juniorTile else chiefTile
+                val size=if(arena.chief in listOf(Chief.PETEY,Chief.CAT))105f else 78f
+                val height=if(arena.chief==Chief.WHOMP && arena.phase=="weak")size*.35f else size
+                c.save()
+                if(arena.bd>0)c.scale(-1f,1f,bx,by)
+                tile(c,cast,sprite,bx-size/2,by-height,bx+size/2,by+3f)
+                c.restore()
             }
             if(arena.chief==Chief.WAND){
                 val colors=intArrayOf(0xff58c8f5.toInt(),0xffebae44.toInt(),0xffed82c1.toInt(),0xff8cef81.toInt(),0xffec6553.toInt(),0xffede7ca.toInt(),0xff838aff.toInt())
