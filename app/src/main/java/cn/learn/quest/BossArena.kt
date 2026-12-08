@@ -81,7 +81,7 @@ internal class BossArena(val state:JSONObject){
         }
         else->stageName
     }
-    fun jump(){if(grounded && hp>0 && !won){jumpFrom=y;vy=-515f;grounded=false}}
+    fun jump(height:Float=HeroSize.normal){if(grounded && hp>0 && !won){jumpFrom=y;vy=-sqrt(2f*1050f*400f*HeroSize.jumpRise(height));grounded=false}}
     val narrow get()=chief in listOf(Chief.BOMB,Chief.BOWSER)
     val floorL get()=if(narrow)72f else 0f
     val floorR get()=if(narrow)928f else 1000f

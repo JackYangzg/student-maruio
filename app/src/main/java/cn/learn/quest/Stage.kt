@@ -139,7 +139,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val radius get()=radiusFor(body)
 
     private val grounded get() = copies.any{abs(x-it.x)<radius*1.8f && abs(lift-it.feet-body)<.002f} || abs(lift-(monsters.support(x) ?: -2f))<.001f || encounter.iceTime>0 && encounter.inWater(x) && abs(lift-.024f)<.001f || bricks.any { it.overlaps(x,radius,aspect) && abs(lift-it.top)<.001f } || section.standing(x,lift) || lift <= encounter.surface(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
-    private val normalJumpSpeed=maxOf(1.48f,kotlin.math.sqrt(2f*3.7f*(HeroSize.corridor+.065f)))
+    private val jumpGravity get()=when(encounter.power){18->1.65f;10->2.4f;11->.7f;else->1f}
+    private val normalJumpSpeed get()=kotlin.math.sqrt(2f*3.7f*jumpGravity*HeroSize.jumpRise(body))
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -249,7 +250,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         if(grounded)flying=encounter.power==4 && abs(horizontalSpeed)>.12f
         if(!grounded && encounter.power==14 && wall!=0){horizontalSpeed=-wall*.42f*wallJump;velocity=1.4f*wallJump;wallJump=(wallJump*.85f).coerceAtLeast(.45f);return}
         if(!grounded && encounter.power in listOf(8,16) && airBudget>0f)hovering=true
-        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) normalJumpSpeed*1.23f else if(encounter.power==11)normalJumpSpeed*1.30f else normalJumpSpeed; postInvalidateOnAnimation() }
+        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) normalJumpSpeed*1.23f else normalJumpSpeed; postInvalidateOnAnimation() }
         else if(encounter.power==17)velocity=.65f
         else if(encounter.power==5 && velocity<0f)velocity=.21f
     }
@@ -351,7 +352,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                     } else app.gameAudio.play(R.raw.toy_flutter)
                 }
             }
-            val gravity=when(encounter.power){17->0f;18->1.65f;10->2.4f;11->.7f;5->if(upHeld).15f else 1f;else->1f}
+            val gravity=when(encounter.power){17->0f;5->if(upHeld && velocity<=0f).15f else 1f;else->jumpGravity}
             velocity = if (grounded) 0f else velocity-3.7f*dt*gravity
         }
         // 变大前先确认头顶有净空：避免在低矮通道里长成大体型后被卡住。

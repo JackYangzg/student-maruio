@@ -194,7 +194,7 @@ internal fun Main.bossBattle(run:JSONObject){
             MotionEvent.ACTION_CANCEL,MotionEvent.ACTION_UP->if(arena.direction==d)arena.direction=0
         };true}
     }
-    val jump=sceneButton(world,controls,"↑","跳跃或向上",Gravity.BOTTOM or Gravity.RIGHT,78){arena.jump()}
+    val jump=sceneButton(world,controls,"↑","跳跃或向上",Gravity.BOTTOM or Gravity.RIGHT,78){arena.jump(heroHeight/400f)}
     jump.setOnTouchListener { v,e ->
         if(e.actionMasked==MotionEvent.ACTION_DOWN)v.performClick()
         true

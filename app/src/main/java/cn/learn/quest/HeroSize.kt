@@ -22,6 +22,9 @@ internal object HeroSize {
         }
     }
 
+    // 起跳高度以脚底为基准，最小档也能从侧面跃上第二层浮台。
+    fun jumpRise(height:Float)=.58f + height.coerceIn(minimum,heights.last()) - minimum
+
     fun effective(power:Int, tier:Int, shrinkSteps:Int):Float {
         var height=target(power,tier)
         repeat(shrinkSteps.coerceIn(0,heights.lastIndex)){height=stepDown(height)}

@@ -60,6 +60,7 @@ class TrailInteractionChecks : Instrumentation() {
             check(HeroSize.target(11,0)==.10f)
             check(maximum==.25f)
             val ladder=generateSequence(maximum){ if(it>HeroSize.minimum) HeroSize.stepDown(it) else null }.toList()
+            check(ladder.zipWithNext().all { (big,small) -> HeroSize.jumpRise(big)>HeroSize.jumpRise(small) })
             val ratio=ladder[0]/ladder[1]
             check(ladder.zipWithNext().all { (a,b) -> kotlin.math.abs(a/b-ratio)<.00001f })
             check(ladder.size==4 && ladder[2]==HeroSize.normal)
@@ -69,6 +70,7 @@ class TrailInteractionChecks : Instrumentation() {
             for(gened in 0 until 96)for(varied in listOf(true,false)){
                 val field=Terraces(gened,3,varied)
                 for(n in 0..2){
+                    check(field.decksAt(n*Terraces.LENGTH+.9f).all { it.top < HeroSize.jumpRise(HeroSize.minimum) })
                     var x=n*Terraces.LENGTH+.9f
                     while(x<n*Terraces.LENGTH+2.45f){
                         val ground=field.height(x)
