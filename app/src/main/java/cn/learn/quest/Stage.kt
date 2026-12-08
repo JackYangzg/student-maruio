@@ -124,8 +124,13 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
     private var lift = maxOf(encounter.surface(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
     private val fullBody get() = (.185f*(.5f+.25f*encounter.sizeTier))*when(encounter.power){0,1->1.1f/.6f;10->3f;11->.4f;15->1.8f;else->1f}
-    private val body get()=if(growthPending)minOf(.0925f,fullBody) else fullBody
-    private val radius get() = if(width>0) body*height/width*.26f*(if(encounter.power in 0..1)1.15f*.6f/1.1f else 1f) else .012f
+    private var clearance=Float.POSITIVE_INFINITY
+    private val body get()=minOf(clearance,if(growthPending)minOf(.0925f,fullBody) else fullBody)
+    private fun radiusFor(h:Float)=h*aspect*.26f*(if(encounter.power in 0..1)1.15f*.6f/1.1f else 1f)
+    private val radius get()=radiusFor(body)
+
+    private fun measureClearance(at:Float,feet:Float)=passageClearance(at,feet,radiusFor(fullBody),aspect,
+        encounter.surface(at),encounter.terrain.decksAt(at),bricks,section.platformTopAt(at))
     private val grounded get() = copies.any{abs(x-it.x)<radius*1.8f && abs(lift-it.feet-body)<.002f} || abs(lift-(monsters.support(x) ?: -2f))<.001f || encounter.iceTime>0 && encounter.inWater(x) && abs(lift-.024f)<.001f || bricks.any { it.overlaps(x,radius,aspect) && abs(lift-it.top)<.001f } || section.standing(x,lift) || lift <= encounter.surface(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
@@ -288,6 +293,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         x = (x+(horizontalSpeed+wind)*dt+section.advance(dt,x,lift)).coerceIn(start,boundary)
         // 人物与浮台互斥：身体高度与浮台板身重叠时，横向不能再穿入，像墙一样挡住。
         if(encounter.power==10)bricks.filter{it.overlaps(x,radius,aspect) && it.bottom<lift+body && it.top>lift}.forEach(::breakBrick)
+        clearance=measureClearance(x,lift)
         val deckWall=encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && lift<it.top && lift+body>it.bottom+.015f }
         val bank=encounter.inWater(x) && encounter.inWater(oldX) && encounter.surface(x)-lift in 0f.. .012f
         if(bank && velocity<=0f)lift=maxOf(lift,encounter.surface(x))
@@ -296,6 +302,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             }) {
             wall=direction
             x = oldX
+            clearance=measureClearance(x,lift)
             horizontalSpeed = 0f
         }
         else wall=0
@@ -346,8 +353,10 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             val gravity=when(encounter.power){17->0f;18->1.65f;10->2.4f;11->.7f;5->if(upHeld).15f else 1f;else->1f}
             velocity = if (grounded) 0f else velocity-3.7f*dt*gravity
         }
-        if(growthPending && grounded && bricks.none{it.overlaps(x,radius,aspect) && it.bottom in lift..lift+fullBody} &&
-            encounter.terrain.decksAt(x).none{it.overlaps(x,radius) && it.bottom in lift..lift+fullBody}){growthPending=false;transform=.4f;immunity=.4f}
+        clearance=measureClearance(x,lift)
+        if(growthPending && grounded){
+            growthPending=false;transform=.4f;immunity=.4f
+        }
         if(lift< -.42f && encounter.chasm){
             if(statue<=0){
                 val hearts=encounter.run.optInt("hearts",3)-1
@@ -530,12 +539,29 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             onPickup()
             if(encounter.reward==12){encounter.run.remove("lostCopy");if(copies.size<4)copies.add(Copy(x-.06f*(copies.size+1),lift))}
             if(fullBody>previousBody && encounter.power==10)bricks.filter{it.overlaps(x,radius,aspect) && it.bottom in lift..lift+fullBody}.forEach(::breakBrick)
+            clearance=measureClearance(x,lift)
             if(fullBody>previousBody){growthPending=true;transform=.4f;immunity=.4f}
         }
         // 无条件续帧:整屏重建后 hasWindowFocus 可能短暂为 false,加门会让动画循环死亡。
         postInvalidateOnAnimation()
 
     }
+}
+
+internal fun passageClearance(at:Float,feet:Float,footprint:Float,aspect:Float,ground:Float,
+                              decks:List<Terraces.Deck>,bricks:List<TrailBrick>,platformTop:Float?):Float {
+    var floor=ground
+    var ceiling=Float.POSITIVE_INFINITY
+    fun slab(bottom:Float,top:Float){
+        if(top<=feet+.0001f)floor=maxOf(floor,top)
+        else if(bottom>feet)ceiling=minOf(ceiling,bottom)
+    }
+    for(deck in decks)if(deck.overlaps(at,footprint))slab(deck.bottom,deck.top)
+    for(brick in bricks)if(brick.overlaps(at,footprint,aspect))slab(brick.bottom,brick.top)
+    platformTop?.let{if(it<=feet+.0001f)floor=maxOf(floor,it)}
+    // Use the passage height, not the remaining space above a jumping hero.
+    // This keeps the hitbox stable on ascent so blocks can still be hit from below.
+    return (ceiling-floor-.001f).coerceAtLeast(.001f)
 }
 
 private fun face(color: Int, border: Int, app: Main) = GradientDrawable().apply {
