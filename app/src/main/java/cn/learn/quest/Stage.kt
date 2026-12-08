@@ -139,6 +139,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val radius get()=radiusFor(body)
 
     private val grounded get() = copies.any{abs(x-it.x)<radius*1.8f && abs(lift-it.feet-body)<.002f} || abs(lift-(monsters.support(x) ?: -2f))<.001f || encounter.iceTime>0 && encounter.inWater(x) && abs(lift-.024f)<.001f || bricks.any { it.overlaps(x,radius,aspect) && abs(lift-it.top)<.001f } || section.standing(x,lift) || lift <= encounter.surface(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
+    private val normalJumpSpeed=kotlin.math.sqrt(2f*3.7f*(HeroSize.corridor+.065f))
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -244,11 +245,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }; invalidate() }
     fun jump() {
         if(statue>0f)return
-        for(copy in copies)if(abs(copy.feet-encounter.surface(copy.x))<.003f || bricks.any{it.overlaps(copy.x,radius,aspect)&&abs(it.top-copy.feet)<.002f})copy.vy=1.48f
+        for(copy in copies)if(abs(copy.feet-encounter.surface(copy.x))<.003f || bricks.any{it.overlaps(copy.x,radius,aspect)&&abs(it.top-copy.feet)<.002f})copy.vy=normalJumpSpeed
         if(grounded)flying=encounter.power==4 && abs(horizontalSpeed)>.12f
         if(!grounded && encounter.power==14 && wall!=0){horizontalSpeed=-wall*.42f*wallJump;velocity=1.4f*wallJump;wallJump=(wallJump*.85f).coerceAtLeast(.45f);return}
         if(!grounded && encounter.power in listOf(8,16) && airBudget>0f)hovering=true
-        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) 1.82f else if(encounter.power==11)1.92f else 1.48f; postInvalidateOnAnimation() }
+        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) normalJumpSpeed*1.23f else if(encounter.power==11)normalJumpSpeed*1.30f else normalJumpSpeed; postInvalidateOnAnimation() }
         else if(encounter.power==17)velocity=.65f
         else if(encounter.power==5 && velocity<0f)velocity=.21f
     }

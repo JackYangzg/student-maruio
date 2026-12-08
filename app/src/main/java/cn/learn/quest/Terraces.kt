@@ -40,7 +40,7 @@ internal class Terraces(private val seed: Int, stations: Int, private val varied
         val tops = FloatArray(count) { rise*(it+1) }
         // 可行通道保证：每块浮台对其跨度（含碰撞半径外扩量）内的地形至少留 corridor 净高，
         // 步行情态的人物不缩身也能从下方走通；抬高仍不够时从右侧收回跨度避开台阶。
-        // 抬升上限 .28 保持单跳可登上台面（跳跃顶点约 .296）。
+        // 整组浮台同步抬升，保留各层间的高度差。
         val footprint=.1f
         fun terrainMax(l:Float,r:Float):Float {
             var m=0f
@@ -51,7 +51,9 @@ internal class Terraces(private val seed: Int, stations: Int, private val varied
             return m
         }
         fun guaranteeClearance(decks:MutableList<Deck>){
-            val reach=.28f
+            val offset=(HeroSize.corridor-decks.minOf { it.bottom }).coerceAtLeast(0f)
+            for(i in decks.indices) decks[i]=decks[i].copy(top=decks[i].top+offset)
+            val reach=HeroSize.corridor+.045f
             for(i in decks.indices){
                 val deck=decks[i]
                 val need=terrainMax(deck.left-footprint,deck.right+footprint)+HeroSize.corridor

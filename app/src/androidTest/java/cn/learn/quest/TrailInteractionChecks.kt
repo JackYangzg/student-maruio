@@ -58,8 +58,10 @@ class TrailInteractionChecks : Instrumentation() {
             checkRewardRules()
             val maximum=HeroSize.target(10,2)
             check(HeroSize.target(11,0)==.10f)
-            check(maximum==4f*HeroSize.minimum)
+            check(maximum==1.5f)
             val ladder=generateSequence(maximum){ if(it>HeroSize.minimum) HeroSize.stepDown(it) else null }.toList()
+            val ratio=ladder[0]/ladder[1]
+            check(ladder.zipWithNext().all { (a,b) -> kotlin.math.abs(a/b-ratio)<.00001f })
             check(ladder.size==10 && ladder[5]==HeroSize.normal)
             check(HeroSize.target(-1,0)==HeroSize.normal)
             check(HeroSize.corridor>=HeroSize.target(1,0))
