@@ -22,6 +22,8 @@ internal fun Main.bossBattle(run:JSONObject){
     }
     val controls=sceneControls()
     val explorer=ExplorerArt(this).apply { equip(run.optInt("trailPower",-1)) }
+    val heroHeight=400f*HeroSize.effective(run.optInt("trailPower",-1),
+        run.optInt("sizeTier",if(run.optBoolean("grown")) 2 else 0),run.optInt("shrinkSteps",0))
     val painter=object:View(this){
         private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
         private val ground=0xff6b4f40.toInt()
@@ -139,7 +141,6 @@ internal fun Main.bossBattle(run:JSONObject){
             if(arena.chief==Chief.BOO && arena.light<=0)c.drawColor(0x60312750)
             if(arena.shield<=0 || (now/95)%2==0L){
                 val walking=arena.direction!=0 && arena.grounded
-                val heroHeight=49f
                 val halfWidth=heroHeight*explorer.aspect(walking)*.5f*(height/400f)/(width/1000f)
                 destination.set(arena.x-halfWidth,arena.y-heroHeight,arena.x+halfWidth,arena.y)
                 c.save()

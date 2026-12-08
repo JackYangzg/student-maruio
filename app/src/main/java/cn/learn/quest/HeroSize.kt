@@ -1,13 +1,15 @@
 package cn.learn.quest
 
-/** Heights are fractions of the playfield. Keep the ordinary hero and legacy growth sizes as anchors. */
-internal object HeroSize {
-    private val heights=floatArrayOf(.05f,.065f,.078f,.0925f,.125f,.17f,.21f,.2775f,.37f,.555f)
-    val minimum get()=heights.first()
-    val normal get()=heights[3]
+import kotlin.math.pow
 
-    /** 地面通道必须预留的净高：容纳最高的步行体态（火焰花等 .17）再留余量。
-     *  巨型蘑菇(.555)靠撞碎砖块与翻越浮台通行，不占用地面通道。 */
+/** 十档身高占游戏区域高度的比例，相邻档位按相同比例增长。 */
+internal object HeroSize {
+    private val heights=FloatArray(10) { index -> .10f * 4.0.pow(index / 9.0).toFloat() }
+    val minimum get()=heights.first()
+    val normal get()=heights[4]
+
+    /** 地面通道必须预留的净高：容纳最高的步行体态（初始火焰花等）再留余量。
+     *  巨型蘑菇靠撞碎砖块与翻越浮台通行，不占用地面通道。 */
     val corridor get()=heights[5]+.005f
 
     fun target(power:Int,legacyTier:Int):Float {
@@ -16,8 +18,14 @@ internal object HeroSize {
             11->minimum
             10->heights.last()
             0,1,15->heights[intArrayOf(5,7,8)[tier]]
-            else->heights[intArrayOf(3,4,6)[tier]]
+            else->heights[intArrayOf(4,5,6)[tier]]
         }
+    }
+
+    fun effective(power:Int, tier:Int, shrinkSteps:Int):Float {
+        var height=target(power,tier)
+        repeat(shrinkSteps.coerceIn(0,heights.lastIndex)){height=stepDown(height)}
+        return height
     }
 
     /** 在十档身高中下降一档，已在最小档则保持不变。 */
