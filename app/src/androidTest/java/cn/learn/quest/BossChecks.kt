@@ -4,6 +4,19 @@ import org.json.JSONObject
 import kotlin.math.abs
 
 internal fun checkBosses(){
+    for(direction in listOf(-1,1)){
+        val arena=BossArena(JSONObject().put("chief",Chief.BOWSER.name))
+        arena.x=500f;arena.y=350f;arena.facing=direction;arena.bx=500f-direction*350f
+        arena.interact()
+        val shot=arena.bolts.single()
+        val startX=shot.x;val startY=shot.y
+        repeat(20){arena.step(.01f)}
+        check(shot.y<startY && (shot.x-startX)*direction>0f && shot.dy<0f)
+        repeat(40){arena.step(.01f)}
+        check(shot.dy>0f && shot in arena.bolts)
+        repeat(70){arena.step(.01f)}
+        check(shot !in arena.bolts)
+    }
     for(chief in Chief.values()){
         val a=BossArena(JSONObject().put("chief",chief.name).put("variant",2))
         repeat(720){a.step(1f/60);if(a.hp==0)a.retry()}

@@ -54,6 +54,23 @@ class TrailInteractionChecks : Instrumentation() {
                 if(powers.size==20 && monsters.size==23)break
             }
             check(powers.size==20 && monsters.size==23)
+            val starRun=JSONObject().put("index",0).put("layoutSeed",0).put("correct",true)
+            val terrain=Terraces(0,2)
+            val starSection=TrailSection(starRun,terrain,emptyList())
+            val rewardBrick=starSection.bricks.first { brick ->
+                val points=starRun.optInt("interactionPoints")
+                brick.recoil(1)
+                starRun.optInt("interactionPoints")>points
+            }
+            repeat(3){rewardBrick.recoil(1)}
+            check(starRun.getInt("interactionPoints")==3)
+            starSection.save()
+            val restored=TrailSection(JSONObject(starRun.toString()),terrain,emptyList())
+            fun catchAt(x:Float)=restored.drawAndCollectStars(canvas,0f,480f,270f,220f,x,0f,.25f){0f}
+            check(catchAt(rewardBrick.x)==0)
+            restored.advance(1f,0f,0f)
+            check(catchAt(rewardBrick.x+.105f)==1)
+            check(catchAt(rewardBrick.x+.105f)==0)
             checkContacts(canvas)
             checkRewardRules()
             val maximum=HeroSize.target(10,2)

@@ -199,7 +199,7 @@ internal fun Main.bossBattle(run:JSONObject){
         if(e.actionMasked==MotionEvent.ACTION_DOWN)v.performClick()
         true
     }
-    sceneButton(world,controls,"✦","攻击、操作机关或抓取投掷",Gravity.BOTTOM or Gravity.RIGHT,64){arena.interact()}
+    sceneButton(world,controls,"✦","攻击、操作机关或抓取投掷",Gravity.BOTTOM or Gravity.RIGHT,64){arena.interact(heroHeight)}
     world.addView(controls,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
     val header=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;addView(hud);addView(health,-1,dp(8)) }
     world.addView(header,FrameLayout.LayoutParams(-1,-2,Gravity.TOP).apply{rightMargin=dp(24)+(dp(48)*controlPercent/100)})

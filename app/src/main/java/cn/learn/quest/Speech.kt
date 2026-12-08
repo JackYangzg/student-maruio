@@ -128,8 +128,22 @@ class Speech(private val app: Main) {
         }.onFailure { stop(); app.message(retry) }
     }
     fun dictation(row: android.widget.LinearLayout, language: String, receive: (String) -> Unit) {
-        val hold = Button(app).apply { text = "🎙"; contentDescription = "长按说答案，松开转写" }
-        row.addView(hold, app.dp(48), app.dp(48))
+        val hold = Button(app).apply {
+            text = "🎙"
+            contentDescription = "长按说答案，松开转写"
+            textSize = 30f
+            setPadding(0,0,0,0)
+            setTextColor(android.graphics.Color.WHITE)
+            backgroundTintList=null
+            val circle=android.graphics.drawable.GradientDrawable().apply {
+                shape=android.graphics.drawable.GradientDrawable.OVAL
+                setColor(0xff28675e.toInt())
+            }
+            background=android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x66ffffff),circle,null)
+        }
+        row.gravity=android.view.Gravity.CENTER_VERTICAL
+        row.addView(hold, android.widget.LinearLayout.LayoutParams(app.dp(72),app.dp(72)).apply { marginStart=app.dp(8) })
         hold.setOnLongClickListener {
                     hold.text = "●"
                     stop()

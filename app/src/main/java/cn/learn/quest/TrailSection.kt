@@ -43,6 +43,8 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     private val top get()=floor+if(kind==4).09f else .16f
     private fun platform(t:Float)=center+when(kind){2->if(unlocked) sin(t*1.8f)*.085f else 0f;4->sin(t*1.4f)*.085f;else->.06f}
     private val hasPlatform get()=running && (kind in listOf(1,2,4) || unlocked && kind in listOf(0,3))
+    private data class RunningStar(val slot:Int,val x:Float,val top:Float,val born:Float,val direction:Int)
+    private val stars=mutableListOf<RunningStar>()
     val bricks = buildList {
         if (running && kind in listOf(0,2,3)) add(TrailBrick(center-.025f, floor+.22f, .078f,
             { if (unlocked) "▪" else if (kind==2) "⚙" else "🧱" }) {
@@ -63,20 +65,54 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                 val key="goldHits$slot"
                 val limit=if (slot in empty) 1 else 4
                 lateinit var brick:TrailBrick
-                brick=TrailBrick(x,support+.235f,.077f,{ if(state.optInt(key)<limit) "?" else "▪" },true) {
+                val starKey="runningStar$slot"
+                brick=TrailBrick(x,support+.235f,.077f,{ if(state.optInt(key)<limit) "?" else "▪" },true) { facing ->
                     val hits=state.optInt(key)
                     if (hits<limit) {
                         state.put(key,hits+1)
                         if (slot !in empty) {
-                            val star=hits==3
-                            run.put("interactionPoints",run.optInt("interactionPoints")+if(star) 2 else 1)
-                            brick.popPrize(if(star) "⭐" else "🪙")
+                            if(hits==3){
+                                val direction=if(facing<0)-1 else 1
+                                state.put(starKey,time.toDouble()).put("starDirection$slot",direction)
+                                stars.add(RunningStar(slot,x,brick.top,time,direction))
+                            }else{
+                                run.put("interactionPoints",run.optInt("interactionPoints")+1)
+                                brick.popPrize("🪙")
+                            }
                         }
                     }
                 }
+                if(state.has(starKey))stars.add(RunningStar(slot,x,brick.top,
+                    state.getDouble(starKey).toFloat(),state.optInt("starDirection$slot",1)))
                 add(brick)
             }
         }
+    }
+    fun drawAndCollectStars(c:Canvas,camera:Float,w:Float,h:Float,ground:Float,
+                            hero:Float,feet:Float,body:Float,surface:(Float)->Float):Int{
+        var collected=0
+        val left=base+.16f
+        val span=Terraces.LENGTH-.24f
+        val iter=stars.iterator()
+        while(iter.hasNext()){
+            val star=iter.next()
+            val age=(time-star.born).coerceAtLeast(0f)
+            val distance=star.x-left+star.direction*age*.105f
+            val phase=((distance%(2*span))+2*span)%(2*span)
+            val x=left+span-abs(span-phase)
+            val floor=surface(x)
+            val airborne=star.top+.65f*age-1.7f*age*age
+            val y=maxOf(floor,airborne)
+            paint.color=-1;paint.textSize=h*.07f
+            c.drawText("⭐",(x-camera)*w,ground-y*h,paint)
+            if(airborne<=floor && abs(hero-x)<.04f && feet<=y+.06f && feet+body>=y){
+                iter.remove()
+                state.remove("runningStar${star.slot}")
+                state.remove("starDirection${star.slot}")
+                collected++
+            }
+        }
+        return collected
     }
     fun standing(x:Float,feet:Float)=hasPlatform && abs(x-platform(time))<.063f && abs(feet-top)<.002f
     fun advance(dt:Float,x:Float,feet:Float):Float{

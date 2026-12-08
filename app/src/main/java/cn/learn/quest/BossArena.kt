@@ -136,7 +136,7 @@ internal class BossArena(val state:JSONObject){
         Chief.WHOMP->324f
         else->by-52f
     }
-    fun interact(){
+    fun interact(heroHeight:Float=400f*HeroSize.normal){
         if(hp<=0 || won)return
         when(chief){
             Chief.BOO->if(abs(x-180)<70 && y>255){light=4.5f;say("灯亮了！");return}
@@ -148,7 +148,7 @@ internal class BossArena(val state:JSONObject){
             Chief.WAND->if(variant%3==2 && abs(x-210)<45){x=805f;y=242f;shield=.6f;return}
             else->Unit
         }
-        if(cooldown<=0){bolts.add(Bolt(x,y-27,facing*530f,0f,1.65f,"shot"));cooldown=.27f}
+        if(cooldown<=0){bolts.add(Bolt(x,y-heroHeight*.52f,facing*530f,-185f,1.65f,"shot"));cooldown=.27f}
     }
     private fun shot(b:Bolt):Boolean{
         if(chief==Chief.PETEY && phase!="recover"){
@@ -284,7 +284,18 @@ internal class BossArena(val state:JSONObject){
                 "ghost"->{b.dx+=(sign(x-b.x)*98-b.dx)*dt;b.dy=(y-34-b.y)*.9f}
                 "magic"->b.dy+=dt*(variant-2)*18
             }
-            b.x+=b.dx*dt;b.y+=b.dy*dt
+            val oldY=b.y
+            b.x+=b.dx*dt
+            b.y+=b.dy*dt
+            if(b.kind=="shot"){
+                val gravity=480f
+                b.y+=.5f*gravity*dt*dt
+                b.dy+=gravity*dt
+                if(b.y>oldY && ledges().any { p ->
+                    oldY<=p.y && b.y>=p.y &&
+                        b.x-b.dx*dt*(b.y-p.y)/(b.y-oldY) in p.left..p.right
+                }){iterator.remove();continue}
+            }
             if(b.kind=="shot" && shot(b)){iterator.remove();continue}
             if(b.kind=="minion" && vy>0 && abs(x-b.x)<24 && old<=b.y-8 && y>=b.y-10){vy=-285f;b.life=0f}
             else if(b.kind!="shot" && abs(b.x-x)<24 && abs(b.y-(y-24))<32){hurt();if(b.kind !in listOf("burn","lava","spike"))b.life=0f}

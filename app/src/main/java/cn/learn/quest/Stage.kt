@@ -462,6 +462,22 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.drawText("⚑",(end-camera)*w-h*.035f,ground,paint)
             if (!leaving && x>=end-.008f) { leaving=true; post { if(isAttachedToWindow) onExit() } }
         }
+        val stars=section.drawAndCollectStars(c,camera,w,h,ground,x,lift,body,encounter::surface)
+        if(stars>0){
+            val previous=effectiveBody
+            repeat(stars){
+                val current=effectiveBody
+                if(encounter.power==11)encounter.run.remove("trailPower")
+                if(fullBody<=current)encounter.run.put("sizeTier",(encounter.sizeTier+1).coerceAtMost(2))
+                shrinkSteps=0
+                while(HeroSize.stepDown(effectiveBody)>current)shrinkSteps++
+            }
+            encounter.run.put("shrinkSteps",shrinkSteps)
+            encounter.run.put("interactionPoints",encounter.run.optInt("interactionPoints")+2*stars)
+            if(effectiveBody>previous){growthPending=true;transform=.4f}
+            app.gameAudio.play(R.raw.item_chime)
+            save();onBonus()
+        }
         if(section.frame(c,camera,w,h,ground,x,before,lift,body)){
             app.gameAudio.play(section.tone);save();onBonus()
         }
