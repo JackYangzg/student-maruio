@@ -113,6 +113,26 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var immunity = encounter.run.optDouble("hurtImmunity",0.0).toFloat()
     private var leaving = false
     private var savedAt = 0L
+    private fun returnTo(at:Float){
+        x=at
+        lift=encounter.surface(at)
+        velocity=0f
+        horizontalSpeed=0f
+        direction=0
+        app.heldDirection=0
+    }
+
+    private fun loseHeart(recoveryX:Float?=null){
+        val remaining=encounter.run.optInt("hearts",3)-1
+        if(remaining<=0){
+            encounter.run.put("hearts",3)
+            returnTo(start)
+        }else{
+            encounter.run.put("hearts",remaining)
+            if(recoveryX!=null)returnTo(recoveryX)
+        }
+    }
+
     fun save() {
         encounter.run.put("hurtImmunity",immunity.toDouble())
         encounter.run.put("growthPending",growthPending)
@@ -360,12 +380,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             encounter.terrain.decksAt(x).none{it.overlaps(x,radius) && it.bottom in lift..lift+fullBody}){growthPending=false;transform=.4f;immunity=.4f}
         if(lift< -.42f && encounter.chasm){
             if(statue<=0){
-                val hearts=encounter.run.optInt("hearts",3)-1
-                encounter.run.put("hearts",if(hearts>0)hearts else 3)
+                loseHeart(encounter.waterX-.15f)
                 encounter.run.put("trailPower",-1).put("powerSeconds",-1)
                 app.gameAudio.play(R.raw.hazard_tone)
-            }
-            x=encounter.waterX-.15f;lift=encounter.surface(x);velocity=0f;immunity=.75f
+            }else returnTo(encounter.waterX-.15f)
+            immunity=.75f
             save();onBonus()
         }
         encounter.targetX=x;encounter.targetY=lift
@@ -473,9 +492,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                         else if(encounter.power>=0){
                             encounter.run.put("trailPower",if(encounter.power==1)0 else -1).put("powerSeconds",-1)
                         }
-                        val hearts=encounter.run.optInt("hearts",3)-1
-                        encounter.run.put("hearts",if(hearts>0) hearts else 3)
-                        if(hearts<=0 || mini){x=start;lift=encounter.surface(x);velocity=0f}
+                        loseHeart(if(mini)start else null)
                     }
                     app.gameAudio.play(R.raw.hazard_tone);save();onBonus()
                 }
@@ -487,16 +504,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 if(routePlay.action=="hurt") {
                     if(immunity>0f) continue
                     immunity=1.5f
-                    val hearts=encounter.run.optInt("hearts",3)-1
-                    encounter.run.put("hearts",if(hearts<=0) 3 else hearts)
-                    if(hearts<=0) {
-                        x=encounter.run.optInt("index")*Terraces.LENGTH+.12f
-                        lift=encounter.surface(x)
-                        velocity=0f
-                        horizontalSpeed=0f
-                        direction=0
-                        app.heldDirection=0
-                    }
+                    loseHeart()
                     app.gameAudio.play(R.raw.hazard_tone)
                     save()
                     onBonus()

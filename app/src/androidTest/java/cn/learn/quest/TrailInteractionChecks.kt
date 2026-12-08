@@ -270,6 +270,29 @@ class TrailInteractionChecks : Instrumentation() {
             check(activity.page=="result" && !activity.data.contains("run"))
             check(activity.data.getInt("finishes:boss-test",0)==1)
         }
+        val pitSeed=(0..100).first { kotlin.random.Random(it).nextInt(20)==4 }
+        for(hearts in listOf(1,2)){
+            val pit=JSONObject().put("index",0).put("items",org.json.JSONArray().put("sample")).put("correct",true).put("layoutSeed",pitSeed).put("hearts",hearts)
+                .put("trailPower",-1).put("heroHeight",-.6).put("verticalSpeed",-1)
+            val saved=java.util.concurrent.CountDownLatch(1)
+            var position=Float.NaN
+            runOnMainSync {
+                activity.stage("深沟","",listOf("A"),pitSeed,0,1.96f,{ x ->
+                    if(pit.optInt("hearts")!=hearts && saved.count>0){position=x;saved.countDown()}
+                },pit,{},true,"",{},{})
+                val root=activity.findViewById<android.view.ViewGroup>(android.R.id.content)
+                val world=root.getChildAt(0) as android.view.ViewGroup
+                val runner=world.getChildAt(0)
+                runner.layout(0,0,480,270)
+                val frame=android.graphics.Bitmap.createBitmap(480,270,android.graphics.Bitmap.Config.ARGB_8888)
+                runner.draw(Canvas(frame))
+                frame.recycle()
+            }
+            check(saved.await(5,java.util.concurrent.TimeUnit.SECONDS))
+            val expected=if(hearts==1).04f else 2.04f-.15f
+            check(kotlin.math.abs(position-expected)<.0001f){"深沟扣心后位置 $position，应为 $expected"}
+            check(pit.getInt("hearts")==if(hearts==1)3 else 1)
+        }
         } finally {
         runOnMainSync {activity.saveWorld=null;activity.finish()}
         activity.global.edit().putStringSet("ids",profiles).commit()
