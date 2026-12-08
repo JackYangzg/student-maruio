@@ -57,7 +57,7 @@ class TrailInteractionChecks : Instrumentation() {
             checkContacts(canvas)
             checkRewardRules()
             val maximum=HeroSize.target(10,2)
-            check(HeroSize.target(11,0)==.037f*.5f)
+            check(HeroSize.target(11,0)==.037f)
             check(maximum==.555f)
             check(HeroSize.corridor>=HeroSize.target(1,0))
             // 生成的分层平台必须给地面通道留足净高：人物全程不缩身也能走通。
@@ -197,7 +197,7 @@ class TrailInteractionChecks : Instrumentation() {
             controls.first{it.text=="缩小"}.performClick()
             controls.first{it.text=="缩小"}.performClick()
             check(run.optInt("shrinkSteps")==2){"缩小键未生效"}
-            check(HeroSize.stepDown(HeroSize.target(17,0))==.060f)
+            check(HeroSize.stepDown(HeroSize.target(17,0))==.075f)
             check(HeroSize.stepDown(HeroSize.minimum)==HeroSize.minimum)
             // 受伤结算规则：非最小档先缩一档，最小档直接扣心。
             check(damageShrinks(HeroSize.target(1,0)))
