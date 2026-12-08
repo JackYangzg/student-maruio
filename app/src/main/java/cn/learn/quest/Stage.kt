@@ -1,5 +1,7 @@
 package cn.learn.quest
 
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
@@ -160,14 +162,52 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
     }
 
+    // Match the dyed fabric to each power while retaining the painted folds and stitching.
+    private val clothColors = intArrayOf(
+        0xbc5045, 0xe36431, 0xe6ad39, 0x70ab46, 0xad5830, 0x996341,
+        0x69bdd5, 0x467bad, 0xdd9138, 0x425774, 0xb44143, 0x638cca,
+        0xab435a, 0xcf9943, 0x9b6948, 0x9292a5, 0x9982bd, 0x78bada,
+        0xa8b7c3, 0x8789aa
+    )
+    private var dressedPower = -2
+    private var dressedHero = hero
+    private var dressedWalk = walk
+
+    private fun dyeCloth(source: Bitmap, tint: Int): Bitmap {
+        val pixels = IntArray(source.width * source.height)
+        source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
+        for (i in pixels.indices) {
+            val pixel = pixels[i]
+            val green = Color.green(pixel)
+            val blue = Color.blue(pixel)
+            val teal = min(green, blue) - Color.red(pixel)
+            if (teal <= 0 || Color.alpha(pixel) == 0) continue
+            val blend = (teal / 16f).coerceAtMost(1f)
+            val light = green / 104f
+            fun dye(channel: Int, target: Int) =
+                (channel + blend * (target * light - channel)).toInt().coerceIn(0, 255)
+            pixels[i] = Color.argb(Color.alpha(pixel), dye(Color.red(pixel), Color.red(tint)),
+                dye(green, Color.green(tint)), dye(blue, Color.blue(tint)))
+        }
+        return Bitmap.createBitmap(pixels, source.width, source.height, Bitmap.Config.ARGB_8888)
+    }
+
     private fun drawHero(c: Canvas,w: Float,h: Float) {
         if(encounter.power==19 && !growthPending)return
         if(immunity>0f && (immunity*12).toInt()%2==1) return
+        if (dressedPower != encounter.power) {
+            val tint = clothColors.getOrNull(encounter.power)
+            dressedHero = tint?.let { dyeCloth(hero, it) } ?: hero
+            dressedWalk = tint?.let { dyeCloth(walk, it) } ?: walk
+            dressedPower = encounter.power
+        }
         val ground = h*scenery.ground
         val heroHeight = body*h*(if(encounter.power==17)1f+depth*.5f else 1f)
         val top = ground-(lift+if(encounter.power==17)depth*.2f else 0f)*h-heroHeight*(if(transform>0) .8f+.2f*kotlin.math.cos(transform*24f) else 1f)
         val xx = (x-camera)*w
-        val halfWidth = heroHeight*hero.width/hero.height*.5f*(if(encounter.power in 0..1)1.15f*.6f/1.1f else 1f)
+        val walking = abs(horizontalSpeed)>.015f && grounded
+        val aspect = if (walking) walk.width / (4f * walk.height) else hero.width.toFloat() / hero.height
+        val halfWidth = heroHeight * aspect * .5f
         paint.color = 0x502e301b
         c.drawOval(xx-halfWidth*.65f,ground-encounter.surface(x)*h-h*.009f,xx+halfWidth*.65f,ground-encounter.surface(x)*h+h*.01f,paint)
         paint.color = android.graphics.Color.WHITE
@@ -178,15 +218,31 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.scale(kotlin.math.cos(yaw*Math.PI/180).toFloat().coerceIn(-1f,1f),kotlin.math.cos(pitch*Math.PI/180).toFloat(),xx,top+heroHeight*.5f)
         }
         c.scale(facing.toFloat(),1f,xx,ground-lift*h)
-        if (abs(horizontalSpeed)>.015f && grounded) {
+        if (walking) {
             val frame = stride.toInt()%4
             val cell = walk.width/4
-            c.drawBitmap(walk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
-        } else c.drawBitmap(hero,null,bounds,paint)
+            c.drawBitmap(dressedWalk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
+        } else c.drawBitmap(dressedHero,null,bounds,paint)
+        if (encounter.power == 17) {
+            // Three swept feathers meet at one pin on the side of the hood.
+            c.save()
+            c.translate(bounds.left + bounds.width() * .40f, top + heroHeight * .24f)
+            c.scale(heroHeight, heroHeight)
+            c.rotate(32f)
+            for (feather in 0..2) {
+                paint.color = if (feather == 0) 0xff96b6c4.toInt() else 0xfff3edda.toInt()
+                c.drawOval(-.15f + feather * .018f, -.023f, .006f, .012f, paint)
+                c.rotate(16f)
+            }
+            paint.color = 0xffc69143.toInt()
+            c.drawCircle(0f, 0f, .018f, paint)
+            paint.color = Color.WHITE
+            c.restore()
+        }
         c.restore()
         for(copy in copies){
             val cx=(copy.x-camera)*w;val cy=ground-copy.feet*h
-            c.drawBitmap(hero,null,RectF(cx-halfWidth,cy-heroHeight,cx+halfWidth,cy),paint)
+            c.drawBitmap(dressedHero,null,RectF(cx-halfWidth,cy-heroHeight,cx+halfWidth,cy),paint)
         }
         if(statue>0f){paint.textSize=heroHeight;c.drawText("🗿",xx-halfWidth,ground-lift*h,paint)}
         if(encounter.power==2){
@@ -195,10 +251,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.drawOval(bounds,paint);paint.color=android.graphics.Color.WHITE
         }
         if(hovering && encounter.power==16){paint.color=0x6684dfff;c.drawOval(bounds,paint);paint.color=android.graphics.Color.WHITE}
-        if(encounter.power>=0){
-            paint.textSize=h*.05f
-            c.drawText(encounter.powerIcons[encounter.power],xx,top,paint)
-        }
+
     }
 
     private fun glide(c:Canvas,dt:Float) {
@@ -220,7 +273,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         c.drawText("🪂",lane*w,py,paint)
         val half=h*.05f
         bounds.set(lane*w-half,py-h*.024f,lane*w+half,py+h*.09f)
-        c.drawBitmap(hero,null,bounds,paint)
+        c.drawBitmap(dressedHero,null,bounds,paint)
         for(i in 1..6) {
             if(run.optBoolean("sky$i")) continue
             val px=(.5f+.28f*kotlin.math.sin(i*2f))*w
