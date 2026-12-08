@@ -725,7 +725,11 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         }
     }
     heldButton(control("↑","跳跃或向上",Gravity.BOTTOM or Gravity.RIGHT,78) { runner.jump() }){runner.upHeld=it}
-    if(feedback)heldButton(control("↓","俯冲、吸水或石像",Gravity.BOTTOM or Gravity.RIGHT,58){runner.down()}){runner.downHeld=it}
+    // ↓ 仅对四种能力有意义：披风俯冲、狸猫石像、大象吸水、飞行帽下降；未持有或丢失能力时隐藏按钮。
+    fun downUseful(power:Int)=power in listOf(4,5,15,17)
+    val downButton=if(feedback) control("↓","俯冲、吸水或石像",Gravity.BOTTOM or Gravity.RIGHT,58){runner.down()} else null
+    downButton?.let{heldButton(it){held->runner.downHeld=held}}
+    downButton?.visibility=if(downUseful(encounter.power))View.VISIBLE else View.GONE
     val nearHat=if(feedback)control("近","向近处飞行",Gravity.BOTTOM or Gravity.RIGHT,44){} else null
     val farHat=if(feedback)control("远","向远处飞行",Gravity.BOTTOM or Gravity.RIGHT,44){} else null
     val rollHat=if(feedback)control("⟳","飞行翻滚",Gravity.BOTTOM or Gravity.RIGHT,44){runner.bankHat()} else null
@@ -762,6 +766,8 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     runner.scrollObjects = { camera ->
         val hatVisibility=if(runner.flightHat())View.VISIBLE else View.GONE
         nearHat?.visibility=hatVisibility;farHat?.visibility=hatVisibility;rollHat?.visibility=hatVisibility
+        // 能力会中途拾取、到期或受伤丢失，↓ 的显示与否随每帧能力状态同步。
+        downButton?.visibility=if(downUseful(encounter.power))View.VISIBLE else View.GONE
         val near = runner.nearby
         near?.let { if (!feedback) encounter.deliver(it) }
         signs.forEachIndexed { i,sign ->
