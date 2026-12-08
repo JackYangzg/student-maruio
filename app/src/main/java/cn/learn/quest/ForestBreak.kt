@@ -92,7 +92,7 @@ internal fun Main.addForestBreak(world:FrameLayout,run:JSONObject,advance:()->Un
     }
     world.addView(balloon,FrameLayout.LayoutParams(dp(56),dp(60),Gravity.TOP or Gravity.RIGHT).apply {
         rightMargin=dp(24)
-        topMargin=dp(66)
+        topMargin=(dp(48)*controlPercent/100)+dp(18)
     })
     val drift=android.animation.ObjectAnimator.ofFloat(balloon,View.TRANSLATION_Y,0f,dp(5).toFloat()).apply {
         duration=1500

@@ -399,8 +399,10 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         addView(hud)
         if (!feedback && audio.isNotEmpty()) addView(speech.listeningButton(audio),dp(88),dp(48))
     }
+    val requestedScale=controlPercent/100f
+    val pauseSize=(dp(48)*requestedScale).toInt()
     world.addView(questionPanel,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.START).apply {
-        setMargins(dp(12),dp(8),dp(246),0)
+        setMargins(dp(12),dp(8),dp(198)+pauseSize,0)
     })
     stats.apply {
         setTextColor(0xffffeb96.toInt()); textSize=12f; setTypeface(Typeface.DEFAULT_BOLD)
@@ -408,8 +410,42 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         setPadding(dp(7),dp(5),dp(7),dp(5))
     }
     updateStats()
-    world.addView(stats,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.RIGHT).apply { setMargins(0,dp(8),dp(68),0) })
-    fun control(caption: String, description: String, gravity: Int, inset: Int, size: Int, click: () -> Unit): Button {
+    world.addView(stats,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.RIGHT).apply { setMargins(0,dp(8),pauseSize+dp(20),0) })
+    val footer=LinearLayout(this).apply {
+        orientation=LinearLayout.VERTICAL
+        gravity=Gravity.CENTER_HORIZONTAL
+    }
+    val choices=LinearLayout(this).apply { gravity=Gravity.CENTER }
+    footer.addView(choices)
+    val controls=object:FrameLayout(this) {
+        override fun onMeasure(widthSpec:Int,heightSpec:Int) {
+            val available=View.MeasureSpec.getSize(widthSpec)
+            val gap=dp(8)
+            val edge=dp(12)
+            val baseWidth=(0 until childCount).sumOf { getChildAt(it).tag as Int }
+            val scale=minOf(requestedScale,(available-2*edge-gap*(childCount-1)).coerceAtLeast(1).toFloat()/baseWidth.coerceAtLeast(1))
+            var left=edge
+            var right=edge
+            for (i in 0 until childCount) {
+                val child=getChildAt(i)
+                val lp=child.layoutParams as FrameLayout.LayoutParams
+                val size=((child.tag as Int)*scale).toInt().coerceAtLeast(1)
+                lp.width=size
+                lp.height=size
+                if ((lp.gravity and Gravity.HORIZONTAL_GRAVITY_MASK)==Gravity.LEFT) {
+                    lp.leftMargin=left
+                    left+=size+gap
+                } else {
+                    lp.rightMargin=right
+                    right+=size+gap
+                }
+            }
+            super.onMeasure(widthSpec,heightSpec)
+        }
+    }
+    footer.addView(controls,LinearLayout.LayoutParams(-1,-2))
+    world.addView(footer,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
+    fun control(caption: String, description: String, gravity: Int, size: Int, click: () -> Unit): Button {
         return Button(this).apply {
             text = caption; contentDescription = description
             setTextColor(android.graphics.Color.WHITE); setTypeface(Typeface.DEFAULT_BOLD)
@@ -424,15 +460,22 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                 android.content.res.ColorStateList.valueOf(0x6689ddd2),glass,null)
             stateListAnimator = null
             setOnClickListener { click() }
-            world.addView(this,FrameLayout.LayoutParams(dp(size),dp(size),gravity).apply {
-                setMargins(dp(inset),dp(8),dp(inset),dp(9))
-            })
+            setSingleLine()
+            setAutoSizeTextTypeUniformWithConfiguration(10,(size*.33f*requestedScale).toInt(),1,android.util.TypedValue.COMPLEX_UNIT_SP)
+            tag=dp(size)
+            if ((gravity and Gravity.VERTICAL_GRAVITY_MASK)==Gravity.BOTTOM) {
+                controls.addView(this,FrameLayout.LayoutParams(dp(size),dp(size),gravity).apply { bottomMargin=dp(9) })
+            } else {
+                world.addView(this,FrameLayout.LayoutParams(pauseSize,pauseSize,gravity).apply {
+                    rightMargin=dp(12); topMargin=dp(8)
+                })
+            }
         }
     }
     // 按住方向键才移动：按下开始跑，抬起或取消立即停下；轻点不触发自动前进。
     // 按住状态记录在 Activity 上，进入新关卡时恢复，保证过关瞬间的连贯。
     for (sign in listOf(-1,1)) {
-        val btn = control(if (sign<0) "◀" else "▶",if(sign<0) "向左移动" else "向右移动",Gravity.BOTTOM or Gravity.LEFT,if(sign<0) 12 else 94,72) { }
+        val btn = control(if (sign<0) "◀" else "▶",if(sign<0) "向左移动" else "向右移动",Gravity.BOTTOM or Gravity.LEFT,72) { }
         btn.setOnTouchListener { _,event ->
             when(event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> { heldDirection = sign; heldStamp = SystemClock.uptimeMillis(); runner.move(sign) }
@@ -446,13 +489,13 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     // 避免进关 1 秒后误判松手造成停顿。
     steer = runner::move
     if (heldDirection != 0) runner.move(heldDirection)
-    control("↑","跳跃",Gravity.BOTTOM or Gravity.RIGHT,12,78) { runner.jump() }
+    control("↑","跳跃",Gravity.BOTTOM or Gravity.RIGHT,78) { runner.jump() }
     fun submitLetter(i:Int,value:String) {
         runner.save()
         run.put("chosen",i).put("released",true)
         select(value)
     }
-    val action = control("✦","发射",Gravity.BOTTOM or Gravity.RIGHT,100,64) {
+    val action = control("✦","发射",Gravity.BOTTOM or Gravity.RIGHT,64) {
         val i = runner.nearby
         if (i == null || feedback) runner.fire()
         else if (encounter.delivery(i)>=1f) {
@@ -464,7 +507,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             } else submitLetter(i,options[i])
         }
     }
-    val confirm = if (multi && !feedback) control("提交","提交多选答案",Gravity.BOTTOM or Gravity.RIGHT,174,60) {
+    val confirm = if (multi && !feedback) control("提交","提交多选答案",Gravity.BOTTOM or Gravity.RIGHT,60) {
         val picks = options.indices.filter(::checked)
         if (picks.isNotEmpty()) submitLetter(picks.first(),picks.joinToString("、") { ('A'+it).toString() })
     } else null
@@ -490,12 +533,9 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             else -> "选这个"
         }
         if (action.text!=caption) { action.text=caption; action.contentDescription=caption }
-        action.textSize=if (caption.length>1) 15f else 22f
         confirm?.isEnabled=options.indices.any(::checked)
     }
-    control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,12,48) { pauseGame() }
-    val choices = LinearLayout(this).apply { gravity = Gravity.CENTER }
-    world.addView(choices,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM))
+    control("Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,48) { pauseGame() }
     fun finishMonkey(read:Boolean) {
         run.remove("animalInteraction")
         if(read) run.put("readingStory",true).put("storySource","monkey")

@@ -192,6 +192,16 @@ class Main : Activity() {
                     data.edit().putFloat("fontScale",choices[i]).commit(); parent()
                 }.show()
             }
+            button("操作按钮大小：${controlPercent}%") {
+                val sizes = listOf(100,120,140,160)
+                val names = sizes.map { if (it==120) "120%（默认）" else "$it%" }.toTypedArray()
+                AlertDialog.Builder(this).setTitle("操作按钮大小")
+                    .setSingleChoiceItems(names,sizes.indexOf(controlPercent)) { dialog,index ->
+                        data.edit().putInt("controlPercent",sizes[index]).apply()
+                        dialog.dismiss()
+                        parent()
+                    }.show()
+            }
             val voice = data.getBoolean("voice",false)
             button("离线语音：" + if (voice) "开" else "关") { data.edit().putBoolean("voice",!voice).commit(); parent() }
             label("每日闯关上限：" + data.getInt("limit",20) + " 分钟")
@@ -231,6 +241,7 @@ class Main : Activity() {
     val speech by lazy { Speech(this) }
     val budget by lazy { StudyClock(this) }
     /** 全局字号系数:家长中心可调,默认放大 50%。选项纸面、填空输入页与故事正文共用。 */
+    val controlPercent get() = data.getInt("controlPercent",120).coerceIn(100,160)
     val fontScale get() = data.getFloat("fontScale",1.5f)
     fun rest() {
         saveWorld?.invoke()
