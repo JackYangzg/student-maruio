@@ -194,6 +194,11 @@ class TrailInteractionChecks : Instrumentation() {
             controls.first{it.text=="⟳"}.performClick()
             activity.saveWorld?.invoke()
             check(run.has("heroHeight"))
+            controls.first{it.text=="缩小"}.performClick()
+            controls.first{it.text=="缩小"}.performClick()
+            check(run.optInt("shrinkSteps")==2){"缩小键未生效"}
+            check(HeroSize.stepDown(HeroSize.target(17,0))==.060f)
+            check(HeroSize.stepDown(HeroSize.minimum)==HeroSize.minimum)
             fun pressFeedback(b:android.widget.Button){
                 for(action in listOf(android.view.MotionEvent.ACTION_DOWN,android.view.MotionEvent.ACTION_CANCEL)){
                     val e=android.view.MotionEvent.obtain(0,0,action,8f,8f,0)

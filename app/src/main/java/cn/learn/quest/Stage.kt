@@ -124,8 +124,19 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
     private var lift = maxOf(encounter.surface(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
     private val fullBody get()=HeroSize.target(encounter.power,encounter.sizeTier)
+    private var shrinkSteps=encounter.run.optInt("shrinkSteps",0)
+    private val effectiveBody get():Float{
+        var height=fullBody
+        repeat(shrinkSteps){height=HeroSize.stepDown(height)}
+        return height
+    }
+    /** 家长/玩家可逐步缩小人物：每调用一次在十档身高中降一档，最小档封底。 */
+    fun shrink(){
+        if(effectiveBody<=HeroSize.minimum)return
+        shrinkSteps++;encounter.run.put("shrinkSteps",shrinkSteps)
+    }
     // 体型只由能力与成长档位决定：过通道不缩身，可行通道由地形生成保证（见 Terraces）。
-    private val body get()=if(growthPending)minOf(HeroSize.normal,fullBody) else fullBody
+    private val body get()=if(growthPending)minOf(HeroSize.normal,effectiveBody) else effectiveBody
     private fun radiusFor(h:Float)=h*aspect*.26f*(if(encounter.power in 0..1)1.15f*.6f/1.1f else 1f)
     private val radius get()=radiusFor(body)
 
@@ -636,9 +647,12 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
                 val size=((child.tag as Int)*scale).toInt().coerceAtLeast(1)
                 lp.width=size
                 lp.height=size
-                if ((lp.gravity and Gravity.HORIZONTAL_GRAVITY_MASK)==Gravity.LEFT) {
+                val horizontal=lp.gravity and Gravity.HORIZONTAL_GRAVITY_MASK
+                if (horizontal==Gravity.LEFT) {
                     lp.leftMargin=left
                     left+=size+gap
+                } else if (horizontal==Gravity.CENTER_HORIZONTAL){
+                    // 居中键（缩小）交给 FrameLayout 自身的 gravity 摆放，不参与两侧堆叠。
                 } else {
                     lp.rightMargin=right
                     right+=size+gap
@@ -713,6 +727,8 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val rollHat=if(feedback)control("⟳","飞行翻滚",Gravity.BOTTOM or Gravity.RIGHT,44){runner.bankHat()} else null
     nearHat?.let{heldButton(it){held->runner.depthControl(if(held)1 else 0)}}
     farHat?.let{heldButton(it){held->runner.depthControl(if(held)-1 else 0)}}
+    // 底部按钮栏正中的缩小键：轻点一次人物降一档体型，已在最小档则保持。
+    control("缩小","人物缩小一档",Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,56){runner.shrink()}
     var touchX=0f;var touchY=0f
     runner.heroLayer.setOnTouchListener{v,event->
         if(!runner.flightHat())false else {

@@ -19,4 +19,10 @@ internal object HeroSize {
             else->heights[intArrayOf(3,4,6)[tier]]
         }
     }
+
+    /** 在十档身高中下降一档，已在最小档则保持不变。 */
+    fun stepDown(h:Float):Float {
+        val i=heights.indexOfFirst{it>=h-.00001f}
+        return if(i<=0)heights.first() else heights[i-1]
+    }
 }
