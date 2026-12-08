@@ -465,14 +465,22 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 "slow" -> slow=.8f
                 "hurt" -> if(immunity<=0f && statue<=0f && !encounter.protected){
                     immunity=.75f
-                    if(encounter.power>=0 && encounter.power!=11){
-                        encounter.run.put("trailPower",if(encounter.power==1)0 else -1).put("powerSeconds",-1)
-                    }else {
-                    val mini=encounter.power==11
-                    if(mini)encounter.run.remove("trailPower")
-                    val hearts=encounter.run.optInt("hearts",3)-1
-                    encounter.run.put("hearts",if(hearts>0) hearts else 3)
-                    if(hearts<=0 || mini){x=start;lift=encounter.surface(x);velocity=0f}
+                    // 受伤结算：体型大于最小档先缩小一档（能力按原规则降级）；
+                    // 已是最小档则直接损失一颗心，心数耗尽回到本站起点。
+                    if(damageShrinks(effectiveBody)){
+                        shrinkSteps++;encounter.run.put("shrinkSteps",shrinkSteps)
+                        if(encounter.power>=0){
+                            encounter.run.put("trailPower",if(encounter.power==1)0 else -1).put("powerSeconds",-1)
+                        }
+                    } else {
+                        val mini=encounter.power==11
+                        if(mini)encounter.run.remove("trailPower")
+                        else if(encounter.power>=0){
+                            encounter.run.put("trailPower",if(encounter.power==1)0 else -1).put("powerSeconds",-1)
+                        }
+                        val hearts=encounter.run.optInt("hearts",3)-1
+                        encounter.run.put("hearts",if(hearts>0) hearts else 3)
+                        if(hearts<=0 || mini){x=start;lift=encounter.surface(x);velocity=0f}
                     }
                     app.gameAudio.play(R.raw.hazard_tone);save();onBonus()
                 }
@@ -543,6 +551,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         if (encounter.updateDrop(dt,x,lift,heroHeight/h) || copies.any{encounter.updateDrop(0f,it.x,it.feet,body)}){
             val previousBody=body
             onPickup()
+            // 领取站点奖励即恢复完整体型，给受伤掉档留一条回升路径。
+            if(shrinkSteps>0){shrinkSteps=0;encounter.run.put("shrinkSteps",0)}
             if(encounter.reward==12){encounter.run.remove("lostCopy");if(copies.size<4)copies.add(Copy(x-.06f*(copies.size+1),lift))}
             if(fullBody>previousBody && encounter.power==10)bricks.filter{it.overlaps(x,radius,aspect) && it.bottom in lift..lift+fullBody}.forEach(::breakBrick)
             if(fullBody>previousBody){growthPending=true;transform=.4f;immunity=.4f}
@@ -552,6 +562,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
 
     }
 }
+
+/** 受伤先掉档：体型仍大于最小档时返回 true（缩一档），已是最小档返回 false（直接损失一颗心）。 */
+internal fun damageShrinks(size:Float)=size>HeroSize.minimum+.00001f
 
 private fun face(color: Int, border: Int, app: Main) = GradientDrawable().apply {
     setColor(color); setStroke(app.dp(2),border); cornerRadius = app.dp(4).toFloat()

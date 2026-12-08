@@ -199,6 +199,10 @@ class TrailInteractionChecks : Instrumentation() {
             check(run.optInt("shrinkSteps")==2){"缩小键未生效"}
             check(HeroSize.stepDown(HeroSize.target(17,0))==.060f)
             check(HeroSize.stepDown(HeroSize.minimum)==HeroSize.minimum)
+            // 受伤结算规则：非最小档先缩一档，最小档直接扣心。
+            check(damageShrinks(HeroSize.target(1,0)))
+            check(damageShrinks(HeroSize.normal))
+            check(!damageShrinks(HeroSize.minimum))
             fun pressFeedback(b:android.widget.Button){
                 for(action in listOf(android.view.MotionEvent.ACTION_DOWN,android.view.MotionEvent.ACTION_CANCEL)){
                     val e=android.view.MotionEvent.obtain(0,0,action,8f,8f,0)
