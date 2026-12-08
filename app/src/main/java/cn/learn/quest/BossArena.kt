@@ -106,8 +106,11 @@ internal class BossArena(val state:JSONObject){
         if(chief==Chief.WHOMP && phase=="weak")p.add(Ledge(bx-76,bx+76,324f))
         return p
     }
+    var impactX=0f; private set
+    var impactY=0f; private set
     private fun damageBoss(){
         if(won || phase=="recover")return
+        impactX=partX;impactY=partY
         hits++;shake=.23f;say("命中弱点！")
         if(chief==Chief.GOOM && !won){launch("minion",-95f,0f,4f,16f);launch("minion",95f,0f,4f,16f)}
         if(!won){armor=1;cages=0;enter("recover",1.15f)}

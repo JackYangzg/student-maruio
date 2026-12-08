@@ -128,7 +128,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private val fullBody get()=HeroSize.target(encounter.power,encounter.sizeTier)
     private var shrinkSteps=encounter.run.optInt("shrinkSteps",0)
     private val effectiveBody get()=HeroSize.effective(encounter.power,encounter.sizeTier,shrinkSteps)
-    /** 家长/玩家可逐步缩小人物：每调用一次在十档身高中降一档，最小档封底。 */
+    /** 家长/玩家可逐步缩小人物：每调用一次在四档身高中降一档，最小档封底。 */
     fun shrink(){
         if(effectiveBody<=HeroSize.minimum)return
         shrinkSteps++;encounter.run.put("shrinkSteps",shrinkSteps)

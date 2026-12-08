@@ -57,12 +57,12 @@ class TrailInteractionChecks : Instrumentation() {
             checkContacts(canvas)
             checkRewardRules()
             val maximum=HeroSize.target(10,2)
-            check(HeroSize.target(11,0)==.05f)
+            check(HeroSize.target(11,0)==.10f)
             check(maximum==.25f)
             val ladder=generateSequence(maximum){ if(it>HeroSize.minimum) HeroSize.stepDown(it) else null }.toList()
             val ratio=ladder[0]/ladder[1]
             check(ladder.zipWithNext().all { (a,b) -> kotlin.math.abs(a/b-ratio)<.00001f })
-            check(ladder.size==10 && ladder[5]==HeroSize.normal)
+            check(ladder.size==4 && ladder[2]==HeroSize.normal)
             check(HeroSize.target(-1,0)==HeroSize.normal)
             check(HeroSize.corridor>=HeroSize.target(1,0))
             // 生成的分层平台必须给地面通道留足净高：人物全程不缩身也能走通。
@@ -201,7 +201,7 @@ class TrailInteractionChecks : Instrumentation() {
             check(run.has("heroHeight"))
             controls.first{it.text=="缩小"}.performClick()
             controls.first{it.text=="缩小"}.performClick()
-            check(run.optInt("shrinkSteps")==2){"缩小键未生效"}
+            check(run.optInt("shrinkSteps")==1){"缩小键未生效"}
             check(HeroSize.stepDown(HeroSize.target(17,0))==HeroSize.stepDown(HeroSize.normal))
             check(HeroSize.stepDown(HeroSize.minimum)==HeroSize.minimum)
             // 受伤结算规则：非最小档先缩一档，最小档直接扣心。
