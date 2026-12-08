@@ -20,15 +20,8 @@ internal fun Main.bossBattle(run:JSONObject){
     val hud=TextView(this).apply{
         setTextColor(Color.WHITE);setBackgroundColor(0xe3213042.toInt());textSize=15f;setPadding(dp(12),dp(5),dp(12),dp(5))
     }
-    val controls=LinearLayout(this).apply{gravity=Gravity.CENTER_VERTICAL;setPadding(dp(12),0,dp(12),dp(4))}
-    fun button(label:String,description:String,click:()->Unit):GamePadButton{
-        val b=GamePadButton(this).apply{
-            text=label;contentDescription=description;isAllCaps=false;minWidth=0;minimumWidth=0
-            setPadding(dp(6),0,dp(6),0);textSize=16f;setOnClickListener{click()}
-        }
-        controls.addView(b,LinearLayout.LayoutParams(dp(if(label.length==1)64 else 94),dp(54)))
-        return b
-    }
+    val controls=sceneControls()
+    val explorer=ExplorerArt(this).apply { equip(run.optInt("trailPower",-1)) }
     val painter=object:View(this){
         private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
         private val ground=0xff6b4f40.toInt()
@@ -144,7 +137,16 @@ internal fun Main.bossBattle(run:JSONObject){
                 text(c,icon,b.x,b.y+9,27f,color)
             }
             if(arena.chief==Chief.BOO && arena.light<=0)c.drawColor(0x60312750)
-            if(arena.shield<=0 || (now/95)%2==0L)text(c,"🧑‍🚀",arena.x,arena.y,49f)
+            if(arena.shield<=0 || (now/95)%2==0L){
+                val walking=arena.direction!=0 && arena.grounded
+                val heroHeight=49f
+                val halfWidth=heroHeight*explorer.aspect(walking)*.5f*(height/400f)/(width/1000f)
+                destination.set(arena.x-halfWidth,arena.y-heroHeight,arena.x+halfWidth,arena.y)
+                c.save()
+                c.scale(arena.facing.toFloat(),1f,arena.x,arena.y)
+                explorer.draw(c,destination,artPaint,walking,((now/100)%4).toInt())
+                c.restore()
+            }
             val cue=arena.actionText.ifEmpty{arena.cue}
             if(cue.isNotEmpty())text(c,cue,500f,59f,21f)
             c.restore()
@@ -157,18 +159,21 @@ internal fun Main.bossBattle(run:JSONObject){
     }
     world.addView(painter,FrameLayout.LayoutParams(-1,-1).apply{topMargin=dp(34);bottomMargin=dp(55)})
     for(d in listOf(-1,1)){
-        val b=button(if(d<0)"◀" else "▶",if(d<0)"左移" else "右移"){}
+        val b=sceneButton(world,controls,if(d<0)"◀" else "▶",if(d<0)"向左移动" else "向右移动",Gravity.BOTTOM or Gravity.LEFT,72){}
         b.setOnTouchListener{_,e->when(e.actionMasked){
             MotionEvent.ACTION_DOWN->arena.direction=d
             MotionEvent.ACTION_CANCEL,MotionEvent.ACTION_UP->if(arena.direction==d)arena.direction=0
         };true}
     }
-    controls.addView(View(this),LinearLayout.LayoutParams(0,1,1f))
-    button("↑","跳跃"){arena.jump()};button("攻击 / 机关","攻击、操作机关或抓取投掷"){arena.interact()}
-    world.addView(controls,FrameLayout.LayoutParams(-1,dp(56),Gravity.BOTTOM))
-    world.addView(hud,FrameLayout.LayoutParams(-1,-2,Gravity.TOP).apply{rightMargin=dp(66)})
-    val pause=Button(this).apply{text="Ⅱ";contentDescription="暂停首领战";setOnClickListener{pauseGame()}}
-    world.addView(pause,FrameLayout.LayoutParams(dp(64),dp(46),Gravity.TOP or Gravity.RIGHT))
+    val jump=sceneButton(world,controls,"↑","跳跃或向上",Gravity.BOTTOM or Gravity.RIGHT,78){arena.jump()}
+    jump.setOnTouchListener { v,e ->
+        if(e.actionMasked==MotionEvent.ACTION_DOWN)v.performClick()
+        true
+    }
+    sceneButton(world,controls,"✦","攻击、操作机关或抓取投掷",Gravity.BOTTOM or Gravity.RIGHT,64){arena.interact()}
+    world.addView(controls,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
+    world.addView(hud,FrameLayout.LayoutParams(-1,-2,Gravity.TOP).apply{rightMargin=dp(24)+(dp(48)*controlPercent/100)})
+    sceneButton(world,controls,"Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,48){pauseGame()}
     val retry=GamePadButton(this).apply{
         text="再次挑战　${arena.title}";visibility=View.GONE
         setOnClickListener{arena.retry();persist();visibility=View.GONE;controls.visibility=View.VISIBLE;painter.invalidate()}

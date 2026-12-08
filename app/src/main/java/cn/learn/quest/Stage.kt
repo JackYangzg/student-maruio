@@ -146,9 +146,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
     private var last = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val hero = (app.getDrawable(R.drawable.explorer) as android.graphics.drawable.BitmapDrawable).bitmap
+    private val explorer = ExplorerArt(app)
     private val bounds = RectF()
-    private val walk = (app.getDrawable(R.drawable.walk) as android.graphics.drawable.BitmapDrawable).bitmap
     private var stride = 0f
     private var horizontalSpeed = 0f
     private var facing = 1
@@ -162,51 +161,16 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
     }
 
-    // Match the dyed fabric to each power while retaining the painted folds and stitching.
-    private val clothColors = intArrayOf(
-        0xbc5045, 0xe36431, 0xe6ad39, 0x70ab46, 0xad5830, 0x996341,
-        0x69bdd5, 0x467bad, 0xdd9138, 0x425774, 0xb44143, 0x638cca,
-        0xab435a, 0xcf9943, 0x9b6948, 0x9292a5, 0x9982bd, 0x78bada,
-        0xa8b7c3, 0x8789aa
-    )
-    private var dressedPower = -2
-    private var dressedHero = hero
-    private var dressedWalk = walk
-
-    private fun dyeCloth(source: Bitmap, tint: Int): Bitmap {
-        val pixels = IntArray(source.width * source.height)
-        source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
-        for (i in pixels.indices) {
-            val pixel = pixels[i]
-            val green = Color.green(pixel)
-            val blue = Color.blue(pixel)
-            val teal = min(green, blue) - Color.red(pixel)
-            if (teal <= 0 || Color.alpha(pixel) == 0) continue
-            val blend = (teal / 16f).coerceAtMost(1f)
-            val light = green / 104f
-            fun dye(channel: Int, target: Int) =
-                (channel + blend * (target * light - channel)).toInt().coerceIn(0, 255)
-            pixels[i] = Color.argb(Color.alpha(pixel), dye(Color.red(pixel), Color.red(tint)),
-                dye(green, Color.green(tint)), dye(blue, Color.blue(tint)))
-        }
-        return Bitmap.createBitmap(pixels, source.width, source.height, Bitmap.Config.ARGB_8888)
-    }
-
     private fun drawHero(c: Canvas,w: Float,h: Float) {
         if(encounter.power==19 && !growthPending)return
         if(immunity>0f && (immunity*12).toInt()%2==1) return
-        if (dressedPower != encounter.power) {
-            val tint = clothColors.getOrNull(encounter.power)
-            dressedHero = tint?.let { dyeCloth(hero, it) } ?: hero
-            dressedWalk = tint?.let { dyeCloth(walk, it) } ?: walk
-            dressedPower = encounter.power
-        }
+        explorer.equip(encounter.power)
         val ground = h*scenery.ground
         val heroHeight = body*h*(if(encounter.power==17)1f+depth*.5f else 1f)
         val top = ground-(lift+if(encounter.power==17)depth*.2f else 0f)*h-heroHeight*(if(transform>0) .8f+.2f*kotlin.math.cos(transform*24f) else 1f)
         val xx = (x-camera)*w
         val walking = abs(horizontalSpeed)>.015f && grounded
-        val aspect = if (walking) walk.width / (4f * walk.height) else hero.width.toFloat() / hero.height
+        val aspect = explorer.aspect(walking)
         val halfWidth = heroHeight * aspect * .5f
         paint.color = 0x502e301b
         c.drawOval(xx-halfWidth*.65f,ground-encounter.surface(x)*h-h*.009f,xx+halfWidth*.65f,ground-encounter.surface(x)*h+h*.01f,paint)
@@ -218,31 +182,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.scale(kotlin.math.cos(yaw*Math.PI/180).toFloat().coerceIn(-1f,1f),kotlin.math.cos(pitch*Math.PI/180).toFloat(),xx,top+heroHeight*.5f)
         }
         c.scale(facing.toFloat(),1f,xx,ground-lift*h)
-        if (walking) {
-            val frame = stride.toInt()%4
-            val cell = walk.width/4
-            c.drawBitmap(dressedWalk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
-        } else c.drawBitmap(dressedHero,null,bounds,paint)
-        if (encounter.power == 17) {
-            // Three swept feathers meet at one pin on the side of the hood.
-            c.save()
-            c.translate(bounds.left + bounds.width() * .40f, top + heroHeight * .24f)
-            c.scale(heroHeight, heroHeight)
-            c.rotate(32f)
-            for (feather in 0..2) {
-                paint.color = if (feather == 0) 0xff96b6c4.toInt() else 0xfff3edda.toInt()
-                c.drawOval(-.15f + feather * .018f, -.023f, .006f, .012f, paint)
-                c.rotate(16f)
-            }
-            paint.color = 0xffc69143.toInt()
-            c.drawCircle(0f, 0f, .018f, paint)
-            paint.color = Color.WHITE
-            c.restore()
-        }
+        explorer.draw(c,bounds,paint,walking,stride.toInt()%4)
         c.restore()
         for(copy in copies){
             val cx=(copy.x-camera)*w;val cy=ground-copy.feet*h
-            c.drawBitmap(dressedHero,null,RectF(cx-halfWidth,cy-heroHeight,cx+halfWidth,cy),paint)
+            c.drawBitmap(explorer.dressedHero,null,RectF(cx-halfWidth,cy-heroHeight,cx+halfWidth,cy),paint)
         }
         if(statue>0f){paint.textSize=heroHeight;c.drawText("🗿",xx-halfWidth,ground-lift*h,paint)}
         if(encounter.power==2){
@@ -273,7 +217,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         c.drawText("🪂",lane*w,py,paint)
         val half=h*.05f
         bounds.set(lane*w-half,py-h*.024f,lane*w+half,py+h*.09f)
-        c.drawBitmap(dressedHero,null,bounds,paint)
+        c.drawBitmap(explorer.dressedHero,null,bounds,paint)
         for(i in 1..6) {
             if(run.optBoolean("sky$i")) continue
             val px=(.5f+.28f*kotlin.math.sin(i*2f))*w
@@ -696,66 +640,10 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     val choices=LinearLayout(this).apply { gravity=Gravity.CENTER }
     footer.addView(choices)
-    val controls=object:FrameLayout(this) {
-        override fun onMeasure(widthSpec:Int,heightSpec:Int) {
-            val available=View.MeasureSpec.getSize(widthSpec)
-            val gap=dp(8)
-            val visibleCount=(0 until childCount).count{getChildAt(it).visibility!=View.GONE}
-            val edge=dp(12)
-            val baseWidth=(0 until childCount).filter{getChildAt(it).visibility!=View.GONE}.sumOf { getChildAt(it).tag as Int }
-            val scale=minOf(requestedScale,(available-2*edge-gap*(visibleCount-1)).coerceAtLeast(1).toFloat()/baseWidth.coerceAtLeast(1))
-            var left=edge
-            var right=edge
-            for (i in 0 until childCount) {
-                val child=getChildAt(i)
-                if(child.visibility==View.GONE)continue
-                val lp=child.layoutParams as FrameLayout.LayoutParams
-                val size=((child.tag as Int)*scale).toInt().coerceAtLeast(1)
-                lp.width=size
-                lp.height=size
-                val horizontal=lp.gravity and Gravity.HORIZONTAL_GRAVITY_MASK
-                if (horizontal==Gravity.LEFT) {
-                    lp.leftMargin=left
-                    left+=size+gap
-                } else if (horizontal==Gravity.CENTER_HORIZONTAL){
-                    // 居中键（缩小）交给 FrameLayout 自身的 gravity 摆放，不参与两侧堆叠。
-                } else {
-                    lp.rightMargin=right
-                    right+=size+gap
-                }
-            }
-            super.onMeasure(widthSpec,heightSpec)
-        }
-    }
+    val controls=sceneControls()
     footer.addView(controls,LinearLayout.LayoutParams(-1,-2))
     world.addView(footer,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
-    fun control(caption: String, description: String, gravity: Int, size: Int, click: () -> Unit): Button {
-        return GamePadButton(this).apply {
-            text = caption; contentDescription = description
-            setTextColor(android.graphics.Color.WHITE); setTypeface(Typeface.DEFAULT_BOLD)
-            textSize = if (size >= 60) 23f else 17f
-            minWidth = 0; minimumWidth = 0; setPadding(0,0,0,0)
-            setShadowLayer(dp(2).toFloat(),0f,1f,0xbb152d35.toInt())
-            val glass = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(0x78182939); setStroke(dp(2),0xafffffff.toInt())
-            }
-            background = android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(0x6689ddd2),glass,null)
-            stateListAnimator = null
-            setOnClickListener { click() }
-            setSingleLine()
-            setAutoSizeTextTypeUniformWithConfiguration(10,(size*.33f*requestedScale).toInt(),1,android.util.TypedValue.COMPLEX_UNIT_SP)
-            tag=dp(size)
-            if ((gravity and Gravity.VERTICAL_GRAVITY_MASK)==Gravity.BOTTOM) {
-                controls.addView(this,FrameLayout.LayoutParams(dp(size),dp(size),gravity).apply { bottomMargin=dp(9) })
-            } else {
-                world.addView(this,FrameLayout.LayoutParams(pauseSize,pauseSize,gravity).apply {
-                    rightMargin=dp(12); topMargin=dp(8)
-                })
-            }
-        }
-    }
+    fun control(caption: String, description: String, gravity: Int, size: Int, click: () -> Unit): Button = sceneButton(world,controls,caption,description,gravity,size,click)
     // 按住方向键才移动：按下开始跑，抬起或取消立即停下；轻点不触发自动前进。
     // 按住状态记录在 Activity 上，进入新关卡时恢复，保证过关瞬间的连贯。
     for (sign in listOf(-1,1)) {
