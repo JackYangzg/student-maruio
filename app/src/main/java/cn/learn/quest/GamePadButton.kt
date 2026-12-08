@@ -22,11 +22,11 @@ internal class GamePadButton(context:Context):Button(context){
         isPressed=down
     }
     override fun dispatchTouchEvent(event:MotionEvent):Boolean{
-        when(event.actionMasked){
-            MotionEvent.ACTION_DOWN->pressVisual(true)
-            MotionEvent.ACTION_UP,MotionEvent.ACTION_CANCEL->pressVisual(false)
-        }
-        return super.dispatchTouchEvent(event)
+        if(event.actionMasked==MotionEvent.ACTION_DOWN)pressVisual(true)
+        // Button checks its pressed state on ACTION_UP before it dispatches the click.
+        val handled=super.dispatchTouchEvent(event)
+        if(event.actionMasked==MotionEvent.ACTION_UP || event.actionMasked==MotionEvent.ACTION_CANCEL)pressVisual(false)
+        return handled
     }
     override fun onWindowFocusChanged(hasWindowFocus:Boolean){super.onWindowFocusChanged(hasWindowFocus);if(!hasWindowFocus)pressVisual(false)}
 }

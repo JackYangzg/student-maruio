@@ -112,6 +112,32 @@ class TrailInteractionChecks : Instrumentation() {
             .put("layoutSeed",123).put("correct",true).put("clearing0",0).put("trailPower",17)
         val drawn=java.util.concurrent.CountDownLatch(1)
         try {
+        check(activity.controlPercent==100)
+        val fill=JSONObject(run.toString()).put("key","letter-test").put("score",0).put("review",false)
+            .put("worldX",.48).put("mailOpen",JSONObject().put("0",true))
+            .put("questions",org.json.JSONArray().put(JSONObject().put("id","sample").put("type","填空")
+                .put("prompt","一加一等于几？").put("answer","2")))
+        fill.remove("correct")
+        val ready=java.util.concurrent.CountDownLatch(1)
+        runOnMainSync {
+            activity.data.edit().putString("run",fill.toString()).commit()
+            activity.play()
+            activity.window.decorView.viewTreeObserver.addOnDrawListener{ready.countDown()}
+        }
+        check(ready.await(5,java.util.concurrent.TimeUnit.SECONDS))
+        val tapped=java.util.concurrent.CountDownLatch(1)
+        runOnMainSync{
+            val root=activity.window.decorView
+            val buttons=ArrayList<android.view.View>()
+            root.findViewsWithText(buttons,"回信",android.view.View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION)
+            val reply=buttons.filterIsInstance<GamePadButton>().single()
+            for(action in listOf(android.view.MotionEvent.ACTION_DOWN,android.view.MotionEvent.ACTION_UP)){
+                val event=android.view.MotionEvent.obtain(0,0,action,reply.width*.5f,reply.height*.5f,0)
+                reply.dispatchTouchEvent(event);event.recycle()
+            }
+            root.post{if(activity.page=="writing")tapped.countDown()}
+        }
+        check(tapped.await(5,java.util.concurrent.TimeUnit.SECONDS)){"轻点回信没有打开填空页"}
         runOnMainSync {
             activity.stage("第 1 站","向右前进",listOf("A"),123,0,.45f,{},run,{},true,"",{},{})
             activity.window.decorView.viewTreeObserver.addOnDrawListener {drawn.countDown()}
