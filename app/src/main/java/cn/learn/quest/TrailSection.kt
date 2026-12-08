@@ -106,7 +106,7 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                 paint.color=0xffe8b96f.toInt()
                 for(i in 0..3){c.drawRoundRect(px,py-h*.01f,px+h*.09f,py+h*.014f,4f,4f,paint);c.rotate(90f,px,py)};c.restore()}
             3->{icon("🪵",center+.15f,floor,.14f);if(unlocked)for(i in 0..3)icon("✨",center+i*.04f,floor+.19f+.015f*sin(time+i),.04f)}
-            4->{icon("🌊",center,floor,.10f);for(i in 0..2){val dive=celebration-i*.16f;if(dive !in .22f.. .68f)icon("🐥",center+.08f+i*.042f,floor+.012f*sin(time*2+i),.044f) else icon("🫧",center+.08f+i*.042f,floor,.035f)}}
+            4->{icon("🌊",center,floor,.10f);for(i in 0..2){val dive=celebration-i*.16f;if(dive !in .22f.. .68f)icon("💧",center+.08f+i*.042f,floor+.012f*sin(time*2+i),.044f) else icon("🫧",center+.08f+i*.042f,floor,.035f)}}
             5->icon("🎵",center+.16f,floor+.16f+.02f*sin(time*3),.07f)
         }
         if(hasPlatform){val px=(platform(time)-camera)*w;paint.color=0xff87572f.toInt()

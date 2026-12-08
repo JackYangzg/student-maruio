@@ -6,6 +6,7 @@ android {
         applicationId = "cn.learn.quest"
         minSdk = 26
         targetSdk = 35
+        testInstrumentationRunner = "cn.learn.quest.TrailInteractionChecks"
         versionCode = 3
         versionName = "0.3"
         // 故事生成的 DeepSeek 密钥在构建时从仓库根目录的 .env.local 注入进 APK，

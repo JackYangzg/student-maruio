@@ -2,26 +2,28 @@ package cn.learn.quest
 
 import android.content.Context
 import android.graphics.*
-import android.graphics.drawable.BitmapDrawable
 import org.json.JSONObject
 import kotlin.math.*
 
 internal class ForestEncounter(context: Context, val centers: List<Float>, val run: JSONObject, val terrain: Terraces) {
     private val station = run.optInt("index")
-    private val atlas = (context.getDrawable(R.drawable.forest_items) as BitmapDrawable).bitmap
-    private val gold = (context.getDrawable(R.drawable.ingot) as BitmapDrawable).bitmap
-    private val src = Rect()
-    private val dest = RectF()
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private var time = run.optDouble("patrolTime",0.0).toFloat()
     fun savePatrol() { run.put("patrolTime",time.toDouble()) }
     private var cooldown = 0f
-    private data class Shot(var x: Float,var y: Float,val dir: Int,var vy: Float,var life: Float = 1.15f)
+    private data class Shot(var x: Float,var y: Float,var dir: Int,var vy: Float,var kind:String,var life: Float = 3f,var returning:Boolean=false)
     private val shots = mutableListOf<Shot>()
+    private val freeShots=ArrayDeque<Shot>()
+    var blocksShot:(Float,Float)->Boolean={_,_->false}
     val answered get() = run.has("correct")
     val fill get() = run.optBoolean("fillStation")
     val sizeTier get() = run.optInt("sizeTier",if(run.optBoolean("grown")) 2 else 0)
-    fun surface(x:Float) = terrain.height(x)
+    fun surface(x:Float):Float {
+        val top=terrain.height(x)
+        if(answered && chasm && abs(x-waterX) in .022f.. .12f)return -.95f
+        if(!answered || !inWater(x) || reward !in listOf(6,9,15,18))return top
+        return top-.105f*((.12f-abs(x-waterX))/.065f).coerceIn(0f,1f)
+    }
     val gunX get() = run.optInt("index")*Terraces.LENGTH+.27f
     fun takeGun(x: Float,y: Float): Boolean {
         if(run.optBoolean("gun") || abs(x-gunX)>.045f || y>.13f) return false
@@ -31,17 +33,42 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     val selected get() = run.optInt("chosen",0).coerceIn(centers.indices)
     fun blockBottom(i: Int) = surface(centers[i])+.24f
     fun fire(x: Float,y: Float,dir: Int): Boolean {
-        if (!run.optBoolean("gun") || !run.optBoolean("correct") || cooldown>0f) return false
-        // 出膛带初速上抛，随后受重力下坠成抛物线：站得越高，落点越远。
-        shots.add(Shot(x,y+.075f,dir,.7f))
-        cooldown = if (run.optBoolean("flower")) .15f else .38f
+        if (!answered || cooldown>0f) return false
+        val kind=when(power){
+            1->"fire";6,9->"ice";7->"boomerang";16->"bubble";5->"tail";13,14->"claw"
+            15->if(run.optInt("waterCharges")>0)"water" else "trunk"
+            else->if(run.optBoolean("gun"))"spark" else return false
+        }
+        if(shots.count{it.kind==kind}>=if(kind=="boomerang")1 else 2)return false
+        if(kind=="water")run.put("waterCharges",run.optInt("waterCharges")-1)
+        val shot=freeShots.removeFirstOrNull() ?: Shot(x,y,dir,0f,kind)
+        shot.x=x;shot.y=y+.055f;shot.dir=dir;shot.vy=.55f;shot.kind=kind;shot.returning=false
+        shot.life=if(kind in listOf("tail","claw","trunk")) .15f else 3f
+        shots.add(shot)
+        cooldown=if(kind=="fire").15f else .3f
         return true
     }
-    fun hitEnemy(x:Float,feet:Float):Boolean {
-        val index=shots.indexOfFirst { abs(it.x-x)<.045f && it.y in feet..feet+.14f }
-        if(index<0) return false
-        shots.removeAt(index)
-        return true
+    fun impact(x:Float,feet:Float,reflectFire:Boolean=false):String? {
+        val index=shots.indexOfFirst { abs(it.x-x)<(if(it.kind=="trunk").095f else if(it.kind=="tail").065f else .045f) && it.y in feet-.015f..feet+.14f }
+        if(index<0)return null
+        val shot=shots[index]
+        if(reflectFire && shot.kind=="fire"){shot.dir=-shot.dir;shot.x=x+shot.dir*.055f;shot.vy=.50f;return null}
+        if(shot.kind!="boomerang")freeShots.add(shots.removeAt(index))
+        return shot.kind
+    }
+    fun hitEnemy(x:Float,feet:Float)=impact(x,feet)!=null
+    var targetX=0f
+    var targetY=0f
+    var iceTime=0f
+    val waterX get()=station*Terraces.LENGTH+2.04f
+    val chasm get()=reward in listOf(4,5,8,14,16,17)
+    fun inWater(x:Float)=abs(x-waterX)<.12f
+    var wet=run.optBoolean("wet$station")
+    var lit=run.optBoolean("lit$station")
+    private var wheel=0f
+    fun changeMechanism(water:Boolean){
+        if(water){wet=true;lit=false;run.put("wet$station",true).put("lit$station",false)}
+        else {lit=true;run.put("lit$station",true)}
     }
     private val deliveryStart = FloatArray(centers.size) { Float.NaN }
     private val couriers = listOf(R.drawable.courier_bunny,R.drawable.courier_fox,R.drawable.courier_bear)
@@ -62,32 +89,88 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     }
     fun advance(dt:Float) {
         val remaining=run.optDouble("powerSeconds",-1.0)
-        if(remaining>0){run.put("powerSeconds",remaining-dt);if(remaining<=dt)run.remove("trailPower")}
+        if(remaining>0){run.put("powerSeconds",remaining-dt);if(remaining<=dt && power in 17..19){hatAt=waterX+.35f;hatKind=power;run.put("hatAt",hatAt.toDouble()).put("hatKind",hatKind)}
+            if(remaining<=dt)run.put("trailPower",run.optInt("previousTrailPower",-1).takeUnless {it in listOf(2,10,17,18,19)} ?: -1)}
+        if(wet)wheel=(wheel+dt*130)%360
         time+=dt
         cooldown=(cooldown-dt).coerceAtLeast(0f)
-        for (shot in shots) { shot.x+=shot.dir*dt*.9f; shot.vy-=3.7f*dt; shot.y+=shot.vy*dt; shot.life-=dt }
-        shots.removeAll { it.life<=0 || it.y<terrain.height(it.x) }
+        iceTime=(iceTime-dt).coerceAtLeast(0f)
+        val iterator=shots.iterator()
+        while(iterator.hasNext()){
+            val shot=iterator.next()
+            shot.life-=dt
+            val px=shot.x
+            when(shot.kind){
+                "boomerang"->{
+                    if(shot.life<2.52f)shot.returning=true
+                    if(shot.returning){
+                        shot.x+=(targetX-shot.x).coerceIn(-dt,dt)
+                        shot.y+=(targetY+.05f-shot.y)*minOf(1f,7*dt)
+                        if(abs(targetX-shot.x)<.025f && abs(targetY+.05f-shot.y)<.05f)shot.life=0f
+                    }else shot.x+=shot.dir*dt*(.4f+3f-shot.life)
+                }
+                "bubble"->{shot.x+=shot.dir*dt*(.24f+.09f*sin(shot.life*8));shot.y+=dt*.065f}
+                "tail","claw","trunk"->{shot.x=targetX+shot.dir*.045f;shot.y=targetY+.055f}
+                else->{
+                    shot.x+=shot.dir*dt*.76f;shot.vy-=3.7f*dt;shot.y+=shot.vy*dt
+                    val floor=if(shot.kind=="ice" && inWater(shot.x))0f else surface(shot.x)
+                    if(floor>terrain.height(px)+.01f && shot.y<floor)shot.life=0f
+                    if(shot.y<=floor){
+                        if(shot.kind in listOf("ice","fire")){shot.y=floor+.002f;shot.vy=-.6f*shot.vy}
+                        else shot.life=0f
+                        if(shot.kind=="ice" && inWater(shot.x))iceTime=3f
+                    }
+                    if(abs(shot.x-waterX-.18f)<.05f){
+                        if(shot.kind=="water")changeMechanism(true)
+                        if(shot.kind=="fire")changeMechanism(false)
+                    }
+                }
+            }
+            if(shot.kind in listOf("ice","fire","spark") && blocksShot(shot.x,shot.y))shot.life=0f
+            if(shot.life<=0f){iterator.remove();freeShots.add(shot)}
+        }
     }
 
     private val age get() = run.optDouble("dropAge",0.0).toFloat()
-    private fun dropX() = centers[selected]+.065f*sin(age*1.9f)
+    private fun dropX() = (if(reward==3) greenX else centers[selected])+.065f*sin(age*1.9f)
+    val greenX get()=station*Terraces.LENGTH+1.46f
     private fun dropY(): Float {
         val t = age
         val floor = surface(dropX())
         return max(floor,blockBottom(selected)+.095f+.5f*t-1.05f*t*t)
     }
-    val kind get() = if(run.optBoolean("correct")) {
-        2+kotlin.random.Random(run.getInt("layoutSeed") xor (station*4789)).nextInt(2)
-    } else if(run.optInt("index")%2==0) 4 else 5
 
     val powerNames = "超级蘑菇 火焰花 无敌星 绿蘑菇 披风 狸猫装 冰之花 回旋镖花 螺旋桨蘑菇 企鹅装 巨型蘑菇 迷你蘑菇 双樱桃 超级铃铛 超级橡果 大象果 泡泡花 飞行帽 金属帽 隐身帽".split(" ")
+    val powerHints=listOf("跳起顶碎砖块","按火球键发射","冲刺碰敌，闪烁加快时即将结束","增加一颗心","助跑起跳，按住上键飞行、下键俯冲","甩尾攻击，空中按住跳缓降，下键化为石像",
+        "投冰球冻住敌人，推冰块或踩上去","投出后绕到敌人另一侧，让回旋镖飞回来","空中再按跳跃上升","冰面可急停，水中按上键游泳","走过砖块和管道即可撞碎","从绿色管道底部穿过",
+        "左右和跳跃同时控制分身，一起踩下两个踏板","贴墙按上键攀爬，空中扑抓","按住跳滑翔，贴墙再跳可蹬开","水中按下键吸水，再喷水浇灌","发射泡泡困敌，空中再跳自浮",
+        "上下左右和远近控制飞行，拖动调整朝向，⟳ 翻滚","沿水底前进，可抵挡伤害","直接穿过紫色屏障")
     val powerIcons = "🍄 🌻 ⭐ 🍄 🪶 🍃 ❄️ 🪃 🚁 🐧 🍄 🍄 🍒 🔔 🌰 🐘 🫧 🪽 🪖 🎩".split(" ")
     val reward = kotlin.random.Random(run.getInt("layoutSeed") xor (station*4789)).nextInt(powerNames.size)
+    val gateX get()=station*Terraces.LENGTH+2.54f
+    val gatePresent get()=answered && reward in listOf(10,11,19) && !run.optBoolean("gateOpen$station")
+    fun passGate(at:Float,feet:Float,radius:Float):Boolean {
+        if(!gatePresent || abs(at-gateX)>.037f+radius || feet>=surface(gateX)+.16f)return true
+        if(power==19 || power==11 && feet<surface(gateX)+.04f)return true
+        if(power==10){
+            run.put("gateOpen$station",true);return true
+        }
+        return false
+    }
+    private var hatAt=run.optDouble("hatAt",Double.NaN).toFloat()
+    private var hatKind=run.optInt("hatKind",-1)
+    fun recoverHat(at:Float,feet:Float):Boolean{
+        if(!hatAt.isFinite() || abs(at-hatAt)>.04f || feet>surface(at)+.10f)return false
+        grant(hatKind);hatAt=Float.NaN;run.remove("hatAt");return true
+    }
     val power get()=run.optInt("trailPower",-1)
     val protected get()=power in listOf(2,10,18)
-    fun claimPower(){
+    fun claimPower()=grant(reward)
+    private fun grant(reward:Int){
         if(reward==3)run.put("hearts",run.optInt("hearts",3)+1)
         else {
+            if(reward==0 && power>=0 && power!=11)return
+            run.put("previousTrailPower",power)
             run.put("trailPower",reward)
             run.put("powerSeconds",if(reward in listOf(2,10,17,18,19))9.0 else -1.0)
             run.put("flower",reward==1)
@@ -96,21 +179,11 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     }
 
     fun updateDrop(dt: Float,x: Float,y: Float,body: Float): Boolean {
-        if (!run.optBoolean("correct") || run.optBoolean("collected")) return false
+        if (!run.optBoolean("correct") || run.optBoolean("collected") || reward==3 && !run.optBoolean("greenBrick$station")) return false
         run.put("dropAge",(age+dt).toDouble())
         return age>.25f && abs(dropX()-x)<.046f && y<dropY()+.083f && y+body>dropY()
     }
 
-    private fun sprite(c: Canvas,i: Int,x: Float,feet: Float,size: Float,flip: Boolean=false) {
-        val cell = atlas.width/3
-        src.set(i%3*cell,i/3*cell,(i%3+1)*cell,(i/3+1)*cell)
-        dest.set(x-size/2,feet-size,x+size/2,feet)
-        c.save()
-        if(flip) c.scale(-1f,1f,x,feet)
-        ink.color=Color.WHITE
-        c.drawBitmap(atlas,src,dest,ink)
-        c.restore()
-    }
     fun draw(c: Canvas,camera: Float,w: Float,h: Float,ground: Float) {
         fun sx(x:Float)=(x-camera)*w
         if(!answered) for (i in centers.indices) {
@@ -126,11 +199,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             pet.setBounds((-size*.39f).toInt(),-size.toInt(),(size*.39f).toInt(),0)
             pet.draw(c)
             c.restore()
-            if (answered && i==selected) {
-                ink.color=Color.WHITE
-                ink.textSize=h*.065f
-                c.drawText(if (run.optBoolean("correct")) "🌟" else "💬",px,foot-size,ink)
-            }
+
         }
         if (!run.optBoolean("gun")) {
             val gx=sx(gunX); val gy=ground-h*.04f
@@ -140,12 +209,35 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             ink.color=0xff61e6ff.toInt()
             c.drawCircle(gx+h*.03f,gy,h*.011f,ink)
         }
+        if(answered && chasm){
+            ink.color=0xff344954.toInt();c.drawRect(sx(waterX-.12f),ground,sx(waterX-.022f),h,ink)
+            c.drawRect(sx(waterX+.022f),ground,sx(waterX+.12f),h,ink)
+        }
+        if(answered && reward==18){
+            ink.color=0xffe1f4ff.toInt();ink.textSize=h*.065f
+            for(i in 0..3)c.drawText("≋",sx(waterX-.15f+i*.08f-(time*.08f)%.08f),ground-h*.11f,ink)
+        }
+        if(gatePresent){
+            val foot=ground-surface(gateX)*h
+            ink.color=if(reward==19)0x889381cd.toInt() else 0xff419850.toInt()
+            c.drawRect(sx(gateX-.037f),foot-.16f*h,sx(gateX+.037f),foot-(if(reward==11).043f else 0f)*h,ink)
+        }
+        if(hatAt.isFinite()){ink.color=Color.WHITE;ink.textSize=h*.085f;c.drawText(powerIcons[hatKind],sx(hatAt),ground-surface(hatAt)*h,ink)}
+        if(answered && reward in listOf(1,6,9,15,18)){
+            ink.color=if(iceTime>0)0xffbaf3ff.toInt() else 0xff58aaca.toInt()
+            c.drawRoundRect(sx(waterX-.12f),ground-h*.018f,sx(waterX+.12f),ground+h*.11f,h*.012f,h*.012f,ink)
+            ink.color=Color.WHITE;ink.textSize=h*.07f
+            c.drawText(if(wet)"🌻" else if(lit || reward==15)"🔥" else "🌱",sx(waterX+.18f),ground,ink)
+            if(reward==15){val center=sx(waterX+.23f);c.save();c.rotate(wheel,center,ground-.025f*h);c.drawText("☸",center-.025f*h,ground,ink);c.restore()}
+        }
         for (shot in shots) {
             val px = sx(shot.x);val py = ground-shot.y*h
+            val icon=when(shot.kind){"fire"->"🔥";"ice"->"❄";"boomerang"->"🪃";"water"->"💧";"bubble"->"🫧";"spark"->"";else->"💥"}
+            if(icon.isNotEmpty()){ink.color=Color.WHITE;ink.textSize=h*.055f;c.drawText(icon,px,py,ink);continue}
             ink.color=0x9070e7ff.toInt();c.drawCircle(px,py,h*.023f,ink)
             ink.color=0xffffed9a.toInt();c.drawCircle(px,py,h*.013f,ink)
         }
-        if (run.optBoolean("correct") && !run.optBoolean("collected"))
+        if (run.optBoolean("correct") && !run.optBoolean("collected") && (reward!=3 || run.optBoolean("greenBrick$station")))
             { ink.textSize=h*.09f; c.drawText(powerIcons[reward],sx(dropX())-h*.045f,ground-dropY()*h,ink) }
     }
 }

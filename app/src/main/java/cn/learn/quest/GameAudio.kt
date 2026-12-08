@@ -15,6 +15,14 @@ internal class GameAudio(context: Context) {
         isLooping = true
         setVolume(.32f,.32f)
     }
+    private val starTheme=MediaPlayer.create(context,R.raw.star_theme)?.apply {isLooping=true;setVolume(.32f,.32f)}
+    private var starActive=false
+    private var musicEnabled=false
+    fun star(active:Boolean){
+        if(active==starActive)return
+        starActive=active
+        configure(musicEnabled,effects)
+    }
     private var effects = false
 
     init {
@@ -25,7 +33,11 @@ internal class GameAudio(context: Context) {
 
     fun configure(music: Boolean, sounds: Boolean) {
         effects = sounds
-        if (music) theme?.start() else if (theme?.isPlaying==true) theme.pause()
+        musicEnabled=music
+        val current=if(starActive)starTheme else theme
+        val previous=if(starActive)theme else starTheme
+        if(previous?.isPlaying==true)previous.pause()
+        if(music)current?.start() else if(current?.isPlaying==true)current.pause()
         if (!sounds) pool.autoPause()
     }
 
@@ -34,5 +46,5 @@ internal class GameAudio(context: Context) {
         if (effects && id in ready) pool.play(id,.65f,.65f,1,0,1f)
     }
 
-    fun release() { theme?.release(); pool.release() }
+    fun release() { starTheme?.release(); theme?.release(); pool.release() }
 }
