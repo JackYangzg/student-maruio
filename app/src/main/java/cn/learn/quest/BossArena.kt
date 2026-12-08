@@ -263,7 +263,7 @@ internal class BossArena(val state:JSONObject){
         if(actionTime<=0)actionText=""
         val old=y
         x=(x+direction*dt*244).coerceIn(12f,988f);if(direction!=0)facing=direction
-        vy+=1050*dt;val next=y+vy*dt
+        val next=y+vy*dt+.5f*1050f*dt*dt;vy+=1050*dt
         updateChief(dt)
         if(!stomp(old,next)){
             val land=ledges().filter{x in it.left-8..it.right+8 && vy>=0 && old<=it.y+3 && next>=it.y-1}.minByOrNull{it.y}

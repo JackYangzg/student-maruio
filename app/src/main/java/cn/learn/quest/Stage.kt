@@ -322,7 +322,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             if(encounter.power==9 && encounter.inWater(x) && upHeld && lift<.04f)velocity=.4f
             if(encounter.power==17)velocity=when{upHeld->.68f;downHeld->-.68f;else->0f}
             if(encounter.power in listOf(5,14) && upHeld && velocity<0)velocity=maxOf(velocity,-.16f)
-            lift = (lift + velocity*dt).coerceAtLeast(encounter.surface(x))
+            val gravity=when(encounter.power){17->0f;5->if(upHeld && velocity<=0f).15f else 1f;else->jumpGravity}
+            lift = (lift + velocity*dt - .5f*3.7f*gravity*dt*dt).coerceAtLeast(encounter.surface(x))
             if (velocity<0f) {
                 if((flying && downHeld || statue>0f) && velocity< -1.2f){monsters.crush(x,lift,.13f);bricks.filter{it.overlaps(x,radius,aspect)&&before>=it.top && lift<=it.top}.forEach(::breakBrick)}
                 val support=monsters.support(x) ?: if(encounter.iceTime>0 && encounter.inWater(x)).024f else -2f
@@ -352,7 +353,6 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                     } else app.gameAudio.play(R.raw.toy_flutter)
                 }
             }
-            val gravity=when(encounter.power){17->0f;5->if(upHeld && velocity<=0f).15f else 1f;else->jumpGravity}
             velocity = if (grounded) 0f else velocity-3.7f*dt*gravity
         }
         // 变大前先确认头顶有净空：避免在低矮通道里长成大体型后被卡住。
@@ -376,7 +376,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 if(encounter.surface(next)<=copy.feet+.002f && bricks.none{it.overlaps(next,radius,aspect) && it.bottom<copy.feet+body && it.top>copy.feet})copy.x=next
                 val old=copy.feet
                 copy.vy-=3.7f*dt
-                copy.feet=maxOf(encounter.surface(copy.x),encounter.terrain.landing(copy.x,radius,old,old+copy.vy*dt))
+                copy.feet=maxOf(encounter.surface(copy.x),encounter.terrain.landing(copy.x,radius,old,old+copy.vy*dt+.5f*3.7f*dt*dt))
                 for(b in bricks)if(b.overlaps(copy.x,radius,aspect)){
                     if(copy.vy>0 && old+body<=b.bottom && copy.feet+body>=b.bottom){b.recoil(facing);copy.vy=0f;copy.feet=b.bottom-body}
                     if(old>=b.top && copy.feet<=b.top){copy.feet=b.top;copy.vy=0f}

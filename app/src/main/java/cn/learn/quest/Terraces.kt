@@ -52,7 +52,11 @@ internal class Terraces(private val seed: Int, stations: Int, private val varied
         }
         fun guaranteeClearance(decks:MutableList<Deck>){
             val offset=(HeroSize.corridor-decks.minOf { it.bottom }).coerceAtLeast(0f)
-            for(i in decks.indices) decks[i]=decks[i].copy(top=decks[i].top+offset)
+            val low=decks.minOf { it.top }
+            val span=decks.maxOf { it.top }-low
+            val ceiling=HeroSize.jumpRise(HeroSize.minimum)-.025f
+            val scale=if(span>0f) minOf(1f,(ceiling-low-offset)/span) else 1f
+            for(i in decks.indices) decks[i]=decks[i].copy(top=low+offset+(decks[i].top-low)*scale)
             val reach=maxOf(.28f,HeroSize.corridor+.045f)
             for(i in decks.indices){
                 val deck=decks[i]

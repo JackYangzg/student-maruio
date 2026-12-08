@@ -60,7 +60,7 @@ class TrailInteractionChecks : Instrumentation() {
             check(HeroSize.target(11,0)==.10f)
             check(maximum==.25f)
             val ladder=generateSequence(maximum){ if(it>HeroSize.minimum) HeroSize.stepDown(it) else null }.toList()
-            check(ladder.zipWithNext().all { (big,small) -> HeroSize.jumpRise(big)>HeroSize.jumpRise(small) })
+            check(ladder.reversed().map(HeroSize::jumpRise)==listOf(.40f,.50f,.55f,.60f))
             val ratio=ladder[0]/ladder[1]
             check(ladder.zipWithNext().all { (a,b) -> kotlin.math.abs(a/b-ratio)<.00001f })
             check(ladder.size==4 && ladder[2]==HeroSize.normal)
