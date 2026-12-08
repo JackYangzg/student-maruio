@@ -193,7 +193,7 @@ class Main : Activity() {
                 }.show()
             }
             button("操作按钮大小：${controlPercent}%") {
-                val sizes = listOf(100,120,140,160)
+                val sizes = listOf(80,100,120,140,160)
                 val names = sizes.map { if (it==120) "120%（默认）" else "$it%" }.toTypedArray()
                 AlertDialog.Builder(this).setTitle("操作按钮大小")
                     .setSingleChoiceItems(names,sizes.indexOf(controlPercent)) { dialog,index ->
@@ -241,7 +241,7 @@ class Main : Activity() {
     val speech by lazy { Speech(this) }
     val budget by lazy { StudyClock(this) }
     /** 全局字号系数:家长中心可调,默认放大 50%。选项纸面、填空输入页与故事正文共用。 */
-    val controlPercent get() = data.getInt("controlPercent",120).coerceIn(100,160)
+    val controlPercent get() = data.getInt("controlPercent",120).coerceIn(80,160)
     val fontScale get() = data.getFloat("fontScale",1.5f)
     fun rest() {
         saveWorld?.invoke()
