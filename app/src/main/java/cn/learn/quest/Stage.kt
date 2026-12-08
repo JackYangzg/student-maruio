@@ -553,6 +553,21 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     showInteraction()
     if (feedback) leaveStation = addForestBreak(world,run,advance)
     if(feedback){
+        val workshop = Button(this).apply {
+            text = "道具挑战"
+            setOnClickListener {
+                runner.move(0)
+                heldDirection = 0
+                val course = android.webkit.WebView(this@stage)
+                course.settings.javaScriptEnabled = true
+                course.loadUrl("file:///android_asset/power-course.html")
+                val dialog = android.app.Dialog(this@stage, android.R.style.Theme_Material_Light_NoActionBar_Fullscreen)
+                dialog.setContentView(course)
+                dialog.setOnDismissListener { course.destroy() }
+                dialog.show()
+            }
+        }
+        world.addView(workshop, FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.CENTER_HORIZONTAL))
         val follow=trailTutor(world,run,scenery.ground,runner::speaker,commit,runner.cast)
         val scroll=runner.scrollObjects
         runner.scrollObjects={ camera -> scroll(camera);follow(camera,runner.playerX,runner.playerFeet) }
