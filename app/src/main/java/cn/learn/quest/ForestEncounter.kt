@@ -60,6 +60,8 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
         return if (run.optJSONObject("mailOpen")?.optBoolean(i.toString())==true) 1f else 0f
     }
     fun advance(dt:Float) {
+        val remaining=run.optDouble("powerSeconds",-1.0)
+        if(remaining>0){run.put("powerSeconds",remaining-dt);if(remaining<=dt)run.remove("trailPower")}
         time+=dt
         cooldown=(cooldown-dt).coerceAtLeast(0f)
         for (shot in shots) { shot.x+=shot.dir*dt*.9f; shot.vy-=3.7f*dt; shot.y+=shot.vy*dt; shot.life-=dt }
@@ -74,8 +76,23 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
         return max(floor,blockBottom(selected)+.095f+.5f*t-1.05f*t*t)
     }
     val kind get() = if(run.optBoolean("correct")) {
-        if(run.optInt("index")%2==0) 3 else 2
+        2+kotlin.random.Random(run.getInt("layoutSeed") xor (station*4789)).nextInt(2)
     } else if(run.optInt("index")%2==0) 4 else 5
+
+    val powerNames = "超级蘑菇 火焰花 无敌星 绿蘑菇 披风 狸猫装 冰之花 回旋镖花 螺旋桨蘑菇 企鹅装 巨型蘑菇 迷你蘑菇 双樱桃 超级铃铛 超级橡果 大象果 泡泡花 飞行帽 金属帽 隐身帽".split(" ")
+    val powerIcons = "🍄 🌻 ⭐ 🍄 🪶 🍃 ❄️ 🪃 🚁 🐧 🍄 🍄 🍒 🔔 🌰 🐘 🫧 🪽 🪖 🎩".split(" ")
+    val reward = kotlin.random.Random(run.getInt("layoutSeed") xor (station*4789)).nextInt(powerNames.size)
+    val power get()=run.optInt("trailPower",-1)
+    val protected get()=power in listOf(2,10,18)
+    fun claimPower(){
+        if(reward==3)run.put("hearts",run.optInt("hearts",3)+1)
+        else {
+            run.put("trailPower",reward)
+            run.put("powerSeconds",if(reward in listOf(2,10,17,18,19))9.0 else -1.0)
+            run.put("flower",reward==1)
+            if(reward in listOf(1,6,7,9,15,16))run.put("gun",true)
+        }
+    }
 
     fun updateDrop(dt: Float,x: Float,y: Float,body: Float): Boolean {
         if (!run.optBoolean("correct") || run.optBoolean("collected")) return false
@@ -96,7 +113,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     private val station = run.optInt("index")
     fun draw(c: Canvas,camera: Float,w: Float,h: Float,ground: Float) {
         fun sx(x:Float)=(x-camera)*w
-        for (i in centers.indices) {
+        if(!answered) for (i in centers.indices) {
             val px=sx(courierX(i))
             val step=abs(sin(phase(i)*4))
             val foot=ground-step*h*.012f
@@ -129,6 +146,6 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             ink.color=0xffffed9a.toInt();c.drawCircle(px,py,h*.013f,ink)
         }
         if (run.optBoolean("correct") && !run.optBoolean("collected"))
-            sprite(c,kind,sx(dropX()),ground-dropY()*h,h*.115f)
+            { ink.textSize=h*.09f; c.drawText(powerIcons[reward],sx(dropX())-h*.045f,ground-dropY()*h,ink) }
     }
 }

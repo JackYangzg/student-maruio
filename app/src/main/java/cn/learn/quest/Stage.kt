@@ -29,8 +29,10 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     val playerFeet get()=lift
     val camera get() = (x-.36f).coerceAtLeast(0f)
     var scrollObjects: (Float) -> Unit = {}
-    private val routeProps = RoutePlay.forStation(encounter.run,encounter.terrain)
+    private val routeProps = if(encounter.answered) emptyList() else RoutePlay.forStation(encounter.run,encounter.terrain)
     private val section=TrailSection(encounter.run,encounter.terrain,routeProps.map {it.anchor}+centers)
+    private val monsters=TrailMonsters(encounter,section.speaker.x)
+    private var slow=0f
     private val bricks=section.bricks+routeProps.mapNotNull { it.brick }
     private val aspect get()=height.toFloat()/width.coerceAtLeast(1)
     private val residents=routeProps.mapNotNull {it.resident}+section.speaker
@@ -58,7 +60,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     }
     private val stone = (app.getDrawable(R.drawable.ledge) as android.graphics.drawable.BitmapDrawable).bitmap
     private var lift = maxOf(encounter.terrain.height(initialX),encounter.run.optDouble("heroHeight",0.0).toFloat())
-    private val body get() = .185f*(.5f+.25f*encounter.sizeTier)
+    private val body get() = (.185f*(.5f+.25f*encounter.sizeTier))*when(encounter.power){0,1->1.35f;10->3f;11->.4f;15->1.8f;else->1f}
     private val radius get() = if(width>0) body*height/width*.26f else .012f
     private val grounded get() = bricks.any { it.overlaps(x,radius,aspect) && abs(lift-it.top)<.001f } || section.standing(x,lift) || lift <= encounter.terrain.height(x)+.001f || encounter.terrain.decksAt(x).any { it.overlaps(x,radius) && abs(lift-it.top)<.001f }
     private var velocity = encounter.run.optDouble("verticalSpeed",0.0).toFloat()
@@ -99,6 +101,10 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.drawBitmap(walk,android.graphics.Rect(frame*cell,0,(frame+1)*cell,walk.height),bounds,paint)
         } else c.drawBitmap(hero,null,bounds,paint)
         c.restore()
+        if(encounter.power>=0){
+            paint.textSize=h*.05f
+            c.drawText(encounter.powerIcons[encounter.power],xx,top,paint)
+        }
     }
 
     private fun glide(c:Canvas,dt:Float) {
@@ -147,7 +153,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
 
     fun fire() { if (encounter.fire(x,lift,facing)) app.gameAudio.play(R.raw.spark_shot); invalidate() }
     fun jump() {
-        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) 1.82f else 1.48f; postInvalidateOnAnimation() }
+        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) 1.82f else if(encounter.power==11)1.92f else 1.48f; postInvalidateOnAnimation() }
+        else if(encounter.power in listOf(4,8,13,14,16,17) && lift-encounter.surface(x)<.36f)velocity=.85f
     }
     fun move(sign: Int) {
         if (sign != 0) facing = sign else save()
@@ -170,7 +177,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             return
         }
         // 仅按住方向键时移动（direction），无自动寻路。
-        val desired = direction*.15f
+        slow=(slow-dt).coerceAtLeast(0f)
+        val desired = direction*(if(slow>0f).075f else .15f)*(if(encounter.power==2)1.2f else if(encounter.power==11)1.1f else 1f)
         horizontalSpeed += (desired-horizontalSpeed).coerceIn(-.85f*dt,.85f*dt)
         val oldX = x
         val boundary=if (encounter.answered) end else centers.last()+.16f
@@ -213,7 +221,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                     } else app.gameAudio.play(R.raw.toy_flutter)
                 }
             }
-            velocity = if (grounded) 0f else velocity-3.7f*dt
+            velocity = if (grounded) 0f else velocity-3.7f*dt*(if(encounter.power in listOf(4,5,11,14,17)).7f else 1f)
         }
         scrollObjects(camera)
         val h = height.toFloat()
@@ -245,7 +253,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             c.drawText("💫",(bumpX-camera)*w,ground-bumpY*h,paint)
             paint.alpha=255
         }
-        val heroHeight = h*.185f*(.5f+.25f*encounter.sizeTier)
+        val heroHeight = h*(.185f*(.5f+.25f*encounter.sizeTier))*when(encounter.power){0,1->1.35f;10->3f;11->.4f;15->1.8f;else->1f}
         if (encounter.takeGun(x,lift)) { save(); onGun() }
         if (encounter.answered) {
             paint.color=0xffffe78d.toInt(); paint.textSize=h*.08f
@@ -256,6 +264,19 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             app.gameAudio.play(section.tone);save();onBonus()
         }
         encounter.draw(c,camera,w,h,ground)
+        if(encounter.answered){
+            when(monsters.frame(c,dt,camera,w,h,ground,x,lift,before,body,facing,encounter.protected)){
+                "bounce" -> velocity=1.1f
+                "slow" -> slow=.8f
+                "hurt" -> if(immunity<=0f && !encounter.protected){
+                    immunity=1.5f
+                    val hearts=encounter.run.optInt("hearts",3)-1
+                    encounter.run.put("hearts",if(hearts>0) hearts else 3)
+                    if(hearts<=0){x=start;lift=encounter.surface(x);velocity=0f}
+                    app.gameAudio.play(R.raw.hazard_tone);save();onBonus()
+                }
+            }
+        }
         for (routePlay in routeProps) {
             val priorPoints=encounter.run.optInt("interactionPoints")
             if ((encounter.run.optBoolean("correct") || encounter.answered && routePlay.isResident) && routePlay.frame(c,dt,camera,w,h,ground,x,oldX,before,lift,body,facing,encounter::hitEnemy)) {
@@ -341,26 +362,11 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     val stats = TextView(this)
     fun updateStats() { stats.text = "♥ ${run.optInt("hearts",3)}　答题 ${run.optInt("points")}　互动 ${run.optInt("interactionPoints")}" }
     val runner = Runner(this,centers,scenery,initialX,persist,encounter,::updateStats,{
-        val kind = encounter.kind
-        gameAudio.play(if(kind<=3) R.raw.item_chime else R.raw.hazard_tone)
-        val delta = listOf(0,0,5,5,-8,-4)[kind]
-        run.put("collected",true).put("interactionPoints",(run.optInt("interactionPoints")+delta).coerceAtLeast(0))
-        when(kind) {
-            2 -> run.put("flower",true)
-            3 -> run.put("sizeTier",(encounter.sizeTier+1).coerceAtMost(2))
-            4,5 -> if (encounter.sizeTier>0) run.put("sizeTier",encounter.sizeTier-1) else {
-                val hearts = run.optInt("hearts",3)-1
-                run.put("hearts",if (hearts==0) 3 else hearts)
-                if (hearts==0) {
-                    run.put("worldX",(station*Terraces.LENGTH+.12f).toDouble())
-                    run.remove("heroHeight"); run.remove("verticalSpeed")
-                    commit(); world.post { if (world.isAttachedToWindow) play() }
-                }
-            }
-        }
-        commit()
-        updateStats()
-        message(listOf("","","能量花 +5，射速提升","成长蘑菇 +5，角色变大","炸弹 −8","刺果 −4")[kind])
+        encounter.claimPower()
+        run.put("collected",true).put("interactionPoints",run.optInt("interactionPoints")+5)
+        gameAudio.play(R.raw.item_chime)
+        commit();updateStats()
+        message("拾得${encounter.powerNames[encounter.reward]}，互动分 +5")
     },{ gameAudio.play(R.raw.item_chime); message("拾得能量枪") },{ leaveStation() })
     world.addView(runner,-1,-1)
     saveWorld = runner::save
@@ -553,21 +559,6 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     showInteraction()
     if (feedback) leaveStation = addForestBreak(world,run,advance)
     if(feedback){
-        val workshop = Button(this).apply {
-            text = "道具挑战"
-            setOnClickListener {
-                runner.move(0)
-                heldDirection = 0
-                val course = android.webkit.WebView(this@stage)
-                course.settings.javaScriptEnabled = true
-                course.loadUrl("file:///android_asset/power-course.html")
-                val dialog = android.app.Dialog(this@stage, android.R.style.Theme_Material_Light_NoActionBar_Fullscreen)
-                dialog.setContentView(course)
-                dialog.setOnDismissListener { course.destroy() }
-                dialog.show()
-            }
-        }
-        world.addView(workshop, FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.CENTER_HORIZONTAL))
         val follow=trailTutor(world,run,scenery.ground,runner::speaker,commit,runner.cast)
         val scroll=runner.scrollObjects
         runner.scrollObjects={ camera -> scroll(camera);follow(camera,runner.playerX,runner.playerFeet) }
