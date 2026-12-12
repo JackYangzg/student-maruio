@@ -24,6 +24,26 @@ internal data class Ledge(val left:Float,val right:Float,val y:Float)
 internal data class Bolt(var x:Float,var y:Float,var dx:Float,var dy:Float,var life:Float,val kind:String)
 internal class BossArena(val state:JSONObject){
     companion object{
+        fun forTopic(run:JSONObject):JSONObject{
+            val question=run.optJSONArray("questions")?.optJSONObject(run.optInt("index"))
+            val topic=run.optString("key")+" "+question?.optString("tag").orEmpty()
+            val state=fresh()
+            val chief=when{
+                "分数" in topic->if(Random.nextBoolean())Chief.BOWSER else Chief.WAND
+                "周长" in topic->Chief.BOMB
+                "毫升" in topic || "容量" in topic->Chief.PETEY
+                "光的传播" in topic || "光的反射" in topic || "影子" in topic->Chief.BOO
+                "倍数" in topic->Chief.BOOM
+                "乘法" in topic->Chief.WIGGLER
+                "数对" in topic->Chief.CAT
+                "对称" in topic || "声音" in topic || "因果" in topic->Chief.WAND
+                else->return state
+            }
+            if(chief==Chief.WAND)state.put("variant",when{
+                "对称" in topic->2;"声音" in topic->4;"因果" in topic->6;else->5
+            })
+            return state.put("chief",chief.name)
+        }
         fun fresh(random:Random=Random.Default)=JSONObject().put("chief",Chief.values().random(random).name).put("variant",random.nextInt(7))
     }
     val chief=Chief.valueOf(state.getString("chief"))
@@ -135,6 +155,19 @@ internal class BossArena(val state:JSONObject){
         Chief.JUNIOR->by-if(phase=="weak")54f else 35f
         Chief.WHOMP->324f
         else->by-52f
+    }
+    fun activateStation(){
+        if(won || hp<=0 || state.optInt("openedStage",-1)==hits)return
+        state.put("openedStage",hits)
+        shield=2f
+        when(chief){
+            Chief.BOO->light=9f
+            Chief.PETEY->{cages=1;enter("warn",3f)}
+            Chief.BOWSER,Chief.JUNIOR,Chief.WAND,Chief.BOOM,Chief.POM,Chief.WHOMP->enter("weak",6f)
+            Chief.GOOM->{x=ledges().minBy{it.y}.left+16f;y=ledges().minBy{it.y}.y;vy=0f}
+            Chief.CAT->{x=720f;y=bellY;vy=0f}
+            else->enter("warn",3f)
+        }
     }
     fun interact(heroHeight:Float=400f*HeroSize.normal){
         if(hp<=0 || won)return

@@ -195,6 +195,29 @@ class TrailInteractionChecks : Instrumentation() {
             .put("layoutSeed",123).put("correct",true).put("clearing0",0).put("trailPower",17)
         val drawn=java.util.concurrent.CountDownLatch(1)
         try {
+        runOnMainSync {
+            for(chief in Chief.values()){
+                val variants=when(chief){Chief.WAND->0..6;Chief.MACHINE->0..1;else->0..0}
+                for(variant in variants){
+                    val state=JSONObject().put("chief",chief.name).put("variant",variant)
+                    val encounter=JSONObject().put("key","boss-test").put("bossBattle",state)
+                    activity.bossBattle(encounter)
+                    fun tap(label:String){
+                        val found=ArrayList<android.view.View>()
+                        activity.window.decorView.findViewsWithText(found,label,android.view.View.FIND_VIEWS_WITH_TEXT)
+                        found.filterIsInstance<android.widget.Button>().single{it.text==label}.performClick()
+                    }
+                    val lesson=BossLesson.forArena(BossArena(state))
+                    val route=if(lesson.weights.isEmpty())lesson.route else List(lesson.goal/lesson.weights.first()){0}
+                    for((i,key) in route.withIndex()){
+                        tap(lesson.labels[key])
+                        if(i==0)activity.bossBattle(encounter)
+                    }
+                    tap("启动机关")
+                    check(state.getInt("openedStage")==0)
+                }
+            }
+        }
         check(activity.controlPercent==100)
         val fill=JSONObject(run.toString()).put("key","letter-test").put("score",0).put("review",false)
             .put("worldX",.48).put("mailOpen",JSONObject().put("0",true))

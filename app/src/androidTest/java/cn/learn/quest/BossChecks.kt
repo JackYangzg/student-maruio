@@ -4,6 +4,25 @@ import org.json.JSONObject
 import kotlin.math.abs
 
 internal fun checkBosses(){
+    val rooms=mutableSetOf<String>()
+    for(chief in Chief.values())for(variant in 0..6){
+        val a=BossArena(JSONObject().put("chief",chief.name).put("variant",variant))
+        for(stage in 0 until a.needed){
+            a.hits=stage
+            val lesson=BossLesson.forArena(a)
+            rooms.add(lesson.room)
+            fun solve(path:List<Int>):Boolean{
+                if(!lesson.accepts(path))return false
+                lesson.readout(path)
+                if(lesson.complete(path))return true
+                return lesson.labels.indices.any{solve(path+it)}
+            }
+            check(!lesson.complete(emptyList()) && solve(emptyList())){lesson.room}
+            a.activateStation();a.save()
+            check(BossArena(JSONObject(a.state.toString())).state.getInt("openedStage")==stage)
+        }
+    }
+    check(rooms.size==22)
     for(direction in listOf(-1,1)){
         val arena=BossArena(JSONObject().put("chief",Chief.BOWSER.name))
         arena.x=500f;arena.y=350f;arena.facing=direction;arena.bx=500f-direction*350f

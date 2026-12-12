@@ -61,14 +61,14 @@ class Speech(private val app: Main) {
         }.onFailure { stop(); app.message("播放失败，请点重听") }
     }
 
-    fun narrateStory(text:String) {
+    fun narrateStory(text:String, language:Locale=Locale.SIMPLIFIED_CHINESE) {
         if(!app.foreground) return
         stop()
         val token = generation
         reader = TextToSpeech(app) { status ->
             if(token == generation && status == TextToSpeech.SUCCESS) {
                 val voice = reader
-                if(voice != null && voice.setLanguage(Locale.SIMPLIFIED_CHINESE) >= 0)
+                if(voice != null && voice.setLanguage(language) >= 0)
                     voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,"story")
             }
         }

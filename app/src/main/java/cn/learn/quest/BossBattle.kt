@@ -9,7 +9,7 @@ import kotlin.math.*
 
 /** Persist the encounter before revealing it. Reopening the run never rolls another boss. */
 internal fun Main.bossBattle(run:JSONObject){
-    val state=run.optJSONObject("bossBattle") ?: BossArena.fresh().also{run.put("bossBattle",it)}
+    val state=run.optJSONObject("bossBattle") ?: BossArena.forTopic(run).also{run.put("bossBattle",it)}
     val arena=BossArena(state)
     fun persist(){arena.save();data.edit().putString("run",run.toString()).commit()}
     if(arena.won){settle(run);return}
@@ -30,6 +30,67 @@ internal fun Main.bossBattle(run:JSONObject){
     val explorer=ExplorerArt(this).apply { equip(run.optInt("trailPower",-1)) }
     val heroHeight=400f*HeroSize.effective(run.optInt("trailPower",-1),
         run.optInt("sizeTier",if(run.optBoolean("grown")) 2 else 0),run.optInt("shrinkSteps",0))
+    var lesson=BossLesson.forArena(arena)
+    var lessonStage=-1
+    val path=mutableListOf<Int>()
+    val station=LinearLayout(this).apply{
+        orientation=LinearLayout.VERTICAL
+        gravity=Gravity.CENTER
+        setPadding(dp(8),dp(3),dp(8),dp(3))
+        setBackgroundColor(0xf0203547.toInt())
+    }
+    val readout=TextView(this).apply{setTextColor(Color.WHITE);gravity=Gravity.CENTER;textSize=15f}
+    val keys=LinearLayout(this).apply{gravity=Gravity.CENTER}
+    station.addView(readout);station.addView(keys)
+    fun studying()=arena.hp>0 && !arena.won && state.optInt("openedStage",-1)!=arena.hits
+    var operate:((Int)->Unit)?=null
+    fun refreshStation(){
+        val active=studying()
+        station.visibility=if(active)View.VISIBLE else View.GONE
+        controls.visibility=if(active || arena.hp==0)View.GONE else View.VISIBLE
+        if(!active || lessonStage==arena.hits)return
+        lessonStage=arena.hits
+        lesson=BossLesson.forArena(arena)
+        arena.direction=0
+        path.clear()
+        if(state.optInt("lessonStage",-1)==arena.hits){
+            val savedPath=state.optJSONArray("lessonPath")
+            for(i in 0 until (savedPath?.length()?:0)){
+                val k=savedPath!!.optInt(i,-1)
+                if(k !in lesson.labels.indices || !lesson.accepts(path+k))break
+                path.add(k)
+            }
+        }
+        fun render(feedback:String=""){
+            keys.removeAllViews()
+            val done=lesson.complete(path)
+            readout.text=listOf(lesson.room+"　"+lesson.instruction,
+                feedback.ifEmpty{if(done)lesson.result else lesson.readout(path)}).joinToString("\n")
+            fun key(label:String,action:()->Unit){
+                keys.addView(Button(this).apply{text=label;textSize=13f;minWidth=0;minimumWidth=0
+                    setOnClickListener{action()} })
+            }
+            fun savePath(){
+                state.put("lessonStage",arena.hits).put("lessonPath",org.json.JSONArray(path))
+                persist()
+            }
+            operate=null
+            if(done)key("启动机关"){
+                arena.activateStation();persist()
+                speech.stop();refreshStation()
+            } else {
+                operate={index->
+                    if(lesson.accepts(path+index)){path.add(index);savePath();render()}
+                    else render(if(lesson.weights.isEmpty())"机关停在这里：${lesson.readout(path)}。再看看操作顺序。" else "超过目标了。可以撤回一步，换个组合。")
+                }
+                lesson.labels.forEachIndexed{index,label->key(label){operate?.invoke(index)}}
+                if(path.isNotEmpty())key("撤回"){path.removeAt(path.lastIndex);savePath();render()}
+                if(lesson.english.isNotEmpty())key("重听"){speech.narrateStory(lesson.english,java.util.Locale.US)}
+            }
+        }
+        render()
+        if(lesson.english.isNotEmpty())speech.narrateStory(lesson.english,java.util.Locale.US)
+    }
     val painter=object:View(this){
         private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
         private val ground=0xff6b4f40.toInt()
@@ -70,13 +131,40 @@ internal fun Main.bossBattle(run:JSONObject){
             c.drawCircle(x,y,19+2*sin(arena.time*5),pen);pen.style=Paint.Style.FILL
             text(c,"◆",x,y+5,13f)
         }
+        private var touchX=0f
+        private var touchY=0f
+        override fun onTouchEvent(event:MotionEvent):Boolean{
+            if(!studying() || width==0 || height==0)return false
+            val px=event.x*1000f/width-260f
+            val py=event.y*400f/height-65f
+            when(event.actionMasked){
+                MotionEvent.ACTION_DOWN->{
+                    if(px !in 0f..440f || py !in 0f..70f)return false
+                    touchX=px;touchY=py
+                }
+                MotionEvent.ACTION_UP->{
+                    val dx=px-touchX;val dy=py-touchY
+                    val key=when(arena.chief){
+                        Chief.BOMB->if(abs(dx)+abs(dy)<12f)null else if(abs(dx)>abs(dy)){
+                            if(dx>0)2 else 3
+                        }else if(dy>0)0 else 1
+                        Chief.CAT->if(dx>12 && dx>abs(dy))1 else if(dy< -8)0 else null
+                        Chief.POM->if(px>255)2 else if(py<30)0 else 1
+                        Chief.BOO->if(abs(dx)+abs(dy)<12)0 else when(arena.hits){0->1;1->2;else->3}
+                        else->null
+                    }
+                    key?.let{operate?.invoke(it)}
+                }
+            }
+            return true
+        }
         override fun onWindowFocusChanged(focus:Boolean){super.onWindowFocusChanged(focus);last=0;if(!focus)arena.direction=0 else postInvalidateOnAnimation()}
         override fun onDraw(c:Canvas){
             val now=SystemClock.uptimeMillis()
             val hp=arena.hp
-            if(last!=0L && hasWindowFocus() && this@bossBattle.foreground){
+            if(!studying() && last!=0L && hasWindowFocus() && this@bossBattle.foreground){
                 val elapsed=((now-last)/1000f).coerceIn(0f,.06f)
-                repeat(3){arena.step(elapsed/3)}
+                repeat(3){if(!studying())arena.step(elapsed/3)}
             }
             last=now
             val hits=observedHits
@@ -86,6 +174,7 @@ internal fun Main.bossBattle(run:JSONObject){
                 persist();saved=now
                 if(arena.hits>hits)gameAudio.play(R.raw.item_chime) else if(arena.hp!=hp)gameAudio.play(R.raw.hazard_tone)
             }
+            refreshStation()
             val banner="♥ ${arena.hp}　${arena.title}　首领生命 ${arena.needed-arena.hits}/${arena.needed}　${arena.chief.hint}"
             if(hud.text!=banner){
                 hud.text=banner
@@ -163,6 +252,16 @@ internal fun Main.bossBattle(run:JSONObject){
                 explorer.draw(c,destination,artPaint,walking,((now/100)%4).toInt())
                 c.restore()
             }
+            if(studying()){
+                drawLessonMechanism(c,arena,lesson,path,now)
+                // A mounted sign and shield share the station symbol with the scene.
+                rect(c,32f,147f,490f,238f,0xec18364b.toInt())
+                text(c,lesson.emblem+"　"+lesson.room,260f,180f,24f,0xffffdc83.toInt())
+                text(c,lesson.readout(path),260f,218f,20f)
+                pen.color=0x906fd9ff.toInt();pen.style=Paint.Style.STROKE;pen.strokeWidth=4f
+                c.drawCircle(bx,by-40,62f,pen);pen.style=Paint.Style.FILL
+                text(c,lesson.emblem,bx,by-103,28f)
+            }
             if(now<impactUntil){
                 val t=1f-(impactUntil-now)/450f
                 pen.color=Color.argb(((1f-t)*255).toInt(),255,214,90)
@@ -177,7 +276,7 @@ internal fun Main.bossBattle(run:JSONObject){
                 text(c,"−1",arena.impactX,arena.impactY-18f-t*22f,24f)
             }
             val cue=arena.actionText.ifEmpty{arena.cue}
-            if(cue.isNotEmpty())text(c,cue,500f,59f,21f)
+            if(!studying() && cue.isNotEmpty())text(c,cue,500f,59f,21f)
             c.restore()
             if(arena.won && now>=impactUntil && !delivered){
                 delivered=true;post{if(isAttachedToWindow){persist();saveWorld=null;settle(run)}};return
@@ -201,6 +300,7 @@ internal fun Main.bossBattle(run:JSONObject){
     }
     sceneButton(world,controls,"✦","攻击、操作机关或抓取投掷",Gravity.BOTTOM or Gravity.RIGHT,64){arena.interact(heroHeight)}
     world.addView(controls,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
+    world.addView(station,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))
     val header=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;addView(hud);addView(health,-1,dp(8)) }
     world.addView(header,FrameLayout.LayoutParams(-1,-2,Gravity.TOP).apply{rightMargin=dp(24)+(dp(48)*controlPercent/100)})
     sceneButton(world,controls,"Ⅱ","暂停",Gravity.TOP or Gravity.RIGHT,48){pauseGame()}
@@ -211,5 +311,6 @@ internal fun Main.bossBattle(run:JSONObject){
     world.addView(retry,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER))
     world.viewTreeObserver.addOnPreDrawListener{retry.visibility=if(arena.hp==0)View.VISIBLE else View.GONE;true}
     saveWorld={arena.direction=0;persist()}
+    refreshStation()
     setContentView(world)
 }
