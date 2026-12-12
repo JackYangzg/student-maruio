@@ -4,6 +4,12 @@
 
 知识探险岛是给小学三至六年级学生用的 Android 横版闯关游戏。孩子在地图上选一个专题，走到信使跟前读题、回信。答完可以沿小路去下一站，也可以坐热气球去森林里玩一会儿。题库随应用安装，断网也能答题、看解析和复练错题。
 
+## 60 秒宣传片
+
+[![知识探险岛宣传片封面：热气球飞过一本展开的岛屿地图](docs/demos/knowledge-island-trailer.jpg)](https://raw.githubusercontent.com/JackYangzg/student-maruio/main/docs/demos/knowledge-island-trailer.mp4)
+
+[播放或下载《知识探险岛》宣传片（60 秒，中文旁白与字幕）](https://raw.githubusercontent.com/JackYangzg/student-maruio/main/docs/demos/knowledge-island-trailer.mp4)。跟着信使走进森林，再去熔岩吊桥拼分数、到幽灵灯房调光路。短片采用 AI 生成插画演绎玩法，下方动图展示实际游戏界面。
+
 ## 课程地图
 
 当前 `main` 分支的离线自学题库收录 **2,770 个专题、19,911 道练习**，覆盖三至六年级的语文、数学、英语和科学。下面的版本名称与应用内的选项一致。
