@@ -196,6 +196,7 @@ class TrailInteractionChecks : Instrumentation() {
         val drawn=java.util.concurrent.CountDownLatch(1)
         try {
         runOnMainSync {
+            activity.checkAdventure()
             for(chief in Chief.values()){
                 val variants=when(chief){Chief.WAND->0..6;Chief.MACHINE->0..1;else->0..0}
                 for(variant in variants){

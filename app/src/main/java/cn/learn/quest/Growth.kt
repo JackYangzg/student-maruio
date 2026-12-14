@@ -44,7 +44,7 @@ fun Main.growth() {
         val title = listOf("subject","grade","term","edition").joinToString(" · ") { book.getString(it) }
         // 按章统计已通关数(章节路线存档),替代从未写入过的旧关卡星级。
         val groups = entries.groupBy { it.optString("chapter", it.optString("unit","跨年级体验")) }
-        val doneChapters = groups.count { (name,_) -> data.getInt("finishes:ch:$name",0) > 0 }
+        val doneChapters = groups.count { (name,members) -> data.getInt("finishes:"+chapterKey(name,members),0) > 0 }
         button("$title　$doneChapters/${groups.size} 章已通关") { chapterGrowth(title,entries) }
     }
     if (library.demo.isNotEmpty()) button("跨年级原创体验") { chapterGrowth("跨年级原创体验",library.demo) }
@@ -57,8 +57,9 @@ private fun Main.chapterGrowth(title: String, entries: List<org.json.JSONObject>
         label(chapter,24)
         // 章节闯关战绩:来自章节路线存档(stars/finishes:ch:章名)。
         group.map { it.optString("chapter", it.optString("unit", chapter)) }.distinct().forEach { ch ->
-            val s = data.getInt("stars:ch:$ch",0)
-            val f = data.getInt("finishes:ch:$ch",0)
+            val routeId=chapterKey(ch,entries.filter{it.optString("chapter",it.optString("unit",chapter))==ch})
+            val s = data.getInt("stars:$routeId",0)
+            val f = data.getInt("finishes:$routeId",0)
             if (f>0 || s>0) label("「$ch」闯关 · " + "★".repeat(s) + "☆".repeat(3-s) + " · 已闯 $f 次",18)
         }
         group.forEach { level ->

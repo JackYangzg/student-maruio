@@ -175,7 +175,7 @@ internal fun Main.bossBattle(run:JSONObject){
                 if(arena.hits>hits)gameAudio.play(R.raw.item_chime) else if(arena.hp!=hp)gameAudio.play(R.raw.hazard_tone)
             }
             refreshStation()
-            val banner="♥ ${arena.hp}　${arena.title}　首领生命 ${arena.needed-arena.hits}/${arena.needed}　${arena.chief.hint}"
+            val banner=(if(state.optBoolean("freeChallenge"))"自由挑战 · " else "")+"♥ ${arena.hp}　${arena.title}　首领生命 ${arena.needed-arena.hits}/${arena.needed}　${arena.chief.hint}"
             if(hud.text!=banner){
                 hud.text=banner
                 health.progress=arena.needed-arena.hits

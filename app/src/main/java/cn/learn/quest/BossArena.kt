@@ -27,7 +27,7 @@ internal class BossArena(val state:JSONObject){
         fun forTopic(run:JSONObject):JSONObject{
             val question=run.optJSONArray("questions")?.optJSONObject(run.optInt("index"))
             val topic=run.optString("key")+" "+question?.optString("tag").orEmpty()
-            val state=fresh()
+            val state=fresh().put("bridge",run.optBoolean("bridge"))
             val chief=when{
                 "分数" in topic->if(Random.nextBoolean())Chief.BOWSER else Chief.WAND
                 "周长" in topic->Chief.BOMB
@@ -37,7 +37,7 @@ internal class BossArena(val state:JSONObject){
                 "乘法" in topic->Chief.WIGGLER
                 "数对" in topic->Chief.CAT
                 "对称" in topic || "声音" in topic || "因果" in topic->Chief.WAND
-                else->return state
+                else->return state.put("freeChallenge",true)
             }
             if(chief==Chief.WAND)state.put("variant",when{
                 "对称" in topic->2;"声音" in topic->4;"因果" in topic->6;else->5

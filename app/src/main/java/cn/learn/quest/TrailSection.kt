@@ -39,7 +39,7 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
     var tone=R.raw.toy_bell
         private set
     private var unlocked=state.optBoolean("open")
-    private val running get()=run.optBoolean("correct")
+    private val running get()=run.exploring()
     private val top get()=floor+if(kind==4).09f else .16f
     private fun platform(t:Float)=center+when(kind){2->if(unlocked) sin(t*1.8f)*.085f else 0f;4->sin(t*1.4f)*.085f;else->.06f}
     private val hasPlatform get()=running && (kind in listOf(1,2,4) || unlocked && kind in listOf(0,3))
@@ -61,7 +61,7 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
             unlocked=true
             state.put("open",true)
         })
-        if (run.optBoolean("correct")) {
+        if (run.exploring()) {
             val rng=Random(run.getInt("layoutSeed") xor (station*1181) xor 0x49ab)
             val count=rng.nextInt(3,7)
             val empty=(0 until count).shuffled(rng).take(rng.nextInt(1,count)).toSet()
@@ -73,10 +73,10 @@ internal class TrailSection(private val run:JSONObject,private val terrain:Terra
                 }
                 val support=terrain.decksAt(x).filter { it.overlaps(x,.045f) }.maxOfOrNull { it.top } ?: terrain.height(x)
                 val key="goldHits$slot"
-                val limit=if (slot in empty) 1 else 4
+                val limit=if (slot in empty || run.has("outcomes") && slot%2==0) 1 else 4
                 lateinit var brick:TrailBrick
                 val starKey="runningStar$slot"
-                brick=TrailBrick(x,support+.235f,.077f,{ if(state.optInt(key)<limit) "?" else "▪" },true) { facing ->
+                brick=TrailBrick(x,support+.235f,.077f,{ if(state.optInt(key)>=limit) "▪" else if(limit==4 && run.has("outcomes")) "×4" else "?" },true) { facing ->
                     val hits=state.optInt(key)
                     if (hits<limit) {
                         state.put(key,hits+1)

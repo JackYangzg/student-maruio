@@ -10,30 +10,40 @@ internal fun Main.sceneControls(): FrameLayout {
     return object:FrameLayout(this) {
         override fun onMeasure(widthSpec:Int,heightSpec:Int) {
             val available=View.MeasureSpec.getSize(widthSpec)
-            val gap=dp(8)
-            val visibleCount=(0 until childCount).count{getChildAt(it).visibility!=View.GONE}
-            val edge=dp(12)
-            val baseWidth=(0 until childCount).filter{getChildAt(it).visibility!=View.GONE}.sumOf { getChildAt(it).tag as Int }
-            val scale=minOf(requestedScale,(available-2*edge-gap*(visibleCount-1)).coerceAtLeast(1).toFloat()/baseWidth.coerceAtLeast(1))
-            var left=edge
-            var right=edge
-            for (i in 0 until childCount) {
-                val child=getChildAt(i)
-                if(child.visibility==View.GONE)continue
-                val lp=child.layoutParams as FrameLayout.LayoutParams
-                val size=((child.tag as Int)*scale).toInt().coerceAtLeast(1)
-                lp.width=size
-                lp.height=size
-                val horizontal=lp.gravity and Gravity.HORIZONTAL_GRAVITY_MASK
-                if (horizontal==Gravity.LEFT) {
-                    lp.leftMargin=left
-                    left+=size+gap
-                } else if (horizontal==Gravity.CENTER_HORIZONTAL){
-                    // 居中键（缩小）交给 FrameLayout 自身的 gravity 摆放，不参与两侧堆叠。
-                } else {
-                    lp.rightMargin=right
-                    right+=size+gap
+            val visible=(0 until childCount).map(::getChildAt).filter{it.visibility!=View.GONE}
+            val edge=dp(8)
+            val minimum=dp(48)
+            val gap=dp(4)
+            val capacity=((available-2*edge+gap)/(minimum+gap)).coerceAtLeast(1)
+            var bottom=dp(9)
+            for(row in visible.chunked(capacity)){
+                val room=available-2*edge-gap*(row.size-1)
+                fun size(child:View,scale:Float)=((child.tag as Int)*scale).toInt().coerceAtLeast(minimum)
+                var scale=requestedScale
+                while(scale>0f && row.sumOf{size(it,scale)}>room)scale-=.02f
+                var left=edge
+                var right=edge
+                var center:FrameLayout.LayoutParams?=null
+                for(child in row){
+                    val lp=child.layoutParams as FrameLayout.LayoutParams
+                    lp.width=size(child,scale)
+                    lp.height=lp.width
+                    lp.bottomMargin=bottom
+                    lp.leftMargin=0
+                    lp.rightMargin=0
+                    when(lp.gravity and Gravity.HORIZONTAL_GRAVITY_MASK){
+                        Gravity.LEFT->{lp.leftMargin=left;left+=lp.width+gap}
+                        Gravity.CENTER_HORIZONTAL->center=lp
+                        else->{lp.rightMargin=right;right+=lp.width+gap}
+                    }
                 }
+                center?.let{
+                    val origin=(available-it.width)/2
+                    val offset=origin.coerceIn(left,maxOf(left,available-right-it.width))-origin
+                    it.leftMargin=maxOf(0,offset)
+                    it.rightMargin=maxOf(0,-offset)
+                }
+                bottom+=row.maxOf{size(it,scale)}+gap
             }
             super.onMeasure(widthSpec,heightSpec)
         }
@@ -42,7 +52,7 @@ internal fun Main.sceneControls(): FrameLayout {
 
 internal fun Main.sceneButton(world:FrameLayout, controls:FrameLayout, caption: String, description: String, gravity: Int, size: Int, click: () -> Unit): Button {
         val requestedScale=controlPercent/100f
-        val pauseSize=(dp(48)*requestedScale).toInt()
+        val pauseSize=(dp(48)*requestedScale).toInt().coerceAtLeast(dp(48))
         return GamePadButton(this).apply {
             text = caption; contentDescription = description
             setTextColor(android.graphics.Color.WHITE); setTypeface(Typeface.DEFAULT_BOLD)
@@ -56,12 +66,18 @@ internal fun Main.sceneButton(world:FrameLayout, controls:FrameLayout, caption: 
             background = android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(0x6689ddd2),glass,null)
             stateListAnimator = null
-            setOnClickListener { click() }
+            val vibration=data.getBoolean("haptic",true)
+            setOnClickListener { if(vibration)performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);click() }
             setSingleLine()
             setAutoSizeTextTypeUniformWithConfiguration(10,(size*.33f*requestedScale).toInt(),1,android.util.TypedValue.COMPLEX_UNIT_SP)
             tag=dp(size)
             if ((gravity and Gravity.VERTICAL_GRAVITY_MASK)==Gravity.BOTTOM) {
-                controls.addView(this,FrameLayout.LayoutParams(dp(size),dp(size),gravity).apply { bottomMargin=dp(9) })
+                val mirrored=if(data.getBoolean("leftHand",false))when(gravity and Gravity.HORIZONTAL_GRAVITY_MASK){
+                    Gravity.LEFT->Gravity.BOTTOM or Gravity.RIGHT
+                    Gravity.RIGHT->Gravity.BOTTOM or Gravity.LEFT
+                    else->gravity
+                }else gravity
+                controls.addView(this,FrameLayout.LayoutParams(dp(size),dp(size),mirrored).apply { bottomMargin=dp(9) })
             } else {
                 world.addView(this,FrameLayout.LayoutParams(pauseSize,pauseSize,gravity).apply {
                     rightMargin=dp(12); topMargin=dp(8)

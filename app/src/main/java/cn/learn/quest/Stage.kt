@@ -114,6 +114,7 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     private var leaving = false
     private var savedAt = 0L
     private fun returnTo(at:Float){
+        window.clear()
         x=at
         lift=encounter.surface(at)
         velocity=0f
@@ -181,12 +182,19 @@ private class Runner(private val app: Main, private val centers: List<Float>,
 
     private fun drawHero(c: Canvas,w: Float,h: Float) {
         if(encounter.power==19 && !growthPending)return
-        if(immunity>0f && (immunity*12).toInt()%2==1) return
+        if(motion && immunity>0f && (immunity*12).toInt()%2==1) return
         explorer.equip(encounter.power)
         val ground = h*scenery.ground
         val heroHeight = body*h*(if(encounter.power==17)1f+depth*.5f else 1f)
         val top = ground-(lift+if(encounter.power==17)depth*.2f else 0f)*h-heroHeight*(if(transform>0) .8f+.2f*kotlin.math.cos(transform*24f) else 1f)
         val xx = (x-camera)*w
+        paint.textSize=h*.054f
+        if(buddy.isNotEmpty())c.drawText(buddy,xx-h*.14f,top+heroHeight,paint)
+        if(wear.isNotEmpty())c.drawText(wear,xx-h*.026f,top,paint)
+        if(dust>0f){
+            paint.color=0x99fff1d0.toInt()
+            for(i in -2..2)c.drawCircle(xx+i*h*(.19f-dust)*.22f,top+heroHeight,h*dust*.08f,paint)
+        }
         val walking = abs(horizontalSpeed)>.015f && grounded
         val aspect = explorer.aspect(walking)
         val halfWidth = heroHeight * aspect * .5f
@@ -264,13 +272,30 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             if(encounter.power==13 && !grounded){horizontalSpeed=facing*.45f;velocity=-.82f}
             app.gameAudio.play(R.raw.spark_shot)
         }; invalidate() }
+    private val window=JumpWindow()
+    private val assist=app.data.getBoolean("assist",true)
+    private val motion=app.data.getBoolean("motion",true)
+    private val shortJump=app.data.getBoolean("shortJump",false)
+    private val buddy=app.data.getString("buddy","").orEmpty().substringBefore(" ")
+    private val wear=app.data.getString("wear","").orEmpty()
+    private var dust=0f
+    val canShrink get()=effectiveBody>HeroSize.minimum
+    fun releaseJump(){
+        if(shortJump && velocity>normalJumpSpeed*.55f && encounter.power !in listOf(5,14,17))velocity=normalJumpSpeed*.55f
+    }
     fun jump() {
         if(statue>0f)return
+        val special=encounter.power in listOf(5,8,14,16,17)
+        val ready=grounded && velocity<=0f
+        if(special)window.clear()
+        val launch=if(assist && !special)window.request(ready) else ready
         for(copy in copies)if(abs(copy.feet-encounter.surface(copy.x))<.003f || bricks.any{it.overlaps(copy.x,radius,aspect)&&abs(it.top-copy.feet)<.002f})copy.vy=normalJumpSpeed
         if(grounded)flying=encounter.power==4 && abs(horizontalSpeed)>.12f
         if(!grounded && encounter.power==14 && wall!=0){horizontalSpeed=-wall*.42f*wallJump;velocity=1.4f*wallJump;wallJump=(wallJump*.85f).coerceAtLeast(.45f);return}
         if(!grounded && encounter.power in listOf(8,16) && airBudget>0f)hovering=true
-        if (grounded) { app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) normalJumpSpeed*1.23f else normalJumpSpeed; postInvalidateOnAnimation() }
+        if (launch) {
+            if(motion)dust=.11f
+            app.gameAudio.play(R.raw.jump_tone); velocity = if(section.spring(x,lift)) normalJumpSpeed*1.23f else normalJumpSpeed; postInvalidateOnAnimation() }
         else if(encounter.power==17)velocity=.65f
         else if(encounter.power==5 && velocity<0f)velocity=.21f
     }
@@ -282,11 +307,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
     override fun onDetachedFromWindow(){app.gameAudio.star(false);super.onDetachedFromWindow()}
     override fun onWindowFocusChanged(focused: Boolean) {
         super.onWindowFocusChanged(focused)
-        if (!focused) { horizontalSpeed = 0f; direction = 0; last = 0 }
+        if (!focused) { window.clear();upHeld=false;downHeld=false;horizontalSpeed = 0f; direction = 0; last = 0 }
         else postInvalidateOnAnimation()
     }
     override fun onDraw(c: Canvas) {
-        if(monsters.shake>0f){c.translate(kotlin.math.sin(monsters.shake*120f)*height*.008f,0f);monsters.shake=(monsters.shake-.016f).coerceAtLeast(0f)}
+        if(motion && monsters.shake>0f){c.translate(kotlin.math.sin(monsters.shake*120f)*height*.008f,0f);monsters.shake=(monsters.shake-.016f).coerceAtLeast(0f)}
         val now = SystemClock.uptimeMillis()
         val dt = min((now-last)/1000f,.035f)
         val elapsed = ((now-last)/1000f).coerceIn(0f,.035f)
@@ -311,6 +336,9 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         val slideIce=encounter.iceTime>0 && encounter.inWater(x) && encounter.power!=9
         val accel=when{encounter.power in listOf(10,15)->.36f;encounter.power==13->1.35f;slideIce && direction==0->0f;slideIce->.13f;else->.85f}
         horizontalSpeed += (desired-horizontalSpeed).coerceIn(-accel*dt,accel*dt)
+        window.tick(dt)
+        dust=(dust-dt).coerceAtLeast(0f)
+        val wasStanding=grounded && velocity<=0f
         val oldX = x
         val boundary=if (encounter.answered) end else centers.last()+.16f
         val wind=if(encounter.reward==18 && encounter.inWater(x) && encounter.power!=18)-.052f else 0f
@@ -376,6 +404,11 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             velocity = if (grounded) 0f else velocity-3.7f*dt*gravity
         }
         // 变大前先确认头顶有净空：避免在低矮通道里长成大体型后被卡住。
+        if(wasStanding && !grounded && velocity<=0f)window.walkOff()
+        if(!wasStanding && grounded && velocity==0f){
+            if(motion)dust=.19f
+            if(window.land())jump()
+        }
         if(growthPending && grounded && bricks.none{it.overlaps(x,radius,aspect) && it.bottom in lift..lift+fullBody} &&
             encounter.terrain.decksAt(x).none{it.overlaps(x,radius) && it.bottom in lift..lift+fullBody}){growthPending=false;transform=.4f;immunity=.4f}
         if(lift< -.42f && encounter.chasm){
@@ -384,7 +417,14 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 encounter.run.put("trailPower",-1).put("powerSeconds",-1)
                 app.gameAudio.play(R.raw.hazard_tone)
             }else returnTo(encounter.waterX-.15f)
-            immunity=.75f
+            immunity=1.6f;window.clear()
+            val state=encounter.run
+            val falls=state.optInt("falls")+1
+            state.put("falls",falls)
+            if(assist && falls>=3){
+                state.put("helper",true)
+                app.message("已铺好辅助木板")
+            }
             save();onBonus()
         }
         encounter.targetX=x;encounter.targetY=lift
@@ -497,8 +537,8 @@ private class Runner(private val app: Main, private val centers: List<Float>,
             when(dropAction.ifEmpty { contact }){
                 "bounce" -> {velocity=1.1f;save()}
                 "slow" -> slow=.8f
-                "hurt" -> if(immunity<=0f && statue<=0f && !encounter.protected){
-                    immunity=.75f
+                "hurt" -> if(!encounter.run.optBoolean("bridge") && immunity<=0f && statue<=0f && !encounter.protected){
+                    immunity=1.6f;window.clear()
                     // 受伤结算：体型大于最小档先缩小一档（能力按原规则降级）；
                     // 已是最小档则直接损失一颗心，心数耗尽回到本站起点。
                     if(damageShrinks(effectiveBody)){
@@ -520,10 +560,10 @@ private class Runner(private val app: Main, private val centers: List<Float>,
         }
         for (routePlay in routeProps) {
             val priorPoints=encounter.run.optInt("interactionPoints")
-            if ((encounter.run.optBoolean("correct") || encounter.answered && routePlay.isResident) && routePlay.frame(c,dt,camera,w,h,ground,x,oldX,before,lift,body,facing,encounter::hitEnemy)) {
+            if ((encounter.run.exploring() || encounter.answered && routePlay.isResident) && routePlay.frame(c,dt,camera,w,h,ground,x,oldX,before,lift,body,facing,encounter::hitEnemy)) {
                 if(routePlay.action=="hurt") {
                     if(immunity>0f) continue
-                    immunity=1.5f
+                    immunity=1.5f;window.clear()
                     loseHeart()
                     app.gameAudio.play(R.raw.hazard_tone)
                     save()
@@ -567,6 +607,19 @@ private class Runner(private val app: Main, private val centers: List<Float>,
                 encounter.run.remove("animalInteraction")
                 save()
                 post { if(isAttachedToWindow) onAnimal() }
+            }
+        }
+        if(encounter.run.optBoolean("bridge") && !encounter.run.optBoolean("pine")){
+            paint.color=Color.WHITE
+            val deck=encounter.terrain.decksAt(1.65f).maxByOrNull{it.top}
+            val tree=deck?.let{(it.left+it.right)/2} ?: 1.75f
+            val target=(deck?.top ?: .23f)+.07f
+            paint.textSize=h*.07f
+            c.drawText("🌰",(tree-camera)*w,ground-target*h,paint)
+            if(abs(x-tree)<.07f && lift+body>=target && lift<=target+.07f){
+                encounter.run.put("pine",true)
+                app.message("找到隐藏松果，松鼠可以回家啦！")
+                save()
             }
         }
         heroLayer.invalidate()
@@ -638,7 +691,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     world.addView(runner.heroLayer,-1,-1)
     val hud = TextView(this).apply {
-        text = android.text.TextUtils.concat(title,"　",QuestionMarkdown.render(prompt)); textSize = 14f
+        text = android.text.TextUtils.concat(title,"　",QuestionMarkdown.render(prompt),if(run.optBoolean("bridge"))"　支线 · 高台找松果" else ""); textSize = 14f
         setTextColor(0xfffff8e6.toInt())
         background = face(0xb51b353d.toInt(),0x75fff1cf,this@stage)
         setPadding(dp(12),dp(6),dp(12),dp(6))
@@ -648,8 +701,22 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
         addView(hud)
         if (!feedback && audio.isNotEmpty()) addView(speech.listeningButton(audio),dp(88),dp(48))
     }
+    val tips=listOf("按住左右键移动","点 ↑ 跳跃","靠近信使读信","多选勾好后点提交")
+    var step=data.getInt("tutorial",0)
+    val guide=TextView(this).apply{
+        textSize=13f;setTextColor(Color.WHITE);setBackgroundColor(0xdd165d57.toInt())
+        setPadding(dp(6),dp(4),dp(6),dp(4))
+    }
+    fun tutorial(done:Int){
+        if(done==step){step++;data.edit().putInt("tutorial",step).apply()}
+        guide.visibility=if((step!=2 || !feedback) && step in tips.indices && (step!=3 || multi && !feedback))View.VISIBLE else View.GONE
+        guide.text=tips.getOrNull(step).orEmpty()+" · 跳过"
+    }
+    guide.setOnClickListener{step=tips.size;data.edit().putInt("tutorial",step).apply();tutorial(-1)}
+    questionPanel.addView(guide)
+    tutorial(-1)
     val requestedScale=controlPercent/100f
-    val pauseSize=(dp(48)*requestedScale).toInt()
+    val pauseSize=(dp(48)*requestedScale).toInt().coerceAtLeast(dp(48))
     world.addView(questionPanel,FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.START).apply {
         setMargins(dp(12),dp(8),dp(198)+pauseSize,0)
     })
@@ -696,7 +763,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
             true
         }
     }
-    heldButton(control("↑","跳跃或向上",Gravity.BOTTOM or Gravity.RIGHT,78) { runner.jump() }){runner.upHeld=it}
+    heldButton(control("↑","跳跃或向上",Gravity.BOTTOM or Gravity.RIGHT,78) { runner.jump() }){runner.upHeld=it;if(!it)runner.releaseJump()}
     // ↓ 仅对四种能力有意义：披风俯冲、狸猫石像、大象吸水、飞行帽下降；未持有或丢失能力时隐藏按钮。
     fun downUseful(power:Int)=power in listOf(4,5,15,17)
     val downButton=if(feedback) control("↓","俯冲、吸水或石像",Gravity.BOTTOM or Gravity.RIGHT,58){runner.down()} else null
@@ -708,7 +775,7 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     nearHat?.let{heldButton(it){held->runner.depthControl(if(held)1 else 0)}}
     farHat?.let{heldButton(it){held->runner.depthControl(if(held)-1 else 0)}}
     // 底部按钮栏正中的缩小键：轻点一次人物降一档体型，已在最小档则保持。
-    control("缩小","人物缩小一档",Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,56){runner.shrink()}
+    val shrink=control("缩小","人物缩小一档",Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,56){runner.shrink()}
     var touchX=0f;var touchY=0f
     runner.heroLayer.setOnTouchListener{v,event->
         if(!runner.flightHat())false else {
@@ -735,15 +802,24 @@ fun Main.stage(title: String, prompt: String, options: List<String>, seed: Int, 
     }
     val confirm = if (multi && !feedback) control("提交","提交多选答案",Gravity.BOTTOM or Gravity.RIGHT,60) {
         val picks = options.indices.filter(::checked)
+        if(picks.isNotEmpty())tutorial(3)
         if (picks.isNotEmpty()) submitLetter(picks.first(),picks.joinToString("、") { ('A'+it).toString() })
     } else null
+    val firstHeight=runner.playerFeet
     runner.scrollObjects = { camera ->
+        if(step==0 && abs(runner.playerX-initialX)>.01f)tutorial(0)
+        if(step==1 && runner.playerFeet>firstHeight+.09f)tutorial(1)
+        if(shrink.isEnabled!=runner.canShrink){
+            shrink.isEnabled=runner.canShrink
+            shrink.alpha=if(runner.canShrink)1f else .45f
+            shrink.contentDescription=if(runner.canShrink)"人物缩小一档" else "已经最小"
+        }
         val hatVisibility=if(runner.flightHat())View.VISIBLE else View.GONE
         nearHat?.visibility=hatVisibility;farHat?.visibility=hatVisibility;rollHat?.visibility=hatVisibility
         // 能力会中途拾取、到期或受伤丢失，↓ 的显示与否随每帧能力状态同步。
         downButton?.visibility=if(downUseful(encounter.power))View.VISIBLE else View.GONE
         val near = runner.nearby
-        near?.let { if (!feedback) encounter.deliver(it) }
+        near?.let { if (!feedback){encounter.deliver(it);if(step==2 && encounter.delivery(it)>=1f)tutorial(2)} }
         signs.forEachIndexed { i,sign ->
             val progress = encounter.delivery(i)
             sign.visibility = if (!feedback && near==i && progress>.56f) View.VISIBLE else View.INVISIBLE

@@ -146,7 +146,7 @@ internal class RoutePlay private constructor(private val run:JSONObject, private
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign=Paint.Align.CENTER }
     private var peak=0f
     private var elapsed=state.optDouble("elapsed",0.0).toFloat()
-    val brick = if (kind=="brick" && run.optBoolean("correct")) TrailBrick(anchor,terrain.height(anchor)+.26f,.10f,
+    val brick = if (kind=="brick" && run.exploring()) TrailBrick(anchor,terrain.height(anchor)+.26f,.10f,
         { if (state.optInt("step")==0) "🧱" else "▪" }) { facing ->
         if (state.optInt("step")==0) state.put("dir",facing).put("hitTime",elapsed.toDouble()).put("step",1)
     } else null

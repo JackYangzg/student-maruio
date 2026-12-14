@@ -99,22 +99,29 @@ internal class DoubaoVoice(private val onText: (String) -> Unit, private val onF
     /** 按住期间持续采音上传;松开或取消时返回。 */
     private fun pumpAudio() {
         val minBuffer = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        val record = AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO,
-            AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuffer, CHUNK * 4))
-        if (record.state != AudioRecord.STATE_INITIALIZED) throw IOException("麦克风不可用")
-        this.record = record
-        record.startRecording()
-        val buffer = ByteArray(CHUNK)
-        while (active) {
-            val read = record.read(buffer, 0, CHUNK)
-            if (read <= 0) break
-            val frame = if (read == CHUNK) buffer else buffer.copyOf(read)
-            send(JSONObject().put("type", "input_audio_buffer.append").put("event_id", eventId())
-                .put("audio", Base64.getEncoder().encodeToString(frame)))
+        val record = try {
+            AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuffer, CHUNK * 4))
+        } catch (error: SecurityException) {
+            throw IOException("无法访问麦克风，请使用键盘输入", error)
         }
-        runCatching { record.stop() }
-        record.release()
-        this.record = null
+        try {
+            if (record.state != AudioRecord.STATE_INITIALIZED) throw IOException("麦克风不可用")
+            this.record = record
+            record.startRecording()
+            val buffer = ByteArray(CHUNK)
+            while (active) {
+                val read = record.read(buffer, 0, CHUNK)
+                if (read <= 0) break
+                val frame = if (read == CHUNK) buffer else buffer.copyOf(read)
+                send(JSONObject().put("type", "input_audio_buffer.append").put("event_id", eventId())
+                    .put("audio", Base64.getEncoder().encodeToString(frame)))
+            }
+        } finally {
+            runCatching { record.stop() }
+            record.release()
+            this.record = null
+        }
     }
 
     /** 解析服务端事件:收集每段定稿文本,会话关闭后统一回调。 */

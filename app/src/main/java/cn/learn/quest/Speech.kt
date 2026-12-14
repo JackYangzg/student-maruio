@@ -102,6 +102,7 @@ class Speech(private val app: Main) {
     }
     /** 启动一次端侧识别，结果或失败提示经 receive/消息返回。 */
     private fun listen(language: String, retry: String, receive: (String) -> Unit) {
+        if(Build.VERSION.SDK_INT<31)return app.message("请使用键盘输入答案")
         val token = generation
         runCatching {
             val service = SpeechRecognizer.createOnDeviceSpeechRecognizer(app)

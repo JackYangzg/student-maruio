@@ -62,6 +62,15 @@ internal data class BossLesson(
                     "点灯|推灯|移开挡板|转镜",listOf(listOf(1,0),listOf(0,2),listOf(0,3))[n],
                     "光照到了幽灵！挡板能挡住光，镜面可以改变光的传播方向。","灯台　···　幽灵")
                 Chief.WIGGLER->{
+                    if(a.state.optBoolean("bridge")){
+                        val groups=listOf(4,3,5)[n]
+                        val width=listOf(3,4,3)[n]
+                        return meter("森林木桥","🌉","修好第${n+1}段桥，铺 $groups 组，每组 $width 块",
+                            "铺一组|铺两组",listOf(width,2*width),groups*width,
+                            "$groups × $width = ${groups*width}，整段桥接通了！"){
+                            "桥面　"+"▰".repeat(it/width)+"﹏".repeat((groups-it/width).coerceAtLeast(0))+"　$it 块"
+                        }
+                    }
                     val group=n+2
                     meter("花纹甲片园","🐛","剥掉 3 组甲片，每组 $group 片","踩一组|踩两组",listOf(group,2*group),3*group,
                         "3 × $group = ${3*group}，每组的数量相同。"){ "脱落　"+"●".repeat(it)+"　$it 片" }

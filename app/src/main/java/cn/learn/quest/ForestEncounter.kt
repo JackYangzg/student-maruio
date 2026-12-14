@@ -20,7 +20,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     val sizeTier get() = run.optInt("sizeTier",if(run.optBoolean("grown")) 2 else 0)
     fun surface(x:Float):Float {
         val top=terrain.height(x)
-        if(answered && chasm && abs(x-waterX) in .022f.. .12f)return -.95f
+        if(answered && chasm && !run.optBoolean("helper") && !run.optBoolean("bridge") && abs(x-waterX) in .022f.. .12f)return -.95f
         if(!answered || !inWater(x) || reward !in listOf(6,9,15,18))return top
         return top-.105f*((.12f-abs(x-waterX))/.065f).coerceIn(0f,1f)
     }
@@ -146,7 +146,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
         "左右和跳跃同时控制分身，一起踩下两个踏板","贴墙按上键攀爬，空中扑抓","按住跳滑翔，贴墙再跳可蹬开","水中按下键吸水，再喷水浇灌","发射泡泡困敌，空中再跳自浮",
         "上下左右和远近控制飞行，拖动调整朝向，⟳ 翻滚","沿水底前进，可抵挡伤害","直接穿过紫色屏障")
     val powerIcons = "🍄 🌻 ⭐ 🍄 🪶 🍃 ❄️ 🪃 🚁 🐧 🍄 🍄 🍒 🔔 🌰 🐘 🫧 🪽 🪖 🎩".split(" ")
-    val reward = kotlin.random.Random(run.getInt("layoutSeed") xor (station*4789)).nextInt(powerNames.size)
+    val reward = if(run.optBoolean("bridge")) 4 else kotlin.random.Random(run.getInt("layoutSeed") xor (station*4789)).nextInt(powerNames.size)
     val gateX get()=station*Terraces.LENGTH+2.54f
     val gatePresent get()=answered && reward in listOf(10,11,19) && !run.optBoolean("gateOpen$station")
     fun passGate(at:Float,feet:Float,radius:Float):Boolean {
@@ -179,7 +179,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
     }
 
     fun updateDrop(dt: Float,x: Float,y: Float,body: Float): Boolean {
-        if (!run.optBoolean("correct") || run.optBoolean("collected") || reward==3 && !run.optBoolean("greenBrick$station")) return false
+        if (!run.exploring() || run.optBoolean("collected") || reward==3 && !run.optBoolean("greenBrick$station")) return false
         run.put("dropAge",(age+dt).toDouble())
         return age>.25f && abs(dropX()-x)<.046f && y<dropY()+.083f && y+body>dropY()
     }
@@ -209,9 +209,19 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             ink.color=0xff61e6ff.toInt()
             c.drawCircle(gx+h*.03f,gy,h*.011f,ink)
         }
-        if(answered && chasm){
+        if(answered && chasm && !run.optBoolean("helper") && !run.optBoolean("bridge")){
             ink.color=0xff344954.toInt();c.drawRect(sx(waterX-.12f),ground,sx(waterX-.022f),h,ink)
             c.drawRect(sx(waterX+.022f),ground,sx(waterX+.12f),h,ink)
+        }
+        if(answered && chasm && (run.optBoolean("helper") || run.optBoolean("bridge"))){
+            val y=ground-terrain.height(waterX)*h
+            ink.color=0xff24596e.toInt()
+            c.drawRect(sx(waterX-.12f),y,sx(waterX+.12f),h,ink)
+            repeat(12){i->
+                ink.color=if(i/3%2==0)0xffcb8743.toInt() else 0xfff0b467.toInt()
+                val left=waterX-.12f+i*.02f
+                c.drawRect(sx(left),y,sx(left+.019f),y+h*.045f,ink)
+            }
         }
         if(answered && reward==18){
             ink.color=0xffe1f4ff.toInt();ink.textSize=h*.065f
@@ -237,7 +247,7 @@ internal class ForestEncounter(context: Context, val centers: List<Float>, val r
             ink.color=0x9070e7ff.toInt();c.drawCircle(px,py,h*.023f,ink)
             ink.color=0xffffed9a.toInt();c.drawCircle(px,py,h*.013f,ink)
         }
-        if (run.optBoolean("correct") && !run.optBoolean("collected") && (reward!=3 || run.optBoolean("greenBrick$station")))
+        if (run.exploring() && !run.optBoolean("collected") && (reward!=3 || run.optBoolean("greenBrick$station")))
             { ink.textSize=h*.09f; c.drawText(powerIcons[reward],sx(dropX())-h*.045f,ground-dropY()*h,ink) }
     }
 }

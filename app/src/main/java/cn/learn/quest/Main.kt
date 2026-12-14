@@ -49,14 +49,17 @@ class Main : Activity() {
         val active = playing && foreground
         gameAudio.configure(active && data.getBoolean("music",true),active && data.getBoolean("sounds",true))
     }
+    var screenEpoch=0L
     fun screen(key: String, title: String) {
+        screenEpoch++
         speech.stop()
         saveWorld = null
         pauseVoice = null
         budget.leave()
+        if(key!="game"){steer=null;heldDirection=0}
         page = key
         updateAudio(key=="game")
-        if (key == "game") budget.enter()
+        if (key in listOf("game","writing","answerLetter")) budget.enter()
         val wide = key in setOf("map","chapter","game","writing","pause","result","rest","story","answerLetter")
         requestedOrientation = if (wide) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
@@ -148,7 +151,7 @@ class Main : Activity() {
             if (name.length !in 1..20) message("昵称需要 1 至 20 个字符")
             else {
                 id = UUID.randomUUID().toString()
-                getSharedPreferences("learner-" + id,MODE_PRIVATE).edit().putString("name",name).commit()
+                getSharedPreferences("learner-" + id,MODE_PRIVATE).edit().putString("name",name).putBoolean("strict",false).commit()
                 global.edit().putStringSet("ids",(profiles + id).toSet()).commit()
                 home()
             }
@@ -175,11 +178,38 @@ class Main : Activity() {
     fun parent() {
         screen("parent","家长中心")
         if (id.isNotEmpty()) {
-            val finishes = levels.sumOf { data.getInt("finishes:" + it.getString("id"),0) }
+            val finishes = data.all.filterKeys{it.startsWith("finishes:") && !it.matches(Regex("finishes:ch:.*#[a-f0-9-]{36}"))}.values.filterIsInstance<Int>().sum()+data.getInt("scopedFinishes",0)
+            data.getString("lastResult",null)?.let{raw->
+                val last=org.json.JSONObject(raw)
+                val scores=last.getJSONArray("outcomes")
+                val values=(0 until scores.length()).map(scores::getInt)
+                label("上次学习 · 独立答对 ${values.count{it==10}} · 提示后答对 ${values.count{it==7}} · 读解析 ${values.count{it==4}}")
+            }
+            button("连续答错暂停 · "+if(strictMode())"严格" else "引导"){
+                val enable=!strictMode()
+                confirm(if(enable)"开启连续答错暂停？" else "切换为引导模式并解除学习锁？"){
+                    val change=data.edit().putBoolean("strict",enable).remove("wrongStreak")
+                    if(!enable)change.remove("learningLocked")
+                    change.commit();parent()
+                }
+            }
+            button("学习难度 · "+data.getString("difficulty","标准")){
+                val modes=arrayOf("巩固","标准","挑战")
+                AlertDialog.Builder(this).setTitle("巩固优先已掌握题，挑战优先未掌握题")
+                    .setItems(modes){_,i->data.edit().putString("difficulty",modes[i]).apply();parent()}.show()
+            }
+            button("每关题量 · "+data.getInt("length",8)){
+                AlertDialog.Builder(this).setItems(arrayOf("4 题","6 题","8 题")){_,i->
+                    data.edit().putInt("length",4+2*i).apply();parent()
+                }.show()
+            }
             label("已完成 " + finishes + " / " + data.getInt("starts",0) + " 次闯关")
+            val retry=data.getInt("reviewAttempts",0)
+            if(retry>0)label("错题复练独立答对 ${data.getInt("reviewRight",0)} / $retry")
+            label("累计完成订正 ${data.getInt("corrected",0)} 题次")
             label("累计答对 " + data.getInt("right",0) + " / " + data.getInt("attempts",0) + " 题")
-            for ((key,title) in listOf("music" to "背景音乐","sounds" to "游戏音效")) {
-                val enabled = data.getBoolean(key,true)
+            for ((key,title) in listOf("music" to "背景音乐","sounds" to "游戏音效","assist" to "操作辅助","haptic" to "触感反馈","motion" to "动态效果","leftHand" to "左手跳跃","shortJump" to "轻按小跳")) {
+                val enabled = data.getBoolean(key,key !in listOf("leftHand","shortJump"))
                 button("$title：" + if(enabled) "开" else "关") {
                     data.edit().putBoolean(key,!enabled).apply()
                     parent()
@@ -231,16 +261,37 @@ class Main : Activity() {
     val library by lazy { KnowledgeLibrary(assets) }
     val levels get() = library.levels
     fun home() {
+        migrateChapters()
         screen("home",data.getString("name","")!! + "的探险岛")
+        startButton()
+        button("支线任务 · 修好森林木桥"){startBridge()}
+        button("我的营地 · 伙伴与图鉴"){camp()}
         button("我的成长册") { growth() }
         button("课程地图") { map() }
-        if (data.contains("run")) button("继续上次闯关") { play() }
+
+        if(!data.contains("run"))data.getString("lastResult",null)?.let{raw->
+            button("查看上次成果"){showResult(org.json.JSONObject(raw))}
+        }
+        val paused=data.all.filterKeys{it.startsWith("paused:")}.values.filterIsInstance<String>()
+        if(paused.isNotEmpty())button("其他未完成的冒险 · ${paused.size}"){
+            screen("pausedList","其他未完成的冒险")
+            for(raw in paused){
+                val run=org.json.JSONObject(raw)
+                val name=run.getString("key").removePrefix("ch:").substringBeforeLast("#")
+                button("$name · 第 ${run.getInt("index")+1} 站"){resumeLevel(run)}
+            }
+            button("返回探险岛"){home()}
+        }
         button("家长中心") { gate() }
         button("切换档案") { chooser() }
     }
     val speech by lazy { Speech(this) }
     val budget by lazy { StudyClock(this) }
     /** 全局字号系数:家长中心可调,默认放大 50%。选项纸面、填空输入页与故事正文共用。 */
+    override fun onWindowFocusChanged(hasFocus:Boolean){
+        super.onWindowFocusChanged(hasFocus)
+        if(!hasFocus){heldDirection=0;steer?.invoke(0)}
+    }
     val controlPercent get() = data.getInt("controlPercent",100).coerceIn(80,160)
     val fontScale get() = data.getFloat("fontScale",1.5f)
     fun rest() {
@@ -251,7 +302,7 @@ class Main : Activity() {
     }
     override fun onDestroy() { gameAudio.release(); super.onDestroy() }
     override fun onPause() { foreground=false; updateAudio(false); saveWorld?.invoke(); speech.stop(); budget.leave(); super.onPause() }
-    override fun onResume() { super.onResume(); foreground=true; updateAudio(page=="game"); if (page == "game") budget.enter() }
+    override fun onResume() { super.onResume(); foreground=true; updateAudio(page=="game"); if (page in listOf("game","writing","answerLetter")) budget.enter() }
     @Deprecated("Platform back navigation")
     override fun onBackPressed() {
         when (page) {

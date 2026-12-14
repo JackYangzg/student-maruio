@@ -34,10 +34,10 @@ internal class TrailBrick(
         paint.color = 0xff673c28.toInt()
         canvas.drawRoundRect(left, y, left + side, base, 4f, 4f, paint)
         val icon = symbol()
-        paint.color = when { gold && icon=="?" -> 0xffffc44c.toInt(); gold -> 0xff999da1.toInt(); else -> 0xffbe7950.toInt() }
+        paint.color = when { gold && icon=="×4" -> 0xffff983d.toInt(); gold && icon=="?" -> 0xffffc44c.toInt(); gold -> 0xff999da1.toInt(); else -> 0xffbe7950.toInt() }
         canvas.drawRoundRect(left + 2, y + 2, left + side - 2, base - 3, 3f, 3f, paint)
         paint.color = 0xff503420.toInt()
-        paint.textSize = (base - y) * .72f
+        paint.textSize = (base - y) * (if(icon=="×4") .47f else .72f)
         canvas.drawText(icon, left + (side - paint.measureText(icon)) / 2, (y + base - paint.ascent() - paint.descent()) / 2, paint)
         if (prizeTime>0f) {
             val rise=sin(Math.PI*(1-prizeTime/.46f)).toFloat()
