@@ -136,9 +136,9 @@
 
 ## 构建和安装
 
-以下旧版下载不包含本次交互与营地改动。新版请从源码构建。
+[下载 Android v0.6 联网版 APK](https://github.com/JackYangzg/student-maruio/releases/download/v0.6/student-maruio-v0.6-online.apk) · [查看发布说明](https://github.com/JackYangzg/student-maruio/releases/tag/v0.6)
 
-[下载 Android v0.4 联网版 APK](https://github.com/JackYangzg/student-maruio/releases/download/v0.4/student-maruio-v0.4-online.apk)。这个版本包含三至六年级课程和离线听力，安装后可直接使用已配置的联网服务。
+此版本支持联网判题和语音转写。使用联网服务时，相应题目和作答内容或录音会发送给服务提供方。请监护人确认后再使用。离线可键入答案、本地判题和查看解析。
 
 使用 JDK 17、Android SDK Platform 36 和仓库自带的 Gradle Wrapper。将 SDK 路径填入本机 `local.properties` 的 `sdk.dir`，或设置 `ANDROID_HOME`。最低安装版本是 Android 8.0。首次构建需要联网下载依赖。
 
